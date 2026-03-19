@@ -131,6 +131,8 @@ struct LiveMatchView: View {
     }
 
     private func selectionPanel(viewModel: LiveMatchViewModel) -> some View {
+        @Bindable var viewModel = viewModel
+
         VStack(alignment: .leading, spacing: 12) {
             Text("Registrar evento")
                 .font(.headline)

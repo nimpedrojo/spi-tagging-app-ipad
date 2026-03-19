@@ -60,11 +60,9 @@ final class LiveMatchViewModel {
         pendingEventStore.load(matchId: matchID)
         pendingCount = pendingEventStore.pendingCount(matchId: matchID)
         startDisplayRefresh()
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask { await self.loadCatalogs() }
-            group.addTask { await self.refreshFromBackend() }
-            group.addTask { await self.retryPendingEvents() }
-        }
+        await loadCatalogs()
+        await retryPendingEvents()
+        await refreshFromBackend()
     }
 
     func registerEvent() async {
