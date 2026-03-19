@@ -1,7 +1,6 @@
 import Foundation
 import Observation
 
-@MainActor
 @Observable
 final class AppDependencies {
     let configuration: AppConfiguration
@@ -39,7 +38,6 @@ final class AppDependencies {
         self.sessionStore = sessionStore
     }
 
-    @MainActor
     static func bootstrap() -> AppDependencies {
         let configuration = AppConfiguration.default
         let persistence = PersistenceController.shared
