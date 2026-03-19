@@ -22,7 +22,7 @@ struct CreateMatchResponseDTO: Codable, Equatable {
     let matchId: String
 }
 
-struct RegisterEventRequestDTO: Encodable, Equatable {
+struct RegisterEventRequestDTO: Codable, Equatable {
     let matchId: String
     let period: String
     let tMatchMs: Int
