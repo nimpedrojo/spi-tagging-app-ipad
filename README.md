@@ -2,6 +2,12 @@
 
 Cliente iPadOS en SwiftUI para registrar partidos sobre el backend existente de SoccerTag, usando solo contratos backend verificados en la documentación del propio repositorio.
 
+## Compatibilidad
+
+- deployment target actual: `iOS 17.0`
+- compatible con dispositivos que ejecuten `iOS/iPadOS 17.0` o superior
+- verificado en esta máquina que el proyecto compila con Xcode para simulador iPad y detecta un iPad físico con `iOS 18.3.1`
+
 ## Estado actual
 
 La app implementa una primera versión usable para:
@@ -37,4 +43,8 @@ No implementa funcionalidades no verificadas en el backend actual. Los huecos qu
 
 ## Verificación
 
-En esta máquina no se ha podido ejecutar `xcodebuild` porque `xcode-select` sigue apuntando a `/Library/Developer/CommandLineTools` y no a una instalación completa de Xcode. Sí se ha validado que [project.pbxproj](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/SoccerTagiPad.xcodeproj/project.pbxproj) es sintácticamente correcto con `plutil -lint`.
+En esta máquina sí se ha podido ejecutar `xcodebuild` con Xcode completo. Se validó que:
+
+- [project.pbxproj](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/SoccerTagiPad.xcodeproj/project.pbxproj) tiene `IPHONEOS_DEPLOYMENT_TARGET = 17.0`
+- el scheme `SoccerTagiPad` compila correctamente para simulador iPad
+- Xcode detecta un iPad físico como destino de ejecución, por lo que `iOS 18.3.1` no queda bloqueado por la configuración del proyecto

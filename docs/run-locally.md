@@ -14,12 +14,12 @@
 
 ## Configuracion base
 
-La `baseURL` inicial esta definida en [AppConfiguration.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Infrastructure/Config/AppConfiguration.swift).
+La `baseURL` inicial esta definida en [AppConfiguration.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Domain/Config/AppConfiguration.swift).
 
 Por defecto apunta a:
 
 ```text
-http://localhost:3000
+https://soccertag.pedrolafuente.com
 ```
 
 Ajustala segun el backend real que quieras usar.

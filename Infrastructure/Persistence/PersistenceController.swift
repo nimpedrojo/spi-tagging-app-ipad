@@ -14,15 +14,67 @@ final class PersistenceController {
             StoredPendingEvent.self
         ])
 
-        let configuration = ModelConfiguration(
-            schema: schema,
-            isStoredInMemoryOnly: inMemory
-        )
+        let configuration = Self.makeConfiguration(schema: schema, inMemory: inMemory)
+        container = Self.makeContainer(schema: schema, configuration: configuration, inMemory: inMemory)
+    }
+
+    private static func makeConfiguration(schema: Schema, inMemory: Bool) -> ModelConfiguration {
+        if inMemory {
+            return ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+        }
+
+        return ModelConfiguration(schema: schema, url: storeURL)
+    }
+
+    private static func makeContainer(
+        schema: Schema,
+        configuration: ModelConfiguration,
+        inMemory: Bool
+    ) -> ModelContainer {
+        do {
+            return try ModelContainer(for: schema, configurations: [configuration])
+        } catch {
+            guard !inMemory else {
+                fatalError("Unable to create in-memory ModelContainer: \(error)")
+            }
+
+            do {
+                try removePersistentStoreFiles()
+                return try ModelContainer(for: schema, configurations: [configuration])
+            } catch {
+                fatalError("Unable to recreate ModelContainer after resetting store: \(error)")
+            }
+        }
+    }
+
+    private static var storeURL: URL {
+        let appSupport = URL.applicationSupportDirectory
+        let directory = appSupport.appending(path: "SoccerTagiPad", directoryHint: .isDirectory)
 
         do {
-            container = try ModelContainer(for: schema, configurations: [configuration])
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         } catch {
-            fatalError("Unable to create ModelContainer: \(error)")
+            fatalError("Unable to create Application Support directory: \(error)")
+        }
+
+        return directory.appending(path: "SoccerTag.store")
+    }
+
+    private static func removePersistentStoreFiles() throws {
+        let fileManager = FileManager.default
+        let baseURL = storeURL
+        let urls = [
+            baseURL,
+            baseURL.appendingPathExtension("sqlite"),
+            baseURL.appendingPathExtension("sqlite-shm"),
+            baseURL.appendingPathExtension("sqlite-wal"),
+            baseURL.deletingPathExtension().appendingPathExtension("store"),
+            baseURL.deletingPathExtension().appendingPathExtension("store-shm"),
+            baseURL.deletingPathExtension().appendingPathExtension("store-wal")
+        ]
+
+        for url in urls where fileManager.fileExists(atPath: url.path()) {
+            try fileManager.removeItem(at: url)
         }
     }
 

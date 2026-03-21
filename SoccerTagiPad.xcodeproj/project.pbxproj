@@ -150,18 +150,16 @@
 		};
 		A70000000000000000000002 /* App */ = {
 			isa = PBXGroup;
-			path = App;
-			sourceTree = "<group>";
 			children = (
 				A20000000000000000000001 /* SoccerTagiPadApp.swift */,
 				A20000000000000000000002 /* AppDependencies.swift */,
 				A20000000000000000000003 /* RootView.swift */,
 			);
+			path = App;
+			sourceTree = "<group>";
 		};
 		A70000000000000000000003 /* Presentation */ = {
 			isa = PBXGroup;
-			path = Presentation;
-			sourceTree = "<group>";
 			children = (
 				A7000000000000000000000A /* Access */,
 				A7000000000000000000000B /* MainMenu */,
@@ -170,96 +168,21 @@
 				A7000000000000000000001B /* NewMatch */,
 				A7000000000000000000001C /* LiveMatch */,
 			);
-		};
-		A7000000000000000000000A /* Access */ = {
-			isa = PBXGroup;
-			path = Access;
+			path = Presentation;
 			sourceTree = "<group>";
-			children = (
-				A20000000000000000000029 /* AccessView.swift */,
-			);
-		};
-		A7000000000000000000000B /* MainMenu */ = {
-			isa = PBXGroup;
-			path = MainMenu;
-			sourceTree = "<group>";
-			children = (
-				A2000000000000000000002A /* MainMenuView.swift */,
-			);
-		};
-		A70000000000000000000019 /* Configuration */ = {
-			isa = PBXGroup;
-			path = Configuration;
-			sourceTree = "<group>";
-			children = (
-				A2000000000000000000002B /* ConfigurationView.swift */,
-			);
-		};
-		A7000000000000000000001A /* Matches */ = {
-			isa = PBXGroup;
-			path = Matches;
-			sourceTree = "<group>";
-			children = (
-				A2000000000000000000002C /* MatchesListView.swift */,
-				A2000000000000000000002D /* MatchDetailView.swift */,
-			);
-		};
-		A7000000000000000000001B /* NewMatch */ = {
-			isa = PBXGroup;
-			path = NewMatch;
-			sourceTree = "<group>";
-			children = (
-				A2000000000000000000002E /* NewMatchView.swift */,
-			);
-		};
-		A7000000000000000000001C /* LiveMatch */ = {
-			isa = PBXGroup;
-			path = LiveMatch;
-			sourceTree = "<group>";
-			children = (
-				A2000000000000000000002F /* LiveMatchView.swift */,
-				A20000000000000000000030 /* LiveMatchViewModel.swift */,
-			);
 		};
 		A70000000000000000000004 /* Application */ = {
 			isa = PBXGroup;
-			path = Application;
-			sourceTree = "<group>";
 			children = (
 				A7000000000000000000001D /* Configuration */,
 				A7000000000000000000001E /* Match */,
 				A7000000000000000000000C /* Session */,
 			);
-		};
-		A7000000000000000000000C /* Session */ = {
-			isa = PBXGroup;
-			path = Session;
+			path = Application;
 			sourceTree = "<group>";
-			children = (
-				A20000000000000000000006 /* SessionStore.swift */,
-			);
-		};
-		A7000000000000000000001D /* Configuration */ = {
-			isa = PBXGroup;
-			path = Configuration;
-			sourceTree = "<group>";
-			children = (
-				A20000000000000000000026 /* TeamConfigurationStore.swift */,
-			);
-		};
-		A7000000000000000000001E /* Match */ = {
-			isa = PBXGroup;
-			path = Match;
-			sourceTree = "<group>";
-			children = (
-				A20000000000000000000027 /* ActiveMatchStore.swift */,
-				A20000000000000000000032 /* PendingEventStore.swift */,
-			);
 		};
 		A70000000000000000000005 /* Domain */ = {
 			isa = PBXGroup;
-			path = Domain;
-			sourceTree = "<group>";
 			children = (
 				A7000000000000000000000D /* API */,
 				A7000000000000000000000E /* Config */,
@@ -268,67 +191,11 @@
 				A70000000000000000000010 /* Networking */,
 				A70000000000000000000014 /* Services */,
 			);
-		};
-		A7000000000000000000000D /* API */ = {
-			isa = PBXGroup;
-			path = API;
+			path = Domain;
 			sourceTree = "<group>";
-			children = (
-				A2000000000000000000000A /* APIClient.swift */,
-				A2000000000000000000000B /* AuthDTOs.swift */,
-				A20000000000000000000023 /* CatalogDTOs.swift */,
-				A20000000000000000000017 /* CommonDTOs.swift */,
-				A20000000000000000000018 /* MatchDTOs.swift */,
-			);
-		};
-		A7000000000000000000000E /* Config */ = {
-			isa = PBXGroup;
-			path = Config;
-			sourceTree = "<group>";
-			children = (
-				A20000000000000000000007 /* AppConfiguration.swift */,
-			);
-		};
-		A7000000000000000000000F /* Errors */ = {
-			isa = PBXGroup;
-			path = Errors;
-			sourceTree = "<group>";
-			children = (
-				A20000000000000000000008 /* APIError.swift */,
-			);
-		};
-		A70000000000000000000010 /* Networking */ = {
-			isa = PBXGroup;
-			path = Networking;
-			sourceTree = "<group>";
-			children = (
-				A20000000000000000000009 /* HTTPClient.swift */,
-			);
-		};
-		A70000000000000000000013 /* Models */ = {
-			isa = PBXGroup;
-			path = Models;
-			sourceTree = "<group>";
-			children = (
-				A20000000000000000000019 /* AuthSession.swift */,
-				A20000000000000000000024 /* CatalogModels.swift */,
-				A2000000000000000000001A /* MatchModels.swift */,
-			);
-		};
-		A70000000000000000000014 /* Services */ = {
-			isa = PBXGroup;
-			path = Services;
-			sourceTree = "<group>";
-			children = (
-				A2000000000000000000001B /* AuthenticationService.swift */,
-				A20000000000000000000025 /* CatalogService.swift */,
-				A2000000000000000000001C /* MatchService.swift */,
-			);
 		};
 		A70000000000000000000006 /* Infrastructure */ = {
 			isa = PBXGroup;
-			path = Infrastructure;
-			sourceTree = "<group>";
 			children = (
 				A70000000000000000000015 /* Errors */,
 				A70000000000000000000016 /* Mappers */,
@@ -336,63 +203,19 @@
 				A70000000000000000000012 /* Persistence */,
 				A70000000000000000000017 /* Services */,
 			);
-		};
-		A70000000000000000000015 /* Errors */ = {
-			isa = PBXGroup;
-			path = Errors;
+			path = Infrastructure;
 			sourceTree = "<group>";
-			children = (
-				A20000000000000000000020 /* APIError+Display.swift */,
-			);
-		};
-		A70000000000000000000016 /* Mappers */ = {
-			isa = PBXGroup;
-			path = Mappers;
-			sourceTree = "<group>";
-			children = (
-				A2000000000000000000001D /* BackendMappers.swift */,
-			);
-		};
-		A70000000000000000000011 /* Networking */ = {
-			isa = PBXGroup;
-			path = Networking;
-			sourceTree = "<group>";
-			children = (
-				A2000000000000000000000D /* URLSessionHTTPClient.swift */,
-				A2000000000000000000000E /* LiveAPIClient.swift */,
-			);
-		};
-		A70000000000000000000012 /* Persistence */ = {
-			isa = PBXGroup;
-			path = Persistence;
-			sourceTree = "<group>";
-			children = (
-				A2000000000000000000000F /* Models.swift */,
-				A20000000000000000000010 /* PersistenceController.swift */,
-			);
-		};
-		A70000000000000000000017 /* Services */ = {
-			isa = PBXGroup;
-			path = Services;
-			sourceTree = "<group>";
-			children = (
-				A20000000000000000000028 /* LiveCatalogService.swift */,
-				A2000000000000000000001E /* LiveAuthenticationService.swift */,
-				A2000000000000000000001F /* LiveMatchService.swift */,
-			);
 		};
 		A70000000000000000000007 /* Resources */ = {
 			isa = PBXGroup;
-			path = Resources;
-			sourceTree = "<group>";
 			children = (
 				A20000000000000000000011 /* Assets.xcassets */,
 			);
+			path = Resources;
+			sourceTree = "<group>";
 		};
 		A70000000000000000000008 /* Tests */ = {
 			isa = PBXGroup;
-			path = Tests;
-			sourceTree = "<group>";
 			children = (
 				A20000000000000000000012 /* ConfigurationTests.swift */,
 				A20000000000000000000013 /* SessionStoreTests.swift */,
@@ -402,14 +225,8 @@
 				A20000000000000000000021 /* MatchServiceTests.swift */,
 				A70000000000000000000018 /* Support */,
 			);
-		};
-		A70000000000000000000018 /* Support */ = {
-			isa = PBXGroup;
-			path = Support;
+			path = Tests;
 			sourceTree = "<group>";
-			children = (
-				A20000000000000000000022 /* MockHTTPClient.swift */,
-			);
 		};
 		A70000000000000000000009 /* Products */ = {
 			isa = PBXGroup;
@@ -418,6 +235,189 @@
 				A20000000000000000000016 /* SoccerTagiPadTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000A /* Access */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000029 /* AccessView.swift */,
+			);
+			path = Access;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000B /* MainMenu */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000002A /* MainMenuView.swift */,
+			);
+			path = MainMenu;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000C /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000006 /* SessionStore.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000D /* API */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000A /* APIClient.swift */,
+				A2000000000000000000000B /* AuthDTOs.swift */,
+				A20000000000000000000023 /* CatalogDTOs.swift */,
+				A20000000000000000000017 /* CommonDTOs.swift */,
+				A20000000000000000000018 /* MatchDTOs.swift */,
+			);
+			path = API;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000E /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000007 /* AppConfiguration.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000000F /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000008 /* APIError.swift */,
+			);
+			path = Errors;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000010 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000009 /* HTTPClient.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000011 /* Networking */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000D /* URLSessionHTTPClient.swift */,
+				A2000000000000000000000E /* LiveAPIClient.swift */,
+			);
+			path = Networking;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000012 /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000000F /* Models.swift */,
+				A20000000000000000000010 /* PersistenceController.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000013 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000019 /* AuthSession.swift */,
+				A20000000000000000000024 /* CatalogModels.swift */,
+				A2000000000000000000001A /* MatchModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000014 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000001B /* AuthenticationService.swift */,
+				A20000000000000000000025 /* CatalogService.swift */,
+				A2000000000000000000001C /* MatchService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000015 /* Errors */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000020 /* APIError+Display.swift */,
+			);
+			path = Errors;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000016 /* Mappers */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000001D /* BackendMappers.swift */,
+			);
+			path = Mappers;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000017 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000028 /* LiveCatalogService.swift */,
+				A2000000000000000000001E /* LiveAuthenticationService.swift */,
+				A2000000000000000000001F /* LiveMatchService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000018 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000022 /* MockHTTPClient.swift */,
+			);
+			path = Support;
+			sourceTree = "<group>";
+		};
+		A70000000000000000000019 /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000002B /* ConfigurationView.swift */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000001A /* Matches */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000002C /* MatchesListView.swift */,
+				A2000000000000000000002D /* MatchDetailView.swift */,
+			);
+			path = Matches;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000001B /* NewMatch */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000002E /* NewMatchView.swift */,
+			);
+			path = NewMatch;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000001C /* LiveMatch */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000002F /* LiveMatchView.swift */,
+				A20000000000000000000030 /* LiveMatchViewModel.swift */,
+			);
+			path = LiveMatch;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000001D /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000026 /* TeamConfigurationStore.swift */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		A7000000000000000000001E /* Match */ = {
+			isa = PBXGroup;
+			children = (
+				A20000000000000000000027 /* ActiveMatchStore.swift */,
+				A20000000000000000000032 /* PendingEventStore.swift */,
+			);
+			path = Match;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -581,10 +581,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = MTRHNM7EK6;
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = SoccerTagiPad;
@@ -600,10 +602,10 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 2;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -611,10 +613,12 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = MTRHNM7EK6;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = SoccerTagiPad;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -631,7 +635,7 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 2;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -652,7 +656,7 @@
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 2;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SoccerTagiPad.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SoccerTagiPad";
 			};
 			name = Debug;
@@ -672,7 +676,7 @@
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 2;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SoccerTagiPad.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SoccerTagiPad";
 			};
 			name = Release;
@@ -685,7 +689,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				TARGETED_DEVICE_FAMILY = 2;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -697,7 +701,7 @@
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				SDKROOT = iphoneos;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				TARGETED_DEVICE_FAMILY = 2;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};

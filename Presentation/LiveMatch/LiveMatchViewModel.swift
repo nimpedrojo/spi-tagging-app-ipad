@@ -24,11 +24,15 @@ final class LiveMatchViewModel {
     var eventTypes: [CatalogItem] = []
     var zones: [CatalogItem] = []
     var playerNumbers: [String] = []
+    var onFieldPlayerNumbers: [String] = []
+    var benchPlayerNumbers: [String] = []
     var selectedPeriod = "1T"
     var selectedTeamLabel = "Equipo propio"
     var selectedEventName = ""
     var selectedZoneCode = ""
     var selectedPlayerNumber = ""
+    var selectedSubstitutionOutNumber = ""
+    var selectedSubstitutionInNumber = ""
     var isLoadingCatalogs = false
     var isSubmitting = false
     var errorMessage: String?
@@ -53,6 +57,14 @@ final class LiveMatchViewModel {
         self.pendingEventStore = pendingEventStore
         self.teamConfigurationStore = teamConfigurationStore
         self.playerNumbers = teamConfigurationStore.configuration.players.map(\.number).sorted()
+        self.onFieldPlayerNumbers = teamConfigurationStore.configuration.players
+            .filter(\.isStarter)
+            .map(\.number)
+            .sorted()
+        self.benchPlayerNumbers = teamConfigurationStore.configuration.players
+            .filter { !$0.isStarter }
+            .map(\.number)
+            .sorted()
     }
 
     func load() async {
@@ -80,6 +92,14 @@ final class LiveMatchViewModel {
         if !selectedPlayerNumber.isEmpty {
             selections["jugador"] = [selectedPlayerNumber]
         }
+        if selectedEventName == "Cambio" {
+            guard canSubmitSubstitution else {
+                isSubmitting = false
+                return
+            }
+            selections["cambio_out"] = [selectedSubstitutionOutNumber]
+            selections["cambio_in"] = [selectedSubstitutionInNumber]
+        }
 
         do {
             let dto = RegisterEventRequestDTO(
@@ -95,10 +115,11 @@ final class LiveMatchViewModel {
             await pendingEventStore.sendNewlyQueuedEvent(localEvent)
             pendingCount = pendingEventStore.pendingCount(matchId: matchID)
             syncMessage = pendingCount == 0 ? "Sincronizado" : "Hay eventos pendientes"
+            if selectedEventName == "Cambio" {
+                applySubstitutionLocally(out: selectedSubstitutionOutNumber, in: selectedSubstitutionInNumber)
+            }
             await refreshFromBackend()
-            selectedEventName = ""
-            selectedZoneCode = ""
-            selectedPlayerNumber = ""
+            clearPendingSelection()
         } catch let error as APIError {
             errorMessage = error.displayMessage
             syncMessage = "No se pudo sincronizar"
@@ -106,6 +127,32 @@ final class LiveMatchViewModel {
             errorMessage = "Error no controlado"
             syncMessage = "No se pudo sincronizar"
         }
+    }
+
+    var canSubmitSubstitution: Bool {
+        !selectedSubstitutionOutNumber.isEmpty &&
+        !selectedSubstitutionInNumber.isEmpty &&
+        selectedSubstitutionOutNumber != selectedSubstitutionInNumber &&
+        onFieldPlayerNumbers.contains(selectedSubstitutionOutNumber) &&
+        benchPlayerNumbers.contains(selectedSubstitutionInNumber)
+    }
+
+    func prepareSubstitutionSelection() {
+        if !onFieldPlayerNumbers.contains(selectedSubstitutionOutNumber) {
+            selectedSubstitutionOutNumber = onFieldPlayerNumbers.first ?? ""
+        }
+        if !benchPlayerNumbers.contains(selectedSubstitutionInNumber) {
+            selectedSubstitutionInNumber = benchPlayerNumbers.first ?? ""
+        }
+        selectedEventName = "Cambio"
+    }
+
+    func clearPendingSelection() {
+        selectedEventName = ""
+        selectedZoneCode = ""
+        selectedPlayerNumber = ""
+        selectedSubstitutionOutNumber = ""
+        selectedSubstitutionInNumber = ""
     }
 
     func undoLastEvent() async {
@@ -185,15 +232,23 @@ final class LiveMatchViewModel {
             title = "\(bundle.meta.teams.home) vs \(bundle.meta.teams.away)"
             activeMatchStore.updateVisibleScore(home: bundle.meta.score.home, away: bundle.meta.score.away)
             scoreText = "\(bundle.meta.score.home) - \(bundle.meta.score.away)"
+            syncLineup(from: bundle)
             recentEvents = bundle.events.suffix(8).reversed().map { event in
                 let eventName = event.selections["evento"]?.first ?? "Evento"
                 let team = event.selections["equipo"]?.first ?? "-"
                 let player = event.selections["jugador"]?.first ?? "-"
                 let zone = event.selections["zona"]?.first ?? "-"
+                let changeOut = event.selections["cambio_out"]?.first
+                let changeIn = event.selections["cambio_in"]?.first
+                let subtitle = if eventName == "Cambio", let changeOut, let changeIn {
+                    "\(team) · Sale \(changeOut) · Entra \(changeIn)"
+                } else {
+                    "\(team) · Jugador \(player) · Zona \(zone)"
+                }
                 return RecentEvent(
                     id: UUID(),
                     title: eventName,
-                    subtitle: "\(team) · Jugador \(player) · Zona \(zone)"
+                    subtitle: subtitle
                 )
             }
         } catch let error as APIError {
@@ -224,5 +279,38 @@ final class LiveMatchViewModel {
         statusText = activeMatchStore.statusText()
         scoreText = "\(activeMatch.scoreHomeVisible) - \(activeMatch.scoreAwayVisible)"
         pendingCount = pendingEventStore.pendingCount(matchId: matchID)
+    }
+
+    private func syncLineup(from bundle: MatchExportBundle) {
+        var onField = Set(bundle.lineup.ownTeam.starting)
+        var bench = Set(bundle.lineup.ownTeam.bench)
+
+        if onField.isEmpty && bench.isEmpty {
+            onField = Set(teamConfigurationStore.configuration.players.filter(\.isStarter).map(\.number))
+            bench = Set(teamConfigurationStore.configuration.players.filter { !$0.isStarter }.map(\.number))
+        }
+
+        for event in bundle.events {
+            guard event.selections["evento"]?.first == "Cambio" else { continue }
+            guard let outNumber = event.selections["cambio_out"]?.first,
+                  let inNumber = event.selections["cambio_in"]?.first else { continue }
+            onField.remove(outNumber)
+            bench.remove(inNumber)
+            onField.insert(inNumber)
+            bench.insert(outNumber)
+        }
+
+        onFieldPlayerNumbers = onField.sorted()
+        benchPlayerNumbers = bench.sorted()
+    }
+
+    private func applySubstitutionLocally(out outNumber: String, in inNumber: String) {
+        guard onFieldPlayerNumbers.contains(outNumber), benchPlayerNumbers.contains(inNumber) else { return }
+        onFieldPlayerNumbers.removeAll { $0 == outNumber }
+        benchPlayerNumbers.removeAll { $0 == inNumber }
+        onFieldPlayerNumbers.append(inNumber)
+        benchPlayerNumbers.append(outNumber)
+        onFieldPlayerNumbers.sort()
+        benchPlayerNumbers.sort()
     }
 }
