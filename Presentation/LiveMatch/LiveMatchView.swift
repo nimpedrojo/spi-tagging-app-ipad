@@ -3,7 +3,6 @@ import SwiftUI
 struct LiveMatchView: View {
     @Environment(AppDependencies.self) private var dependencies
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var scenePhase
     let matchID: String
 
     @State private var viewModel: LiveMatchViewModel?
@@ -20,15 +19,8 @@ struct LiveMatchView: View {
                     .task {
                         await viewModel.load()
                     }
-                    .onChange(of: scenePhase) { _, newPhase in
-                        if newPhase == .active {
-                            Task {
-                                await viewModel.retryPendingEvents()
-                            }
-                        }
-                    }
                     .onDisappear {
-                        viewModel.stopTimer()
+                        viewModel.leaveMatch()
                     }
             } else {
                 ProgressView()
@@ -70,6 +62,7 @@ struct LiveMatchView: View {
 
                 divider
                 eventBoard(viewModel: viewModel, compact: compact)
+                    .disabled(viewModel.hasUncommittedEvent)
                     .frame(height: footerHeight)
             }
             .background(Color(red: 0.98, green: 0.985, blue: 0.99))
@@ -93,6 +86,7 @@ struct LiveMatchView: View {
 
             VStack {
                 pitch(viewModel: viewModel, compact: compact)
+                    .disabled(viewModel.hasUncommittedEvent)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .padding(compact ? 10 : 18)
@@ -111,6 +105,7 @@ struct LiveMatchView: View {
         VStack(spacing: 0) {
             VStack {
                 pitch(viewModel: viewModel, compact: compact)
+                    .disabled(viewModel.hasUncommittedEvent)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             .padding(compact ? 10 : 18)
@@ -176,10 +171,12 @@ struct LiveMatchView: View {
                     viewModel.startTimerIfNeeded()
                 }
 
-                actionButton("FINALIZAR\nPARTIDO", isPrimary: true, compact: compact) {
-                    viewModel.finishMatch()
+                actionButton("SALIR Y\nCONSERVAR", isPrimary: true, compact: compact) {
+                    viewModel.leaveMatch()
                     dismiss()
                 }
+                .accessibilityLabel("Salir y conservar")
+                .disabled(viewModel.isSubmitting)
             }
         }
         .padding(.horizontal, compact ? 14 : 24)
@@ -272,6 +269,11 @@ struct LiveMatchView: View {
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .foregroundStyle(Color(red: 0.45, green: 0.50, blue: 0.58))
             }
+            if viewModel.pendingCount > 0 {
+                Text("Sin envío confirmado: \(viewModel.pendingCount)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding(compact ? 12 : 18)
         .frame(maxHeight: .infinity, alignment: .top)
@@ -300,6 +302,7 @@ struct LiveMatchView: View {
                 }
             }
             .pickerStyle(.menu)
+            .disabled(viewModel.hasUncommittedEvent)
             .padding(.horizontal, 16)
             .frame(maxWidth: .infinity, minHeight: compact ? 46 : 54, alignment: .leading)
             .background(.white)
@@ -317,8 +320,10 @@ struct LiveMatchView: View {
                     .foregroundStyle(.red)
             }
 
-            Button(viewModel.isSubmitting ? "REGISTRANDO..." : "CONFIRMAR EVENTO") {
-                if viewModel.selectedEventName == "Cambio" {
+            Button(viewModel.isSubmitting ? "REGISTRANDO..." : viewModel.hasUncommittedEvent ? "REINTENTAR" : "CONFIRMAR EVENTO") {
+                if viewModel.hasUncommittedEvent {
+                    Task { await viewModel.registerEvent() }
+                } else if viewModel.selectedEventName == "Cambio" {
                     viewModel.prepareSubstitutionSelection()
                     isShowingSubstitutionModal = true
                 } else {
@@ -336,6 +341,7 @@ struct LiveMatchView: View {
             Button("DESCARTAR EVENTO") {
                 viewModel.clearPendingSelection()
             }
+            .disabled(viewModel.isSubmitting)
             .font(.system(size: 14, weight: .bold, design: .rounded))
             .foregroundStyle(Color(red: 0.50, green: 0.56, blue: 0.64))
             .frame(maxWidth: .infinity)
@@ -566,6 +572,7 @@ struct LiveMatchView: View {
                             Text(number).tag(number)
                         }
                     }
+                    .disabled(viewModel.hasUncommittedEvent)
                 }
 
                 Section("Entra") {
@@ -575,6 +582,7 @@ struct LiveMatchView: View {
                             Text(number).tag(number)
                         }
                     }
+                    .disabled(viewModel.hasUncommittedEvent)
                 }
 
                 if let errorMessage = viewModel.errorMessage {
@@ -591,17 +599,17 @@ struct LiveMatchView: View {
                         viewModel.clearPendingSelection()
                         isShowingSubstitutionModal = false
                     }
+                    .disabled(viewModel.isSubmitting)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(viewModel.isSubmitting ? "Guardando..." : "Confirmar") {
+                    Button(viewModel.isSubmitting ? "Guardando..." : viewModel.hasUncommittedEvent ? "Reintentar" : "Confirmar") {
                         Task {
-                            await viewModel.registerEvent()
-                            if viewModel.errorMessage == nil {
+                            if await viewModel.registerEvent() {
                                 isShowingSubstitutionModal = false
                             }
                         }
                     }
-                    .disabled(viewModel.isSubmitting || !viewModel.canSubmitSubstitution)
+                    .disabled(viewModel.isSubmitting || (!viewModel.hasUncommittedEvent && !viewModel.canSubmitSubstitution))
                 }
             }
         }

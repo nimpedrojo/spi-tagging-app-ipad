@@ -5,7 +5,6 @@ import Observation
 @Observable
 final class AppDependencies {
     let configuration: AppConfiguration
-    let persistence: PersistenceController
     let apiClient: APIClient
     let authenticationService: AuthenticationService
     let catalogService: CatalogService
@@ -17,7 +16,6 @@ final class AppDependencies {
 
     init(
         configuration: AppConfiguration,
-        persistence: PersistenceController,
         apiClient: APIClient,
         authenticationService: AuthenticationService,
         catalogService: CatalogService,
@@ -28,7 +26,6 @@ final class AppDependencies {
         sessionStore: SessionStore
     ) {
         self.configuration = configuration
-        self.persistence = persistence
         self.apiClient = apiClient
         self.authenticationService = authenticationService
         self.catalogService = catalogService
@@ -40,9 +37,9 @@ final class AppDependencies {
     }
 
     @MainActor
-    static func bootstrap() -> AppDependencies {
+    static func bootstrap() throws -> AppDependencies {
         let configuration = AppConfiguration.default
-        let persistence = PersistenceController.shared
+        let persistence = try PersistenceController()
         let httpClient = URLSessionHTTPClient()
         let apiClient = LiveAPIClient(
             configuration: configuration,
@@ -59,7 +56,6 @@ final class AppDependencies {
 
         return AppDependencies(
             configuration: configuration,
-            persistence: persistence,
             apiClient: apiClient,
             authenticationService: authenticationService,
             catalogService: catalogService,

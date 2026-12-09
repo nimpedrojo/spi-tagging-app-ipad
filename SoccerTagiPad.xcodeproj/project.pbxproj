@@ -53,6 +53,7 @@
 		A1000000000000000000002E /* ActiveMatchStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000031 /* ActiveMatchStoreTests.swift */; };
 		A1000000000000000000002F /* PendingEventStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000032 /* PendingEventStore.swift */; };
 		A10000000000000000000030 /* PendingEventStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000033 /* PendingEventStoreTests.swift */; };
+		A10000000000000000000031 /* PersistenceIntegrityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000034 /* PersistenceIntegrityTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -114,6 +115,7 @@
 		A20000000000000000000031 /* ActiveMatchStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveMatchStoreTests.swift; sourceTree = "<group>"; };
 		A20000000000000000000032 /* PendingEventStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingEventStore.swift; sourceTree = "<group>"; };
 		A20000000000000000000033 /* PendingEventStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PendingEventStoreTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000034 /* PersistenceIntegrityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceIntegrityTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -222,6 +224,7 @@
 				A20000000000000000000014 /* AuthDTOTests.swift */,
 				A20000000000000000000031 /* ActiveMatchStoreTests.swift */,
 				A20000000000000000000033 /* PendingEventStoreTests.swift */,
+				A20000000000000000000034 /* PersistenceIntegrityTests.swift */,
 				A20000000000000000000021 /* MatchServiceTests.swift */,
 				A70000000000000000000018 /* Support */,
 			);
@@ -561,6 +564,7 @@
 				A10000000000000000000013 /* AuthDTOTests.swift in Sources */,
 				A1000000000000000000002E /* ActiveMatchStoreTests.swift in Sources */,
 				A10000000000000000000030 /* PendingEventStoreTests.swift in Sources */,
+				A10000000000000000000031 /* PersistenceIntegrityTests.swift in Sources */,
 				A1000000000000000000001E /* MatchServiceTests.swift in Sources */,
 				A1000000000000000000001F /* MockHTTPClient.swift in Sources */,
 			);

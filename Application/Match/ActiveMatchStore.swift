@@ -4,21 +4,47 @@ import Observation
 @MainActor
 @Observable
 final class ActiveMatchStore {
+    struct Snapshot {
+        let matchId: String
+        let homeTeam: String
+        let awayTeam: String
+        let playsAs: String
+        let currentPeriod: String
+        let isRunning: Bool
+        let accumulatedElapsedMs: Int
+        let lastStartedAt: Date?
+        let scoreHomeVisible: Int
+        let scoreAwayVisible: Int
+
+        init(_ match: StoredActiveMatch) {
+            matchId = match.matchId
+            homeTeam = match.homeTeam
+            awayTeam = match.awayTeam
+            playsAs = match.playsAs
+            currentPeriod = match.currentPeriod
+            isRunning = match.isRunning
+            accumulatedElapsedMs = match.accumulatedElapsedMs
+            lastStartedAt = match.lastStartedAt
+            scoreHomeVisible = match.scoreHomeVisible
+            scoreAwayVisible = match.scoreAwayVisible
+        }
+    }
+
     private let persistence: PersistenceController
 
-    private(set) var activeMatch: StoredActiveMatch?
+    private(set) var activeMatch: Snapshot?
     var hasActiveMatch: Bool { activeMatch != nil }
 
     init(persistence: PersistenceController) {
         self.persistence = persistence
     }
 
-    func load() {
-        activeMatch = persistence.fetchActiveMatch()
+    func load() throws {
+        activeMatch = try persistence.fetchActiveMatch().map(Snapshot.init)
     }
 
-    func saveNewMatch(matchId: String, homeTeam: String, awayTeam: String, playsAs: String, startedAt: Date = .now) {
-        activeMatch = persistence.upsertActiveMatch(
+    func saveNewMatch(matchId: String, homeTeam: String, awayTeam: String, playsAs: String, startedAt: Date = .now) throws {
+        let saved = try persistence.upsertActiveMatch(
             matchId: matchId,
             homeTeam: homeTeam,
             awayTeam: awayTeam,
@@ -30,12 +56,13 @@ final class ActiveMatchStore {
             scoreHomeVisible: 0,
             scoreAwayVisible: 0
         )
+        activeMatch = Snapshot(saved)
     }
 
-    func start(at date: Date = .now) {
+    func start(at date: Date = .now) throws {
         guard let activeMatch else { return }
         guard !activeMatch.isRunning else { return }
-        persist(
+        try persist(
             currentPeriod: activeMatch.currentPeriod,
             isRunning: true,
             accumulatedElapsedMs: activeMatch.accumulatedElapsedMs,
@@ -45,11 +72,11 @@ final class ActiveMatchStore {
         )
     }
 
-    func pause(at date: Date = .now) {
+    func pause(at date: Date = .now) throws {
         guard let activeMatch else { return }
         guard activeMatch.isRunning else { return }
         let elapsed = elapsedMs(at: date)
-        persist(
+        try persist(
             currentPeriod: activeMatch.currentPeriod,
             isRunning: false,
             accumulatedElapsedMs: elapsed,
@@ -59,13 +86,13 @@ final class ActiveMatchStore {
         )
     }
 
-    func resume(at date: Date = .now) {
-        start(at: date)
+    func resume(at date: Date = .now) throws {
+        try start(at: date)
     }
 
-    func setPeriod(_ period: String) {
+    func setPeriod(_ period: String) throws {
         guard let activeMatch else { return }
-        persist(
+        try persist(
             currentPeriod: period,
             isRunning: activeMatch.isRunning,
             accumulatedElapsedMs: activeMatch.accumulatedElapsedMs,
@@ -75,9 +102,9 @@ final class ActiveMatchStore {
         )
     }
 
-    func updateVisibleScore(home: Int, away: Int) {
+    func updateVisibleScore(home: Int, away: Int) throws {
         guard let activeMatch else { return }
-        persist(
+        try persist(
             currentPeriod: activeMatch.currentPeriod,
             isRunning: activeMatch.isRunning,
             accumulatedElapsedMs: activeMatch.accumulatedElapsedMs,
@@ -105,12 +132,6 @@ final class ActiveMatchStore {
         return activeMatch.isRunning ? "Corriendo" : "Pausado"
     }
 
-    func clear() {
-        persistence.clearActiveMatch()
-        persistence.clearPendingEvents()
-        activeMatch = nil
-    }
-
     private func persist(
         currentPeriod: String,
         isRunning: Bool,
@@ -118,9 +139,9 @@ final class ActiveMatchStore {
         lastStartedAt: Date?,
         scoreHomeVisible: Int,
         scoreAwayVisible: Int
-    ) {
+    ) throws {
         guard let activeMatch else { return }
-        self.activeMatch = persistence.upsertActiveMatch(
+        let saved = try persistence.upsertActiveMatch(
             matchId: activeMatch.matchId,
             homeTeam: activeMatch.homeTeam,
             awayTeam: activeMatch.awayTeam,
@@ -132,6 +153,7 @@ final class ActiveMatchStore {
             scoreHomeVisible: scoreHomeVisible,
             scoreAwayVisible: scoreAwayVisible
         )
+        self.activeMatch = Snapshot(saved)
     }
 
     private static func format(milliseconds: Int) -> String {

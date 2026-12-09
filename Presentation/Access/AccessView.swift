@@ -46,16 +46,15 @@ struct AccessView: View {
                 username: username.trimmingCharacters(in: .whitespacesAndNewlines),
                 password: password
             )
-            let session = dto.toDomain()
+            try dependencies.sessionStore.persistSession(dto.toDomain())
             dependencies.teamConfigurationStore.replaceFromLogin(
                 teamName: dto.teamName,
                 teamConfig: dto.teamConfig
             )
-            await dependencies.sessionStore.persistSession(session)
         } catch let error as APIError {
             errorMessage = error.displayMessage
         } catch {
-            errorMessage = "Error no controlado"
+            errorMessage = "No se pudo guardar la sesión en este dispositivo."
         }
     }
 }

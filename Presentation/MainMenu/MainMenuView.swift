@@ -2,6 +2,7 @@ import SwiftUI
 
 struct MainMenuView: View {
     @Environment(AppDependencies.self) private var dependencies
+    @State private var logoutFailed = false
 
     var body: some View {
         List {
@@ -40,15 +41,21 @@ struct MainMenuView: View {
             }
 
             Section {
-                Button("Cerrar sesion") {
-                    Task {
-                        dependencies.activeMatchStore.clear()
-                        await dependencies.sessionStore.clearSession()
+                Button("Cerrar sesión") {
+                    do {
+                        try dependencies.sessionStore.clearSession()
+                    } catch {
+                        logoutFailed = true
                     }
                 }
                 .foregroundStyle(.red)
             }
         }
         .navigationTitle("Menu")
+        .alert("No se pudo cerrar sesión", isPresented: $logoutFailed) {
+            Button("Aceptar", role: .cancel) {}
+        } message: {
+            Text("La sesión sigue abierta. Puedes volver a intentarlo.")
+        }
     }
 }

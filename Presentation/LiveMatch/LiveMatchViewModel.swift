@@ -10,6 +10,12 @@ final class LiveMatchViewModel {
         let subtitle: String
     }
 
+    private struct EventDraft {
+        let id = UUID()
+        let createdAt = Date.now
+        let request: RegisterEventRequestDTO
+    }
+
     private let matchID: String
     private let matchService: MatchService
     private let catalogService: CatalogService
@@ -18,6 +24,8 @@ final class LiveMatchViewModel {
     private let teamConfigurationStore: TeamConfigurationStore
 
     private var timerTask: Task<Void, Never>?
+    private var eventDraft: EventDraft?
+    var hasUncommittedEvent: Bool { eventDraft != nil }
 
     var title = "Partido"
     var recentEvents: [RecentEvent] = []
@@ -69,19 +77,57 @@ final class LiveMatchViewModel {
 
     func load() async {
         syncFromStoredState()
-        pendingEventStore.load(matchId: matchID)
-        pendingCount = pendingEventStore.pendingCount(matchId: matchID)
+        refreshPendingCount()
         startDisplayRefresh()
         await loadCatalogs()
-        await retryPendingEvents()
         await refreshFromBackend()
     }
 
-    func registerEvent() async {
+    @discardableResult
+    func registerEvent() async -> Bool {
+        guard !isSubmitting else { return false }
+        guard activeMatchStore.activeMatch?.matchId == matchID else {
+            errorMessage = "Este partido ya no está activo en esta vista."
+            return false
+        }
+        if eventDraft == nil {
+            guard let request = makeEventRequest() else { return false }
+            eventDraft = EventDraft(request: request)
+        }
+        guard let draft = eventDraft else { return false }
         isSubmitting = true
         errorMessage = nil
+        syncMessage = nil
         defer { isSubmitting = false }
 
+        let delivery: PendingEventStore.Delivery
+        do {
+            delivery = try await pendingEventStore.recordEvent(draft.request, localID: draft.id, createdAt: draft.createdAt)
+        } catch {
+            errorMessage = "No se pudo guardar el evento. Reintenta o descarta la selección."
+            return false
+        }
+
+        clearPendingSelection()
+        refreshPendingCount()
+        switch delivery {
+        case .confirmed:
+            syncMessage = "Guardado y enviado"
+            await refreshFromBackend()
+        case .unconfirmed:
+            syncMessage = "Guardado en este dispositivo. Envío sin confirmar."
+            if let out = draft.request.selections["cambio_out"]?.first,
+               let incoming = draft.request.selections["cambio_in"]?.first {
+                applySubstitutionLocally(out: out, in: incoming)
+            }
+        case .statusNotSaved:
+            syncMessage = "Evento guardado. No se pudo guardar el estado del envío."
+        }
+        return true
+    }
+
+    private func makeEventRequest() -> RegisterEventRequestDTO? {
+        guard !selectedEventName.isEmpty else { return nil }
         var selections: [String: [String]] = [
             "evento": [selectedEventName],
             "equipo": [selectedTeamLabel]
@@ -93,40 +139,17 @@ final class LiveMatchViewModel {
             selections["jugador"] = [selectedPlayerNumber]
         }
         if selectedEventName == "Cambio" {
-            guard canSubmitSubstitution else {
-                isSubmitting = false
-                return
-            }
+            guard canSubmitSubstitution else { return nil }
             selections["cambio_out"] = [selectedSubstitutionOutNumber]
             selections["cambio_in"] = [selectedSubstitutionInNumber]
         }
-
-        do {
-            let dto = RegisterEventRequestDTO(
-                matchId: matchID,
-                period: selectedPeriod,
-                tMatchMs: activeMatchStore.elapsedMs(),
-                selections: selections,
-                notes: nil
-            )
-            let localEvent = try pendingEventStore.enqueueEvent(dto)
-            pendingCount = pendingEventStore.pendingCount(matchId: matchID)
-            syncMessage = "Sincronizando..."
-            await pendingEventStore.sendNewlyQueuedEvent(localEvent)
-            pendingCount = pendingEventStore.pendingCount(matchId: matchID)
-            syncMessage = pendingCount == 0 ? "Sincronizado" : "Hay eventos pendientes"
-            if selectedEventName == "Cambio" {
-                applySubstitutionLocally(out: selectedSubstitutionOutNumber, in: selectedSubstitutionInNumber)
-            }
-            await refreshFromBackend()
-            clearPendingSelection()
-        } catch let error as APIError {
-            errorMessage = error.displayMessage
-            syncMessage = "No se pudo sincronizar"
-        } catch {
-            errorMessage = "Error no controlado"
-            syncMessage = "No se pudo sincronizar"
-        }
+        return RegisterEventRequestDTO(
+            matchId: matchID,
+            period: selectedPeriod,
+            tMatchMs: activeMatchStore.elapsedMs(),
+            selections: selections,
+            notes: nil
+        )
     }
 
     var canSubmitSubstitution: Bool {
@@ -148,6 +171,7 @@ final class LiveMatchViewModel {
     }
 
     func clearPendingSelection() {
+        eventDraft = nil
         selectedEventName = ""
         selectedZoneCode = ""
         selectedPlayerNumber = ""
@@ -166,43 +190,35 @@ final class LiveMatchViewModel {
         }
     }
 
-    func finishMatch() {
-        stopDisplayRefresh()
-        activeMatchStore.clear()
-    }
-
-    func stopTimer() {
+    func leaveMatch() {
         stopDisplayRefresh()
     }
 
     func pauseTimer() {
-        activeMatchStore.pause()
-        syncFromStoredState()
-    }
-
-    func resumeTimer() {
-        activeMatchStore.resume()
-        syncFromStoredState()
+        updateClock { try activeMatchStore.pause() }
     }
 
     func startTimerIfNeeded() {
-        if activeMatchStore.activeMatch?.isRunning == false {
-            activeMatchStore.start()
+        updateClock { try activeMatchStore.start() }
+    }
+
+    private func updateClock(_ update: () throws -> Void) {
+        guard activeMatchStore.activeMatch?.matchId == matchID else { return }
+        do {
+            try update()
             syncFromStoredState()
+            errorMessage = nil
+        } catch {
+            errorMessage = "No se pudo guardar el cambio de reloj."
         }
     }
 
-    func updatePeriod(_ period: String) {
-        selectedPeriod = period
-        activeMatchStore.setPeriod(period)
-        syncFromStoredState()
-    }
-
-    func retryPendingEvents() async {
-        await pendingEventStore.retryPendingEvents(matchId: matchID)
-        pendingCount = pendingEventStore.pendingCount(matchId: matchID)
-        syncMessage = pendingCount == 0 ? "Sincronizado" : "Hay eventos pendientes"
-        await refreshFromBackend()
+    private func refreshPendingCount() {
+        do {
+            pendingCount = try pendingEventStore.pendingCount(matchId: matchID)
+        } catch {
+            errorMessage = "No se pudieron leer los eventos locales."
+        }
     }
 
     private func stopDisplayRefresh() {
@@ -229,8 +245,14 @@ final class LiveMatchViewModel {
     private func refreshFromBackend() async {
         do {
             let bundle = try await matchService.exportMatch(matchId: matchID)
+            guard activeMatchStore.activeMatch?.matchId == matchID else { return }
+            do {
+                try activeMatchStore.updateVisibleScore(home: bundle.meta.score.home, away: bundle.meta.score.away)
+            } catch {
+                errorMessage = "No se pudo guardar el marcador recibido."
+                return
+            }
             title = "\(bundle.meta.teams.home) vs \(bundle.meta.teams.away)"
-            activeMatchStore.updateVisibleScore(home: bundle.meta.score.home, away: bundle.meta.score.away)
             scoreText = "\(bundle.meta.score.home) - \(bundle.meta.score.away)"
             syncLineup(from: bundle)
             recentEvents = bundle.events.suffix(8).reversed().map { event in
@@ -278,7 +300,6 @@ final class LiveMatchViewModel {
         formattedTimer = activeMatchStore.formattedElapsed()
         statusText = activeMatchStore.statusText()
         scoreText = "\(activeMatch.scoreHomeVisible) - \(activeMatch.scoreAwayVisible)"
-        pendingCount = pendingEventStore.pendingCount(matchId: matchID)
     }
 
     private func syncLineup(from bundle: MatchExportBundle) {

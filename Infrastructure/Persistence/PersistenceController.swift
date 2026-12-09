@@ -3,119 +3,130 @@ import SwiftData
 
 @MainActor
 final class PersistenceController {
-    static let shared = PersistenceController()
-
-    let container: ModelContainer
-
-    init(inMemory: Bool = false) {
-        let schema = Schema([
-            StoredSession.self,
-            StoredActiveMatch.self,
-            StoredPendingEvent.self
-        ])
-
-        let configuration = Self.makeConfiguration(schema: schema, inMemory: inMemory)
-        container = Self.makeContainer(schema: schema, configuration: configuration, inMemory: inMemory)
+    enum StoreError: Error {
+        case invalidStoreHeader
+        case orphanedStoreAuxiliaries
+        case conflictingEventID
+        case missingQueuedEvent
+        case cannotRestoreStore(backupDirectory: URL)
     }
 
-    private static func makeConfiguration(schema: Schema, inMemory: Bool) -> ModelConfiguration {
+    private static let companionSuffixes = ["-wal", "-shm", ".sqlite", ".sqlite-wal", ".sqlite-shm"]
+    private let container: ModelContainer
+    private var context: ModelContext
+    private let beforeFetch: () throws -> Void
+    private let saveChanges: (ModelContext) throws -> Void
+
+    init(
+        inMemory: Bool = false,
+        storeURL: URL? = nil,
+        beforeFetch: @escaping () throws -> Void = {},
+        saveChanges: @escaping (ModelContext) throws -> Void = { try $0.save() }
+    ) throws {
+        let schema = Schema([StoredSession.self, StoredActiveMatch.self, StoredPendingEvent.self])
+        let container: ModelContainer
         if inMemory {
-            return ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+            let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+            container = try ModelContainer(for: schema, configurations: [configuration])
+        } else {
+            let url = storeURL ?? URL.applicationSupportDirectory
+                .appending(path: "SoccerTagiPad", directoryHint: .isDirectory)
+                .appending(path: "SoccerTag.store")
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            container = try Self.openPersistentStore(at: url, schema: schema)
         }
-
-        return ModelConfiguration(schema: schema, url: storeURL)
+        self.container = container
+        context = Self.makeContext(container)
+        self.beforeFetch = beforeFetch
+        self.saveChanges = saveChanges
     }
 
-    private static func makeContainer(
-        schema: Schema,
-        configuration: ModelConfiguration,
-        inMemory: Bool
-    ) -> ModelContainer {
-        do {
+    private static func makeContext(_ container: ModelContainer) -> ModelContext {
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        return context
+    }
+
+    private static func openPersistentStore(at url: URL, schema: Schema) throws -> ModelContainer {
+        let companions = companionSuffixes.map { URL(fileURLWithPath: url.path + $0) }
+        let existingCompanions = companions.filter { FileManager.default.fileExists(atPath: $0.path) }
+        let exists = try hasSQLiteHeader(at: url)
+        let configuration = ModelConfiguration(schema: schema, url: url)
+        guard exists else {
+            guard existingCompanions.isEmpty else { throw StoreError.orphanedStoreAuxiliaries }
             return try ModelContainer(for: schema, configurations: [configuration])
-        } catch {
-            guard !inMemory else {
-                fatalError("Unable to create in-memory ModelContainer: \(error)")
-            }
-
-            do {
-                try removePersistentStoreFiles()
-                return try ModelContainer(for: schema, configurations: [configuration])
-            } catch {
-                fatalError("Unable to recreate ModelContainer after resetting store: \(error)")
-            }
         }
-    }
 
-    private static var storeURL: URL {
-        let appSupport = URL.applicationSupportDirectory
-        let directory = appSupport.appending(path: "SoccerTagiPad", directoryHint: .isDirectory)
-
+        // SwiftData can change an existing SHM during a failed open. There are no app writers yet.
+        let backup = try OpeningBackup(store: url, companions: existingCompanions)
+        let container: ModelContainer
         do {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            container = try ModelContainer(for: schema, configurations: [configuration])
         } catch {
-            fatalError("Unable to create Application Support directory: \(error)")
+            try backup.restoreChangedFiles()
+            backup.discard()
+            throw error
         }
-
-        return directory.appending(path: "SoccerTag.store")
+        backup.discard()
+        return container
     }
 
-    private static func removePersistentStoreFiles() throws {
-        let fileManager = FileManager.default
-        let baseURL = storeURL
-        let urls = [
-            baseURL,
-            baseURL.appendingPathExtension("sqlite"),
-            baseURL.appendingPathExtension("sqlite-shm"),
-            baseURL.appendingPathExtension("sqlite-wal"),
-            baseURL.deletingPathExtension().appendingPathExtension("store"),
-            baseURL.deletingPathExtension().appendingPathExtension("store-shm"),
-            baseURL.deletingPathExtension().appendingPathExtension("store-wal")
-        ]
-
-        for url in urls where fileManager.fileExists(atPath: url.path()) {
-            try fileManager.removeItem(at: url)
+    private static func hasSQLiteHeader(at url: URL) throws -> Bool {
+        let file: FileHandle
+        do {
+            file = try FileHandle(forReadingFrom: url)
+        } catch let error as CocoaError where error.code == .fileNoSuchFile || error.code == .fileReadNoSuchFile {
+            return false
         }
-    }
+        defer { try? file.close() }
 
-    func fetchCurrentSession() -> StoredSession? {
-        let descriptor = FetchDescriptor<StoredSession>(
-            sortBy: [SortDescriptor(\.createdAt, order: .reverse)]
-        )
-        return try? container.mainContext.fetch(descriptor).first
-    }
-
-    @discardableResult
-    func upsertSession(userId: Int, username: String, teamName: String?) -> StoredSession {
-        if let existing = fetchSession(for: userId) {
-            existing.username = username
-            existing.teamName = teamName
-            save()
-            return existing
+        // Reject non-SQLite files before SQLite can touch their WAL or SHM companions.
+        let sqliteHeader = Data("SQLite format 3\0".utf8)
+        guard try file.read(upToCount: sqliteHeader.count) == sqliteHeader else {
+            throw StoreError.invalidStoreHeader
         }
-
-        let session = StoredSession(userId: userId, username: username, teamName: teamName)
-        container.mainContext.insert(session)
-        save()
-        return session
+        return true
     }
 
-    func clearSession() {
-        let descriptor = FetchDescriptor<StoredSession>()
-        if let sessions = try? container.mainContext.fetch(descriptor) {
-            sessions.forEach { container.mainContext.delete($0) }
-            save()
+    func fetchCurrentSession() throws -> StoredSession? {
+        var descriptor = FetchDescriptor<StoredSession>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
+        descriptor.fetchLimit = 1
+        return try fetch(descriptor).first
+    }
+
+    func upsertSession(userId: Int, username: String, teamName: String?) throws -> StoredSession {
+        let descriptor = FetchDescriptor<StoredSession>(predicate: #Predicate { $0.userId == userId })
+        let existing = try fetch(descriptor).first
+        return try write {
+            if let existing {
+                existing.username = username
+                existing.teamName = teamName
+                return existing
+            }
+            let session = StoredSession(userId: userId, username: username, teamName: teamName)
+            context.insert(session)
+            return session
         }
     }
 
-    func fetchActiveMatch() -> StoredActiveMatch? {
-        let descriptor = FetchDescriptor<StoredActiveMatch>(
-            sortBy: [SortDescriptor(\.createdAt, order: .reverse)]
-        )
-        return try? container.mainContext.fetch(descriptor).first
+    func clearSession() throws {
+        let sessions = try fetch(FetchDescriptor<StoredSession>())
+        try write {
+            sessions.forEach { context.delete($0) }
+        }
     }
 
-    @discardableResult
+    func fetchActiveMatch() throws -> StoredActiveMatch? {
+        var descriptor = FetchDescriptor<StoredActiveMatch>(sortBy: [SortDescriptor(\.createdAt, order: .reverse)])
+        descriptor.fetchLimit = 1
+        return try fetch(descriptor).first
+    }
+
+    func fetchActiveMatch(matchId: String) throws -> StoredActiveMatch? {
+        let descriptor = FetchDescriptor<StoredActiveMatch>(predicate: #Predicate { $0.matchId == matchId })
+        return try fetch(descriptor).first
+    }
+
     func upsertActiveMatch(
         matchId: String,
         homeTeam: String,
@@ -127,78 +138,49 @@ final class PersistenceController {
         lastStartedAt: Date?,
         scoreHomeVisible: Int,
         scoreAwayVisible: Int
-    ) -> StoredActiveMatch {
-        if let existing = fetchActiveMatch(matchId: matchId) {
-            existing.homeTeam = homeTeam
-            existing.awayTeam = awayTeam
-            existing.playsAs = playsAs
-            existing.currentPeriod = currentPeriod
-            existing.isRunning = isRunning
-            existing.accumulatedElapsedMs = accumulatedElapsedMs
-            existing.lastStartedAt = lastStartedAt
-            existing.scoreHomeVisible = scoreHomeVisible
-            existing.scoreAwayVisible = scoreAwayVisible
-            save()
-            return existing
-        }
-
-        clearActiveMatch()
-        let activeMatch = StoredActiveMatch(
-            matchId: matchId,
-            homeTeam: homeTeam,
-            awayTeam: awayTeam,
-            playsAs: playsAs,
-            currentPeriod: currentPeriod,
-            isRunning: isRunning,
-            accumulatedElapsedMs: accumulatedElapsedMs,
-            lastStartedAt: lastStartedAt,
-            scoreHomeVisible: scoreHomeVisible,
-            scoreAwayVisible: scoreAwayVisible
-        )
-        container.mainContext.insert(activeMatch)
-        save()
-        return activeMatch
-    }
-
-    func clearActiveMatch() {
-        let descriptor = FetchDescriptor<StoredActiveMatch>()
-        if let matches = try? container.mainContext.fetch(descriptor) {
-            matches.forEach { container.mainContext.delete($0) }
-            save()
-        }
-    }
-
-    func clearPendingEvents() {
-        let descriptor = FetchDescriptor<StoredPendingEvent>()
-        if let events = try? container.mainContext.fetch(descriptor) {
-            events.forEach { container.mainContext.delete($0) }
-            save()
-        }
-    }
-
-    func fetchPendingEvents(matchId: String? = nil) -> [StoredPendingEvent] {
-        let descriptor: FetchDescriptor<StoredPendingEvent>
-        if let matchId {
-            let predicate = #Predicate<StoredPendingEvent> { event in
-                event.matchId == matchId
+    ) throws -> StoredActiveMatch {
+        let existing = try fetchActiveMatch(matchId: matchId)
+        return try write {
+            if let existing {
+                existing.homeTeam = homeTeam
+                existing.awayTeam = awayTeam
+                existing.playsAs = playsAs
+                existing.currentPeriod = currentPeriod
+                existing.isRunning = isRunning
+                existing.accumulatedElapsedMs = accumulatedElapsedMs
+                existing.lastStartedAt = lastStartedAt
+                existing.scoreHomeVisible = scoreHomeVisible
+                existing.scoreAwayVisible = scoreAwayVisible
+                return existing
             }
-            descriptor = FetchDescriptor(
-                predicate: predicate,
-                sortBy: [SortDescriptor(\.createdAt, order: .forward)]
+            let activeMatch = StoredActiveMatch(
+                matchId: matchId,
+                homeTeam: homeTeam,
+                awayTeam: awayTeam,
+                playsAs: playsAs,
+                currentPeriod: currentPeriod,
+                isRunning: isRunning,
+                accumulatedElapsedMs: accumulatedElapsedMs,
+                lastStartedAt: lastStartedAt,
+                scoreHomeVisible: scoreHomeVisible,
+                scoreAwayVisible: scoreAwayVisible
             )
-        } else {
-            descriptor = FetchDescriptor(sortBy: [SortDescriptor(\.createdAt, order: .forward)])
+            context.insert(activeMatch)
+            return activeMatch
         }
-
-        return (try? container.mainContext.fetch(descriptor)) ?? []
     }
 
-    func fetchPendingEvent(localID: UUID) -> StoredPendingEvent? {
-        let predicate = #Predicate<StoredPendingEvent> { event in
-            event.localID == localID
+    func fetchPendingEvents(matchId: String? = nil) throws -> [StoredPendingEvent] {
+        var descriptor = FetchDescriptor<StoredPendingEvent>(sortBy: [SortDescriptor(\.createdAt)])
+        if let matchId {
+            descriptor.predicate = #Predicate { $0.matchId == matchId }
         }
-        let descriptor = FetchDescriptor<StoredPendingEvent>(predicate: predicate)
-        return try? container.mainContext.fetch(descriptor).first
+        return try fetch(descriptor)
+    }
+
+    func fetchPendingEvent(localID: UUID) throws -> StoredPendingEvent? {
+        let descriptor = FetchDescriptor<StoredPendingEvent>(predicate: #Predicate { $0.localID == localID })
+        return try fetch(descriptor).first
     }
 
     @discardableResult
@@ -210,61 +192,85 @@ final class PersistenceController {
         remoteReference: String? = nil,
         clientEventId: String? = nil,
         createdAt: Date = .now
-    ) -> StoredPendingEvent {
-        let event = StoredPendingEvent(
-            localID: localID,
-            matchId: matchId,
-            payloadJSON: payloadJSON,
-            syncStatus: syncStatus,
-            remoteReference: remoteReference,
-            clientEventId: clientEventId,
-            createdAt: createdAt
-        )
-        container.mainContext.insert(event)
-        save()
-        return event
-    }
-
-    func updatePendingEvent(
-        localID: UUID,
-        syncStatus: PendingEventSyncStatus,
-        remoteReference: String? = nil
-    ) {
-        guard let event = fetchPendingEvent(localID: localID) else { return }
-        event.syncStatus = syncStatus
-        if let remoteReference {
-            event.remoteReference = remoteReference
+    ) throws -> StoredPendingEvent {
+        guard try fetchPendingEvent(localID: localID) == nil else {
+            throw StoreError.conflictingEventID
         }
-        save()
-    }
-
-    func countUnsyncedPendingEvents(matchId: String) -> Int {
-        fetchPendingEvents(matchId: matchId)
-            .filter { $0.syncStatus == .pending || $0.syncStatus == .failed || $0.syncStatus == .syncing }
-            .count
-    }
-
-    private func fetchSession(for userId: Int) -> StoredSession? {
-        let predicate = #Predicate<StoredSession> { session in
-            session.userId == userId
+        return try write {
+            let event = StoredPendingEvent(
+                localID: localID,
+                matchId: matchId,
+                payloadJSON: payloadJSON,
+                syncStatus: syncStatus,
+                remoteReference: remoteReference,
+                clientEventId: clientEventId,
+                createdAt: createdAt
+            )
+            context.insert(event)
+            return event
         }
-        let descriptor = FetchDescriptor<StoredSession>(predicate: predicate)
-        return try? container.mainContext.fetch(descriptor).first
     }
 
-    private func fetchActiveMatch(matchId: String) -> StoredActiveMatch? {
-        let predicate = #Predicate<StoredActiveMatch> { match in
-            match.matchId == matchId
-        }
-        let descriptor = FetchDescriptor<StoredActiveMatch>(predicate: predicate)
-        return try? container.mainContext.fetch(descriptor).first
+    func updatePendingEvent(localID: UUID, syncStatus: PendingEventSyncStatus) throws {
+        guard let event = try fetchPendingEvent(localID: localID) else { throw StoreError.missingQueuedEvent }
+        try write { event.syncStatus = syncStatus }
     }
 
-    private func save() {
+    private func fetch<T: PersistentModel>(_ descriptor: FetchDescriptor<T>) throws -> [T] {
+        try beforeFetch()
+        return try context.fetch(descriptor)
+    }
+
+    private func write<T>(_ changes: () -> T) throws -> T {
+        let result = changes()
         do {
-            try container.mainContext.save()
+            try saveChanges(context)
+            return result
         } catch {
-            assertionFailure("SwiftData save failed: \(error)")
+            context.rollback()
+            // Discard cached SwiftData objects, which can retain values from a failed write.
+            context = Self.makeContext(container)
+            throw error
+        }
+    }
+
+    private struct OpeningBackup {
+        let directory: URL
+        let files: [URL]
+
+        init(store: URL, companions: [URL]) throws {
+            let storeDirectory = store.deletingLastPathComponent()
+            directory = storeDirectory.appending(path: "SoccerTag-Recovery-\(UUID().uuidString)", directoryHint: .isDirectory)
+            files = [store] + companions
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+            do {
+                for file in files {
+                    try FileManager.default.copyItem(at: file, to: copyURL(for: file))
+                }
+            } catch {
+                discard()
+                throw error
+            }
+        }
+
+        func restoreChangedFiles() throws {
+            do {
+                for file in files {
+                    let copy = copyURL(for: file)
+                    guard !FileManager.default.contentsEqual(atPath: copy.path, andPath: file.path) else { continue }
+                    try Data(contentsOf: copy, options: .mappedIfSafe).write(to: file, options: .atomic)
+                }
+            } catch {
+                throw StoreError.cannotRestoreStore(backupDirectory: directory)
+            }
+        }
+
+        func discard() {
+            try? FileManager.default.removeItem(at: directory)
+        }
+
+        private func copyURL(for file: URL) -> URL {
+            directory.appending(path: file.lastPathComponent)
         }
     }
 }

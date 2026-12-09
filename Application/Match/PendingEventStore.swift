@@ -1,69 +1,60 @@
 import Foundation
-import Observation
 
 @MainActor
-@Observable
 final class PendingEventStore {
+    enum Delivery: Equatable {
+        case confirmed
+        case unconfirmed
+        case statusNotSaved
+    }
+
     private let persistence: PersistenceController
     private let apiClient: APIClient
     private let encoder = JSONEncoder()
     private let decoder = JSONDecoder()
-
-    private(set) var pendingEvents: [StoredPendingEvent] = []
 
     init(persistence: PersistenceController, apiClient: APIClient) {
         self.persistence = persistence
         self.apiClient = apiClient
     }
 
-    func load(matchId: String? = nil) {
-        pendingEvents = persistence.fetchPendingEvents(matchId: matchId)
+    func pendingCount(matchId: String) throws -> Int {
+        try persistence.fetchPendingEvents(matchId: matchId).filter { $0.syncStatus != .synced }.count
     }
 
-    func pendingCount(matchId: String) -> Int {
-        persistence.countUnsyncedPendingEvents(matchId: matchId)
-    }
+    func recordEvent(_ request: RegisterEventRequestDTO, localID: UUID, createdAt: Date) async throws -> Delivery {
+        if let existing = try persistence.fetchPendingEvent(localID: localID) {
+            let savedRequest = try decoder.decode(RegisterEventRequestDTO.self, from: Data(existing.payloadJSON.utf8))
+            guard savedRequest == request, existing.matchId == request.matchId else {
+                throw PersistenceController.StoreError.conflictingEventID
+            }
+            return existing.syncStatus == .synced ? .confirmed : .unconfirmed
+        }
 
-    @discardableResult
-    func enqueueEvent(_ requestDTO: RegisterEventRequestDTO) throws -> StoredPendingEvent {
-        let payloadJSON = String(data: try encoder.encode(requestDTO), encoding: .utf8) ?? "{}"
-        let clientEventID = UUID().uuidString
-        let event = persistence.insertPendingEvent(
-            matchId: requestDTO.matchId,
-            payloadJSON: payloadJSON,
-            syncStatus: .pending,
-            remoteReference: nil,
-            clientEventId: clientEventID
+        // Commit the payload and reserve its only automatic delivery in one write.
+        // Reopening never interprets a saved row as permission to send again.
+        try persistence.insertPendingEvent(
+            localID: localID,
+            matchId: request.matchId,
+            payloadJSON: String(decoding: try encoder.encode(request), as: UTF8.self),
+            syncStatus: .syncing,
+            clientEventId: localID.uuidString,
+            createdAt: createdAt
         )
-        load(matchId: requestDTO.matchId)
-        return event
-    }
 
-    func sendNewlyQueuedEvent(_ event: StoredPendingEvent) async {
-        await syncEvent(localID: event.localID)
-    }
-
-    func retryPendingEvents(matchId: String) async {
-        let candidates = persistence.fetchPendingEvents(matchId: matchId)
-            .filter { $0.syncStatus == .pending || $0.syncStatus == .failed }
-
-        for event in candidates {
-            await syncEvent(localID: event.localID)
-        }
-
-        load(matchId: matchId)
-    }
-
-    private func syncEvent(localID: UUID) async {
-        guard let event = persistence.fetchPendingEvent(localID: localID) else { return }
-        persistence.updatePendingEvent(localID: localID, syncStatus: .syncing)
-
+        let status: PendingEventSyncStatus
         do {
-            let dto = try decoder.decode(RegisterEventRequestDTO.self, from: Data(event.payloadJSON.utf8))
-            _ = try await apiClient.registerEvent(dto)
-            persistence.updatePendingEvent(localID: localID, syncStatus: .synced, remoteReference: nil)
+            let response = try await apiClient.registerEvent(request)
+            status = response.ok ? .synced : .failed
         } catch {
-            persistence.updatePendingEvent(localID: localID, syncStatus: .failed)
+            status = .failed
         }
+        do {
+            try persistence.updatePendingEvent(localID: localID, syncStatus: status)
+        } catch {
+            // The capture was committed. A failed status write must not trigger another POST.
+            return .statusNotSaved
+        }
+        return status == .synced ? .confirmed : .unconfirmed
     }
 }

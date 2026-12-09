@@ -3,38 +3,38 @@ import XCTest
 
 @MainActor
 final class SessionStoreTests: XCTestCase {
-    func testPersistAndLoadSession() async {
-        let persistence = PersistenceController(inMemory: true)
+    func testPersistAndLoadSession() async throws {
+        let persistence = try PersistenceController(inMemory: true)
         let store = SessionStore(persistence: persistence)
 
-        await store.persistSession(userId: 42, username: "pedro", teamName: "SoccerTag")
+        try store.persistSession(userId: 42, username: "pedro", teamName: "SoccerTag")
         XCTAssertTrue(store.hasSession)
         XCTAssertEqual(store.currentSession?.username, "pedro")
 
         let anotherStore = SessionStore(persistence: persistence)
-        await anotherStore.loadSession()
+        try anotherStore.loadSession()
 
         XCTAssertTrue(anotherStore.hasSession)
         XCTAssertEqual(anotherStore.currentSession?.userId, 42)
         XCTAssertEqual(anotherStore.currentSession?.teamName, "SoccerTag")
     }
 
-    func testClearSessionRemovesPersistedSession() async {
-        let persistence = PersistenceController(inMemory: true)
+    func testClearSessionRemovesPersistedSession() async throws {
+        let persistence = try PersistenceController(inMemory: true)
         let store = SessionStore(persistence: persistence)
 
-        await store.persistSession(userId: 1, username: "demo", teamName: nil)
-        await store.clearSession()
+        try store.persistSession(userId: 1, username: "demo", teamName: nil)
+        try store.clearSession()
 
         XCTAssertFalse(store.hasSession)
-        XCTAssertNil(persistence.fetchCurrentSession())
+        XCTAssertNil(try persistence.fetchCurrentSession())
     }
 
-    func testPersistAuthSessionMapsDomainToStoredSession() async {
-        let persistence = PersistenceController(inMemory: true)
+    func testPersistAuthSessionMapsDomainToStoredSession() async throws {
+        let persistence = try PersistenceController(inMemory: true)
         let store = SessionStore(persistence: persistence)
 
-        await store.persistSession(
+        try store.persistSession(
             AuthSession(userId: 7, username: "coach", teamName: "Senior A")
         )
 
