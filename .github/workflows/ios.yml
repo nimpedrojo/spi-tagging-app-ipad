@@ -22,12 +22,14 @@ jobs:
         family: [iPhone, iPad]
     env:
       SOCCERTAG_FAMILY: ${{ matrix.family }}
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Build and verify minimum deployment target
         run: |
+          test -x "$DEVELOPER_DIR/usr/bin/xcodebuild"
           xcodebuild -version
           xcodebuild -project SoccerTagiPad.xcodeproj -scheme SoccerTagiPad \
             -configuration Release -destination 'generic/platform=iOS' \
