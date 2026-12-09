@@ -4,6 +4,7 @@
 import argparse
 import json
 from pathlib import Path
+import plistlib
 import shutil
 import sqlite3
 import subprocess
@@ -14,10 +15,19 @@ BUNDLE = "com.nimpedrojo.SoccerTagiPad"
 
 def collect(simulator, session, output):
     devices = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "-j", "devices", "available"]))["devices"]
-    if not any(d["udid"] == simulator for group in devices.values() for d in group):
+    device = next((d for group in devices.values() for d in group if d["udid"] == simulator), None)
+    if not device:
         raise SystemExit("The destination must be an available local simulator")
-    app = Path(subprocess.check_output(["xcrun", "simctl", "get_app_container", simulator, BUNDLE, "data"], text=True).strip())
-    directory = app / "tmp" / f"SoccerTagUITests-{session}"
+    device_data = Path(device["dataPath"])
+    containers = device_data / "Containers/Data/Application"
+    sessions = list(containers.glob(f"*/tmp/SoccerTagUITests-{session}"))
+    if len(sessions) != 1:
+        raise SystemExit("Expected one isolated SoccerTag XCTest store")
+    directory = sessions[0]
+    app = directory.parents[1]
+    metadata = plistlib.loads((app / ".com.apple.mobile_container_manager.metadata.plist").read_bytes())
+    if metadata.get("MCMMetadataIdentifier") != BUNDLE:
+        raise SystemExit("The isolated store is outside the SoccerTag application's container")
     store = directory / "SoccerTagLocal.store"
     output.mkdir(parents=True, exist_ok=True)
     copied = output / store.name
@@ -31,7 +41,6 @@ def collect(simulator, session, output):
         raise SystemExit("The isolated store does not contain a single closed match")
     match_id = str(UUID(matches[0]["id"]))
     filename = f"{match_id}.soccertag-v1.json"
-    device_data = app.parents[3]
     matches = [p for p in device_data.rglob(filename) if not p.is_relative_to(app)]
     if len(matches) != 1:
         raise SystemExit(f"Expected a single file saved outside the app container for this match, got {len(matches)}")
