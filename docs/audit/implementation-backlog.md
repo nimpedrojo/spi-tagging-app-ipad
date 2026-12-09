@@ -29,14 +29,15 @@ Los fixtures serán sintéticos y se incorporarán en la fase que ejercite el co
 
 ## Estado de resolución
 
-F0 incorporada. F1 completada con B01 y B02 y los P0 verificados. F2–F5 pendientes. F2 requiere aprobación expresa. El [informe de F1](../mvp/execution/F1-report.md) registra la línea base, los resultados, las correcciones y las limitaciones. Las sondas históricas de F01 y F05 siguen siendo evidencia de la base auditada.
+F0 y F1 incorporadas y P0 cerrados. F2 completada con B03, B04 y B05 verificados. El [informe de F2](../mvp/execution/F2-report.md) documenta los resultados de ambos simuladores. F3–F5 siguen pendientes. F3 requiere aprobación expresa. Las sondas de [F1](../mvp/execution/F1-report.md) siguen siendo evidencia de regresión e integridad.
 
 | Hallazgos | Fase y criterio de cierre |
 | --- | --- |
 | F01, F02, F03 · P0 | **Resueltos en F1.** Preservación de activos/cola, apertura sin reset y rollback con errores visibles. 25/25 por destino en iPhone e iPad simulados, incluidos stores inválidos y reapertura en disco. |
-| F04, F05, F11, F12, F16 | F2. Arranque offline, único abierto con historial conservado, reloj por periodo, identidad y lado propios. |
+| F04, F05, F16 | **Resueltos en F2.** El flujo de partido arranca sin login. El único partido local abierto se comprueba al guardar. La configuración conserva UUID, dorsales y plantilla congelada. |
+| F11, F12 | F2 verificó el reloj monotónico, las transiciones y la recuperación, además del alta como local o visitante. F3 cubre el instante de captura de eventos y su atribución deportiva. |
 | F06, F07, F08, F09, F10, F15, F18 | F1 suspendió el reenvío automático y F2 conserva el contexto legado. Estos hallazgos siguen abiertos para la captura local definitiva. F3 demuestra idempotencia local, confirmación sin HTTP, captura, zonas, proyecciones y undo. La idempotencia de las escrituras del servidor legado queda fuera. |
-| F13 | F2 preserva el legado. F4 verifica historial y exportación local. |
+| F13 | F2 conserva el legado y permite consultar partidos cerrados locales. F4 completa la cronología y el fichero canónico. |
 | F14, F17 | F4 verifica adaptación y pulsaciones. F5 conserva evidencia de dispositivo y accesibilidad según destino. |
 | F19 | F1 eliminó el reenvío de la cola y el primer intento solo marca `synced` con `ok: true`. El riesgo de entrega remota ambigua permanece documentado. |
 | F20 | F5. XCTest con destino instalado, pruebas de disco reabierto, verificación de CI y cobertura física según autorización. |

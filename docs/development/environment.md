@@ -1,6 +1,6 @@
 # Entorno de desarrollo iOS
 
-SoccerTag usa el proyecto `SoccerTagiPad.xcodeproj`, el scheme compartido `SoccerTagiPad` y el target XCTest `SoccerTagiPadTests`. El deployment target es iOS/iPadOS 17.0. El producto está configurado para iPhone e iPad.
+SoccerTag usa el proyecto `SoccerTagiPad.xcodeproj`, el scheme compartido `SoccerTagiPad` con los targets XCTest `SoccerTagiPadTests` y `SoccerTagiPadUITests`. El deployment target es iOS/iPadOS 17.0. El producto está configurado para iPhone e iPad.
 
 ## Entorno comprobado en F1
 
@@ -36,7 +36,7 @@ xcodebuild -downloadPlatform iOS -buildVersion 27.2 -architectureVariant arm64
 
 ## Compilar y ejecutar pruebas
 
-Usar un directorio temporal nuevo para resultados. Los destinos se seleccionan por nombre y versión de runtime comprobados. Un build genérico comprueba compilación iOS sin firma. XCTest inicia únicamente simuladores con datos sintéticos y dobles de red.
+Usar un directorio temporal nuevo para resultados. Los destinos se seleccionan por nombre y versión de runtime comprobados. Un build genérico comprueba compilación iOS sin firma. XCTest inicia únicamente simuladores con datos sintéticos y dobles de red. El recorrido UI de F2 selecciona un store temporal nuevo por ejecución en la configuración Debug del simulador y bloquea HTTP dentro de la app. El resto de pruebas valida lógica, almacenamiento y servicios legados con dobles.
 
 ```sh
 soccertag_results=$(mktemp -d "${TMPDIR:-/tmp}/soccertag-test.XXXXXX")

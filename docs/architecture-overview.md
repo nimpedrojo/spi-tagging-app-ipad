@@ -18,14 +18,18 @@ SwiftUI y Observation presentan el estado confirmado y delegan la persistencia a
 - `Infrastructure`
   - `LiveAPIClient`, `URLSessionHTTPClient`, servicios concretos y `PersistenceController`
 
-## Componentes principales
+## Núcleo local de F2
+
+El arranque compone `LocalMatchStore` y su repositorio SwiftData. La app conserva los servicios HTTP legados para regresión, fuera de la composición del flujo local. El [núcleo local](local-core.md) describe sus almacenes, migración y reloj.
+
+## Componentes legados conservados y garantías compartidas
 
 - [AppDependencies.swift](../App/AppDependencies.swift)
-  - único punto de composición
+  - compone el arranque autónomo y la migración
 - [SessionStore.swift](../Application/Session/SessionStore.swift)
   - persiste la sesión básica devuelta por login
 - [ActiveMatchStore.swift](../Application/Match/ActiveMatchStore.swift)
-  - mantiene el partido activo y el cronómetro persistente basado en timestamps
+  - mantiene el comportamiento del partido legado para regresión
 - [PendingEventStore.swift](../Application/Match/PendingEventStore.swift)
   - captura durable y un único intento inicial de entrega al legado
 - [LiveAPIClient.swift](../Infrastructure/Networking/LiveAPIClient.swift)
