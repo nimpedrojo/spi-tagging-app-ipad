@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-La arquitectura está optimizada para un MVP usable y mantenible, no para maximizar abstracciones. Se separa la UI de red y persistencia, pero sin introducir capas adicionales que hoy no aportan valor.
+SwiftUI y Observation presentan el estado confirmado y delegan la persistencia a SwiftData. Las capas existentes separan UI, persistencia y red durante el paso al MVP local.
 
 ## Capas
 
@@ -20,24 +20,24 @@ La arquitectura está optimizada para un MVP usable y mantenible, no para maximi
 
 ## Componentes principales
 
-- [AppDependencies.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/App/AppDependencies.swift)
+- [AppDependencies.swift](../App/AppDependencies.swift)
   - único punto de composición
-- [SessionStore.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Application/Session/SessionStore.swift)
+- [SessionStore.swift](../Application/Session/SessionStore.swift)
   - persiste la sesión básica devuelta por login
-- [ActiveMatchStore.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Application/Match/ActiveMatchStore.swift)
+- [ActiveMatchStore.swift](../Application/Match/ActiveMatchStore.swift)
   - mantiene el partido activo y el cronómetro persistente basado en timestamps
-- [PendingEventStore.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Application/Match/PendingEventStore.swift)
-  - cola mínima offline para eventos
-- [LiveAPIClient.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Infrastructure/Networking/LiveAPIClient.swift)
+- [PendingEventStore.swift](../Application/Match/PendingEventStore.swift)
+  - captura durable y un único intento inicial de entrega al legado
+- [LiveAPIClient.swift](../Infrastructure/Networking/LiveAPIClient.swift)
   - traduce DTOs a requests HTTP verificables
-- [PersistenceController.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Infrastructure/Persistence/PersistenceController.swift)
-  - encapsula SwiftData para sesión, partido activo y pendientes
+- [PersistenceController.swift](../Infrastructure/Persistence/PersistenceController.swift)
+  - abre SwiftData sin reset y concentra las escrituras en un contexto serializado sin autosave
 
 ## Decisiones de simplicidad
 
 - Los DTOs viven en `Domain/API` porque hoy son parte estable del contrato que consume la app.
-- El cronómetro no depende de un `Timer` como fuente de verdad; solo usa timestamps persistidos.
-- La cola offline no intenta resolver conflictos ni deduplicación porque el backend actual no demuestra idempotencia móvil real.
+- El cronómetro de F1 deriva de timestamps persistidos. El refresco visual no modifica el reloj.
+- La escritura local precede a la confirmación y a cualquier envío. Ante un fallo, se revierte y se descarta el contexto de escritura. La sesión y el partido muestran instantáneas de la última escritura confirmada. La cola legada se conserva sin reenvío.
 - `LiveMatchViewModel` concentra la coordinación del flujo en vivo para evitar fragmentar prematuramente un caso de uso que sigue siendo pequeño.
 
 ## Deuda técnica conocida

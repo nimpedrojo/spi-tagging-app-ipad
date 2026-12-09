@@ -1,6 +1,6 @@
 # Backlog de implementación · SoccerTag MVP 1.0
 
-El [diagnóstico](current-state.md) y los [hallazgos](findings.md) registran la base auditada. Esta página mantiene el estado posterior de resolución. Cada fase se ejecuta en una sesión separada, con diff, documentación, pruebas y resultados por destino, bloqueos explícitos y actualización del backlog. F0 entrega el plan y queda pendiente de aprobación. F1 es la siguiente fase y debe empezar en una rama de desarrollo separada tras esa aprobación. El trabajo posterior a una fase de producto espera al cierre verificado de cualquier P0 abierto. No usar datos reales destructivamente, peticiones a producción ni firma o instalación en dispositivos personales sin autorización.
+El [diagnóstico](current-state.md) y los [hallazgos](findings.md) registran la base auditada. Esta página mantiene el estado posterior de resolución. Cada fase se ejecuta en una sesión separada, con diff, documentación, pruebas y resultados por destino, bloqueos explícitos y actualización del backlog. F0 fijó el plan. F1 es la primera fase de producto y se ejecutó en una rama de desarrollo separada. El trabajo posterior a una fase de producto espera al cierre verificado de cualquier P0 abierto. No usar datos reales destructivamente, peticiones a producción ni firma o instalación en dispositivos personales sin autorización.
 
 ## Fases y criterios de salida
 
@@ -29,16 +29,16 @@ Los fixtures serán sintéticos y se incorporarán en la fase que ejercite el co
 
 ## Estado de resolución
 
-F0 preparada para revisión. F1–F5 pendientes. Todos los hallazgos siguen abiertos a efectos de la evidencia de cierre. Las sondas históricas de F01 y F05 reproducen defectos. Las pruebas de base de F0 no demuestran su resolución.
+F0 incorporada. F1 completada con B01 y B02 y los P0 verificados. F2–F5 pendientes. F2 requiere aprobación expresa. El [informe de F1](../mvp/execution/F1-report.md) registra la línea base, los resultados, las correcciones y las limitaciones. Las sondas históricas de F01 y F05 siguen siendo evidencia de la base auditada.
 
 | Hallazgos | Fase y criterio de cierre |
 | --- | --- |
-| F01, F02, F03 · P0 | F1. Preservación de activos/cola, apertura sin reset y rollback con errores visibles. |
+| F01, F02, F03 · P0 | **Resueltos en F1.** Preservación de activos/cola, apertura sin reset y rollback con errores visibles. 25/25 por destino en iPhone e iPad simulados, incluidos stores inválidos y reapertura en disco. |
 | F04, F05, F11, F12, F16 | F2. Arranque offline, único abierto con historial conservado, reloj por periodo, identidad y lado propios. |
-| F06, F07, F08, F09, F10, F15, F18 | F1 suspende el replay automático y F2 conserva el contexto legado. F3 demuestra idempotencia local, confirmación sin HTTP, captura, zonas, proyecciones y undo. La idempotencia de las escrituras del servidor legado queda fuera. |
+| F06, F07, F08, F09, F10, F15, F18 | F1 suspendió el reenvío automático y F2 conserva el contexto legado. Estos hallazgos siguen abiertos para la captura local definitiva. F3 demuestra idempotencia local, confirmación sin HTTP, captura, zonas, proyecciones y undo. La idempotencia de las escrituras del servidor legado queda fuera. |
 | F13 | F2 preserva el legado. F4 verifica historial y exportación local. |
 | F14, F17 | F4 verifica adaptación y pulsaciones. F5 conserva evidencia de dispositivo y accesibilidad según destino. |
-| F19 | F1 elimina el envío automático de la cola. Verificar el ACK de futuras escrituras HTTP queda fuera del MVP. El riesgo histórico del ACK permanece documentado. |
+| F19 | F1 eliminó el reenvío de la cola y el primer intento solo marca `synced` con `ok: true`. El riesgo de entrega remota ambigua permanece documentado. |
 | F20 | F5. XCTest con destino instalado, pruebas de disco reabierto, verificación de CI y cobertura física según autorización. |
 
 ## Decisiones de F0 y puntos pendientes
@@ -47,7 +47,7 @@ F0 preparada para revisión. F1–F5 pendientes. Todos los hallazgos siguen abie
 - Terminar 2T finaliza el partido en la misma transacción. El cierre anticipado conserva su confirmación propia.
 - Usar un vínculo explícito desde un acompañante `GOAL`/`SHOT_ON`/`SHOT_OFF` hacia su `PENALTY`, con máximo un acompañante vigente. Proyectar una sola contribución de la acción y mantener referencias históricas si se anula un miembro. El autor opcional de propia puerta usa solo una identidad contraria comprobable.
 - Conservar `capturedAt: null` para legado revisado si falta la hora real de captura. Las cadenas de resultado de tiro, tipo de recuperación y motivo de pérdida son opcionales hasta acordar valores cerrados. No inferir un resultado deportivo de esas cadenas.
-- Quedan por demostrar la copia y recuperación en SwiftData sobre disco, la disponibilidad de señales fiables para estimar tras reinicio, la validación del adaptador con una muestra real autorizada y la usabilidad física. La forma legada no acredita importación web. Sin evidencia de continuidad, la UI de recuperación deja la estimación indisponible.
+- Quedan por demostrar la migración de datos legados sobre disco en F2, la disponibilidad de señales fiables para estimar tras reinicio, la validación del adaptador con una muestra real autorizada y la usabilidad física. La forma legada no acredita importación web. Sin evidencia de continuidad, la UI de recuperación deja la estimación indisponible.
 
 ## Verificación de F0
 

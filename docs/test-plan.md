@@ -1,47 +1,12 @@
-# Test Plan
+# Plan de pruebas iOS
 
-## Cobertura actual útil
+Seguir la [guía del entorno](development/environment.md) para compilar sin firma y ejecutar `SoccerTagiPadTests` en iPhone e iPad simulados. Usar stores temporales y transporte simulado. Los criterios de fases posteriores están en el [backlog](audit/implementation-backlog.md).
 
-Las pruebas existentes validan comportamiento concreto del MVP:
+| Cobertura | Suite |
+| --- | --- |
+| Apertura fallida, preservación de archivos y auxiliares, fallo de lectura, rollback de reloj y logout, dos partidos y cuatro estados tras reapertura | [PersistenceIntegrityTests](../Tests/PersistenceIntegrityTests.swift) |
+| Captura sin confirmación remota, fallo de guardado y reintento con el mismo UUID, estado de envío fallido, intenciones independientes y vuelta a directo sin reenvío | [PendingEventStoreTests](../Tests/PendingEventStoreTests.swift) |
+| Sesión, cierre y recuperación básica de reloj | [SessionStoreTests](../Tests/SessionStoreTests.swift), [ActiveMatchStoreTests](../Tests/ActiveMatchStoreTests.swift) |
+| Rutas, métodos y DTO de servicios legados con dobles HTTP | [MatchServiceTests](../Tests/MatchServiceTests.swift), [AuthDTOTests](../Tests/AuthDTOTests.swift), [ConfigurationTests](../Tests/ConfigurationTests.swift) |
 
-- sesión
-  - persistencia y recarga
-  - borrado de sesión
-  - mapeo de `AuthSession` a persistencia local
-- servicios de partido
-  - creación de partido
-  - registro de evento
-  - undo último evento
-  - export de partido
-  - validación de endpoint, método HTTP y body donde aplica
-- partido activo
-  - restauración tras relanzar
-  - acumulado de tiempo
-  - restauración tras background
-  - no reinicio accidental del tiempo al reanudar
-- cola offline
-  - evento queda pendiente si falla la red
-  - reintento posterior exitoso
-  - persistencia de pendientes tras recrear el store
-
-## Tests actuales
-
-- [SessionStoreTests.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Tests/SessionStoreTests.swift)
-- [MatchServiceTests.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Tests/MatchServiceTests.swift)
-- [ActiveMatchStoreTests.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Tests/ActiveMatchStoreTests.swift)
-- [PendingEventStoreTests.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Tests/PendingEventStoreTests.swift)
-- [ConfigurationTests.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Tests/ConfigurationTests.swift)
-- [AuthDTOTests.swift](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/Tests/AuthDTOTests.swift)
-
-## Qué no está cubierto todavía
-
-- UI tests de navegación y formularios
-- integración real contra un backend levantado en entorno controlado
-- pruebas de rendimiento con secuencias largas de eventos
-- validación con conectividad inestable real en dispositivo
-
-## Prioridad de ejecución
-
-1. Unit tests actuales en cada cambio de lógica.
-2. Prueba manual del flujo completo en simulador iPad.
-3. Prueba en dispositivo físico con red degradada antes de uso en campo.
+Registrar resultados por destino con `xcresulttool`. La suite integra SwiftData sobre disco y el coordinador de directo. Las pruebas de layout de SwiftUI, accesibilidad, dispositivo físico y recorrido completo se planifican en F4/F5. [Resultados de F1](mvp/execution/F1-report.md).
