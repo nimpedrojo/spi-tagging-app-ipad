@@ -1,0 +1,5 @@
+El formato legado omite estado, límites y orientación de periodos, coordenadas y procedencia, identidad de jugadores y eventos, revisiones, correcciones, vínculos y atributos tipados.
+Conserva el marcador canónico. Un gol aportado por un penalti puede carecer de fila Gol en este listado.
+La forma se comprobó con datos de prueba. La importación web está pendiente de verificar.
+Tipos sin equivalencia verificada: CORNER (10), OBSERVATION (10), PENALTY (1), RECOVERY (11), SAVE (9), TURNOVER (9).
+Eventos anulados omitidos: 1.

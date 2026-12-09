@@ -1,0 +1,771 @@
+{
+  "events" : [
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Gol"
+        ],
+        "zona" : [
+          "11"
+        ]
+      },
+      "tMatchMs" : 36000,
+      "tWall" : "2026-12-11T14:40:36.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "cambio_in" : [
+          "14"
+        ],
+        "cambio_out" : [
+          "09"
+        ],
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Cambio"
+        ]
+      },
+      "tMatchMs" : 108000,
+      "tWall" : "2026-12-11T14:41:48.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta roja"
+        ],
+        "jugador" : [
+          "06"
+        ]
+      },
+      "tMatchMs" : 144000,
+      "tWall" : "2026-12-11T14:42:24.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "7"
+        ]
+      },
+      "tMatchMs" : 252000,
+      "tWall" : "2026-12-11T14:44:12.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 288000,
+      "tWall" : "2026-12-11T14:44:48.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "10"
+        ]
+      },
+      "tMatchMs" : 360000,
+      "tWall" : "2026-12-11T14:46:00.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "11"
+        ]
+      },
+      "tMatchMs" : 396000,
+      "tWall" : "2026-12-11T14:46:36.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "4"
+        ]
+      },
+      "tMatchMs" : 576000,
+      "tWall" : "2026-12-11T14:51:06.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 612000,
+      "tWall" : "2026-12-11T14:51:42.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "7"
+        ]
+      },
+      "tMatchMs" : 684000,
+      "tWall" : "2026-12-11T14:52:54.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "8"
+        ]
+      },
+      "tMatchMs" : 720000,
+      "tWall" : "2026-12-11T14:53:30.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "1"
+        ]
+      },
+      "tMatchMs" : 900000,
+      "tWall" : "2026-12-11T14:52:45.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 936000,
+      "tWall" : "2026-12-11T14:53:21.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "4"
+        ]
+      },
+      "tMatchMs" : 1008000,
+      "tWall" : "2026-12-11T14:54:33.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "5"
+        ]
+      },
+      "tMatchMs" : 1044000,
+      "tWall" : "2026-12-11T14:55:09.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "10"
+        ]
+      },
+      "tMatchMs" : 1224000,
+      "tWall" : "2026-12-11T14:58:09.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 1260000,
+      "tWall" : "2026-12-11T14:58:45.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "1"
+        ]
+      },
+      "tMatchMs" : 1332000,
+      "tWall" : "2026-12-11T14:59:57.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "2"
+        ]
+      },
+      "tMatchMs" : 1368000,
+      "tWall" : "2026-12-11T15:00:33.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "7"
+        ]
+      },
+      "tMatchMs" : 1548000,
+      "tWall" : "2026-12-11T15:03:33.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 1584000,
+      "tWall" : "2026-12-11T15:04:09.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "10"
+        ]
+      },
+      "tMatchMs" : 1656000,
+      "tWall" : "2026-12-11T15:05:21.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "11"
+        ]
+      },
+      "tMatchMs" : 1692000,
+      "tWall" : "2026-12-11T15:05:57.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "cambio_in" : [
+          "09"
+        ],
+        "cambio_out" : [
+          "14"
+        ],
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Cambio"
+        ]
+      },
+      "tMatchMs" : 1836000,
+      "tWall" : "2026-12-11T15:13:21.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "2"
+        ]
+      },
+      "tMatchMs" : 1872000,
+      "tWall" : "2026-12-11T15:13:57.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Gol"
+        ],
+        "zona" : [
+          "5"
+        ]
+      },
+      "tMatchMs" : 2052000,
+      "tWall" : "2026-12-11T15:16:57.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 2088000,
+      "tWall" : "2026-12-11T15:17:33.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "10"
+        ]
+      },
+      "tMatchMs" : 2160000,
+      "tWall" : "2026-12-11T15:18:45.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "11"
+        ]
+      },
+      "tMatchMs" : 2196000,
+      "tWall" : "2026-12-11T15:19:21.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "4"
+        ]
+      },
+      "tMatchMs" : 2376000,
+      "tWall" : "2026-12-11T15:22:21.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 2412000,
+      "tWall" : "2026-12-11T15:22:57.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "7"
+        ]
+      },
+      "tMatchMs" : 2484000,
+      "tWall" : "2026-12-11T15:24:09.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "8"
+        ]
+      },
+      "tMatchMs" : 2520000,
+      "tWall" : "2026-12-11T15:24:45.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "1"
+        ]
+      },
+      "tMatchMs" : 2700000,
+      "tWall" : "2026-12-11T15:27:45.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 2736000,
+      "tWall" : "2026-12-11T15:28:21.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Gol"
+        ],
+        "zona" : [
+          "1"
+        ]
+      },
+      "tMatchMs" : 2808000,
+      "tWall" : "2026-12-11T15:29:33.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "5"
+        ]
+      },
+      "tMatchMs" : 2844000,
+      "tWall" : "2026-12-11T15:30:09.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "10"
+        ]
+      },
+      "tMatchMs" : 3024000,
+      "tWall" : "2026-12-11T15:33:09.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 3060000,
+      "tWall" : "2026-12-11T15:33:45.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "1"
+        ]
+      },
+      "tMatchMs" : 3132000,
+      "tWall" : "2026-12-11T15:34:57.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "2"
+        ]
+      },
+      "tMatchMs" : 3168000,
+      "tWall" : "2026-12-11T15:35:33.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "7"
+        ]
+      },
+      "tMatchMs" : 3348000,
+      "tWall" : "2026-12-11T15:38:33.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta amarilla"
+        ]
+      },
+      "tMatchMs" : 3384000,
+      "tWall" : "2026-12-11T15:39:09.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo rival"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "10"
+        ]
+      },
+      "tMatchMs" : 3456000,
+      "tWall" : "2026-12-11T15:40:21.125Z"
+    },
+    {
+      "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "11"
+        ]
+      },
+      "tMatchMs" : 3492000,
+      "tWall" : "2026-12-11T15:40:57.125Z"
+    }
+  ],
+  "lineup" : {
+    "ownTeam" : {
+      "bench" : [
+        "14",
+        "21"
+      ],
+      "starting" : [
+        "09",
+        "06"
+      ]
+    }
+  },
+  "meta" : {
+    "configVersion" : 1,
+    "createdAt" : "2026-12-11T14:40:00.125Z",
+    "matchId" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+    "playsAs" : "away",
+    "score" : {
+      "away" : 2,
+      "home" : 1
+    },
+    "teams" : {
+      "away" : "Club Norte de la Sierra",
+      "home" : "Atlético Este del Valle"
+    }
+  }
+}

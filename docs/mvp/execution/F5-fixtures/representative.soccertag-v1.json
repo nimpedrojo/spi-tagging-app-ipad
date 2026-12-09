@@ -1,0 +1,2563 @@
+{
+  "events" : [
+    {
+      "attributes" : {
+        "goalKind" : null,
+        "ownGoalAuthorPlayerId" : null
+      },
+      "capturedAt" : "2026-12-11T14:40:36.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "39443467-e729-4690-acf4-120b069c6064",
+      "linkedPenaltyEventId" : "5df2a294-9d1e-4fd0-8d4b-6c79fc9539d2",
+      "matchElapsedMs" : 36000,
+      "notes" : null,
+      "periodElapsedMs" : 36000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 2,
+      "sequence" : 1,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "GOAL",
+      "updatedAt" : "2026-12-11T14:41:12.125Z",
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "11",
+        "coordinateSource" : "touch",
+        "x" : 0.91000000000000003,
+        "y" : 0.54000000000000004
+      }
+    },
+    {
+      "attributes" : {
+        "penaltyOutcome" : "scored"
+      },
+      "capturedAt" : "2026-12-11T14:41:12.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "5df2a294-9d1e-4fd0-8d4b-6c79fc9539d2",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 72000,
+      "notes" : null,
+      "periodElapsedMs" : 72000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 2,
+      "sequence" : 2,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "PENALTY",
+      "updatedAt" : "2026-12-11T14:41:12.125Z",
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "inPlayerId" : "349354d4-1eb0-401f-8f28-26c79fe5a52b",
+        "outPlayerId" : "91ca02d3-7538-4880-9be1-45914e46593c"
+      },
+      "capturedAt" : "2026-12-11T14:41:48.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "62498718-37f8-4f79-bdb5-38514e129cc9",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 108000,
+      "notes" : null,
+      "periodElapsedMs" : 108000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 3,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SUBSTITUTION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "redCardKind" : null
+      },
+      "capturedAt" : "2026-12-11T14:42:24.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "e79890ae-e879-43a0-acf0-bcda50d82960",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 144000,
+      "notes" : null,
+      "periodElapsedMs" : 144000,
+      "periodId" : "1T",
+      "playerId" : "6f4da3c4-1ead-4c95-b46d-06730a56a995",
+      "revision" : 2,
+      "sequence" : 4,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RED_CARD",
+      "updatedAt" : "2026-12-11T14:42:24.125Z",
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T14:43:00.125Z",
+      "corrections" : [
+        {
+          "correctedAt" : "2026-12-11T14:43:00.125Z",
+          "previous" : {
+            "inPlayerId" : null,
+            "outPlayerId" : null,
+            "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+            "typeCode" : "FOUL",
+            "zone" : {
+              "code" : "8",
+              "coordinateSource" : "cellCenter",
+              "x" : 0.625,
+              "y" : 0.5
+            }
+          },
+          "replacedRevision" : 1
+        }
+      ],
+      "id" : "6471bfd0-7c2e-4449-a498-2805a640abff",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 180000,
+      "notes" : null,
+      "periodElapsedMs" : 180000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 2,
+      "sequence" : 5,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "CORNER",
+      "updatedAt" : "2026-12-11T14:43:00.125Z",
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "10",
+        "coordinateSource" : "touch",
+        "x" : 0.98999999999999999,
+        "y" : 0.029999999999999999
+      }
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T14:43:36.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "687c515f-75ff-452f-878e-d80bfc0ea3b7",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 216000,
+      "notes" : null,
+      "periodElapsedMs" : 216000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 2,
+      "sequence" : 6,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : "2026-12-11T14:43:36.125Z",
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "foulKind" : null,
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T14:44:12.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "c63ccc8f-a943-4d0a-9cd6-a0006fa0cd18",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 252000,
+      "notes" : null,
+      "periodElapsedMs" : 252000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 7,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "7",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.625,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:44:48.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "940dfb27-0289-40e8-a3d6-2f6cadc58fe9",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 288000,
+      "notes" : null,
+      "periodElapsedMs" : 288000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 8,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T14:45:24.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "c8a50eb6-28fa-4d39-8e47-2ae0fa48b9cf",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 324000,
+      "notes" : null,
+      "periodElapsedMs" : 324000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 9,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "shotResult" : null
+      },
+      "capturedAt" : "2026-12-11T14:46:00.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "038be7b7-e0f1-4309-b6de-61e37d27d15a",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 360000,
+      "notes" : null,
+      "periodElapsedMs" : 360000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 10,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "10",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:46:36.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "3f8502c8-9960-498f-a45b-353f765379ea",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 396000,
+      "notes" : null,
+      "periodElapsedMs" : 396000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 11,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "11",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T14:47:12.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "91693443-e698-40af-a050-c94be6453801",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 432000,
+      "notes" : null,
+      "periodElapsedMs" : 432000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 12,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2026-12-11T14:49:18.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "375e2f67-5d74-4311-a4b8-b9c696850116",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 468000,
+      "notes" : null,
+      "periodElapsedMs" : 468000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 13,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:49:54.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "f78cb2e5-f271-46a3-9f14-90a8b3a4ff91",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 504000,
+      "notes" : null,
+      "periodElapsedMs" : 504000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 14,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:50:30.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "dce999bb-4c8d-410a-a62a-a433185d5af3",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 540000,
+      "notes" : null,
+      "periodElapsedMs" : 540000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 15,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "3",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.125,
+        "y" : 0.83333333333333337
+      }
+    },
+    {
+      "attributes" : {
+        "foulKind" : null,
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T14:51:06.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "4a7f0d0f-b9c6-4b84-8941-8dd22200f3ff",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 576000,
+      "notes" : null,
+      "periodElapsedMs" : 576000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 16,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "4",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:51:42.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "2bf258d1-9141-485f-846d-966d7d5bdd54",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 612000,
+      "notes" : null,
+      "periodElapsedMs" : 612000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 17,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T14:52:18.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "da99b746-e429-4b44-9a46-5c28dba15f71",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 648000,
+      "notes" : null,
+      "periodElapsedMs" : 648000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 18,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "shotResult" : null
+      },
+      "capturedAt" : "2026-12-11T14:52:54.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "d93158db-45ea-496b-80f2-cfaed98a440d",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 684000,
+      "notes" : null,
+      "periodElapsedMs" : 684000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 19,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "7",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.625,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:53:30.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "1824af9e-7abe-47e0-a9d9-35a87bebe648",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 720000,
+      "notes" : null,
+      "periodElapsedMs" : 720000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 20,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "8",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.625,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T14:54:06.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "5648313d-91cd-441f-a3c7-47bbf5533488",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 756000,
+      "notes" : null,
+      "periodElapsedMs" : 756000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 21,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2026-12-11T14:54:42.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "1bbc5a59-5900-44ab-998c-14abfbac56e4",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 792000,
+      "notes" : null,
+      "periodElapsedMs" : 792000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 22,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:55:18.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "502905d8-b870-43f5-95d1-57cce2bd2fec",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 828000,
+      "notes" : null,
+      "periodElapsedMs" : 828000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 23,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:55:54.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "14678f64-68f2-416a-bafb-73b1d54dfcd3",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 864000,
+      "notes" : null,
+      "periodElapsedMs" : 864000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 24,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "12",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.83333333333333337
+      }
+    },
+    {
+      "attributes" : {
+        "foulKind" : null,
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T14:52:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "43376349-0e0b-4d9e-924a-4315ffc752d7",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 900000,
+      "notes" : null,
+      "periodElapsedMs" : 900000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 25,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "1",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.125,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:53:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "4c58b322-998c-4fc9-95b7-bd3986e57c0c",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 936000,
+      "notes" : null,
+      "periodElapsedMs" : 936000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 26,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T14:53:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "8dbf17ca-e11e-430e-b122-af88ca34b17a",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 972000,
+      "notes" : null,
+      "periodElapsedMs" : 972000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 27,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "shotResult" : null
+      },
+      "capturedAt" : "2026-12-11T14:54:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "96533ebb-d9c2-4a46-8915-9e073fc9b651",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1008000,
+      "notes" : null,
+      "periodElapsedMs" : 1008000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 28,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "4",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:55:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "28429b19-a049-45cf-bc63-fe86567a6412",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1044000,
+      "notes" : null,
+      "periodElapsedMs" : 1044000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 29,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "5",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T14:55:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "9f0f0cab-ecc1-4ff7-90f3-3357ee6fd727",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1080000,
+      "notes" : null,
+      "periodElapsedMs" : 1080000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 30,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2026-12-11T14:56:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "6c1e90a8-89e5-4490-8970-6b3edf0d64ff",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1116000,
+      "notes" : null,
+      "periodElapsedMs" : 1116000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 31,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:56:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "3297b40c-7be7-4c97-be98-fe8b948273ed",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1152000,
+      "notes" : null,
+      "periodElapsedMs" : 1152000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 32,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:57:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "8ec48d6f-9642-4d34-8864-6a3beb6c5dfe",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1188000,
+      "notes" : null,
+      "periodElapsedMs" : 1188000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 33,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "9",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.625,
+        "y" : 0.83333333333333337
+      }
+    },
+    {
+      "attributes" : {
+        "foulKind" : null,
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T14:58:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "60cd200f-b727-4c7a-8b8e-aa49eda730e2",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1224000,
+      "notes" : null,
+      "periodElapsedMs" : 1224000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 34,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "10",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T14:58:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "8a29fe42-6f2d-4368-8815-b7b89084ec6c",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1260000,
+      "notes" : null,
+      "periodElapsedMs" : 1260000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 35,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T14:59:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "b822eb70-0284-48dc-9fe0-c1eef41a8164",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1296000,
+      "notes" : null,
+      "periodElapsedMs" : 1296000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 36,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "shotResult" : null
+      },
+      "capturedAt" : "2026-12-11T14:59:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "622e7082-96d0-43f1-bfc9-4983ad22327f",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1332000,
+      "notes" : null,
+      "periodElapsedMs" : 1332000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 37,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "1",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.125,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:00:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "be3dd5c7-7026-4f4e-a211-e3cd687a7834",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1368000,
+      "notes" : null,
+      "periodElapsedMs" : 1368000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 38,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "2",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.125,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T15:01:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "96c1d4ba-adc8-4ec8-989e-0224a10cb2ce",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1404000,
+      "notes" : null,
+      "periodElapsedMs" : 1404000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 39,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2026-12-11T15:01:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "dc6e72e8-ea97-4f70-b662-0907466ba43c",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1440000,
+      "notes" : null,
+      "periodElapsedMs" : 1440000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 40,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:02:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "605d7d21-4cfe-4ed4-937b-375b786f9217",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1476000,
+      "notes" : null,
+      "periodElapsedMs" : 1476000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 41,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:02:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "2de160e8-7728-4e48-8063-db7ba3dbfe8e",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1512000,
+      "notes" : null,
+      "periodElapsedMs" : 1512000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 42,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "6",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.83333333333333337
+      }
+    },
+    {
+      "attributes" : {
+        "foulKind" : null,
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T15:03:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "c456a7a5-4de2-443d-8df7-e86dc5c87cab",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1548000,
+      "notes" : null,
+      "periodElapsedMs" : 1548000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 43,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "7",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.625,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:04:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "37e19987-741f-46fb-b923-1b28a09cc586",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1584000,
+      "notes" : null,
+      "periodElapsedMs" : 1584000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 44,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T15:04:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "2cb8f942-2df4-4326-b3e6-c5b1ca44921a",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1620000,
+      "notes" : null,
+      "periodElapsedMs" : 1620000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 45,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "shotResult" : null
+      },
+      "capturedAt" : "2026-12-11T15:05:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "c34d0cf5-c81b-483a-9543-5ef96aa54f9b",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1656000,
+      "notes" : null,
+      "periodElapsedMs" : 1656000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 46,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "10",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:05:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "248ce86c-61b3-44c0-b64c-b4691393c61f",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1692000,
+      "notes" : null,
+      "periodElapsedMs" : 1692000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 47,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "11",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T15:06:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "980226c0-4277-4445-b063-b4432864b56e",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1728000,
+      "notes" : null,
+      "periodElapsedMs" : 1728000,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 48,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "inPlayerId" : "91ca02d3-7538-4880-9be1-45914e46593c",
+        "outPlayerId" : "349354d4-1eb0-401f-8f28-26c79fe5a52b"
+      },
+      "capturedAt" : "2026-12-11T15:13:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "f1d6225c-5d72-4464-b5ce-55817abc760e",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1836000,
+      "notes" : null,
+      "periodElapsedMs" : 36000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 49,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SUBSTITUTION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:13:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "d49f4590-c45c-4685-aeeb-a37d8afbe2b6",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1872000,
+      "notes" : null,
+      "periodElapsedMs" : 72000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 50,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "2",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.125,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T15:14:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "4b3e0431-2858-47ef-8bee-a7544d69be0e",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1908000,
+      "notes" : null,
+      "periodElapsedMs" : 108000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 51,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2026-12-11T15:15:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "3af8b68b-6796-4bf8-866d-dc0398d31394",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1944000,
+      "notes" : null,
+      "periodElapsedMs" : 144000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 52,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:15:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "93547d9e-026a-4689-a3e1-68ec653d4e93",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 1980000,
+      "notes" : null,
+      "periodElapsedMs" : 180000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 53,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:16:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "6f242f72-dbc4-4520-807d-2717bdd6ff73",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2016000,
+      "notes" : null,
+      "periodElapsedMs" : 216000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 54,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "6",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.83333333333333337
+      }
+    },
+    {
+      "attributes" : {
+        "goalKind" : null,
+        "observedShirtNumber" : null,
+        "ownGoalAuthorPlayerId" : null
+      },
+      "capturedAt" : "2026-12-11T15:16:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "55782efc-efd8-4256-b84a-f106be83dc53",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2052000,
+      "notes" : null,
+      "periodElapsedMs" : 252000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 55,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "GOAL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "5",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:17:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "3667ffbb-d044-4e80-8926-95b4e324db36",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2088000,
+      "notes" : null,
+      "periodElapsedMs" : 288000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 56,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T15:18:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "afce55ab-1437-4474-9219-a9170273261d",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2124000,
+      "notes" : null,
+      "periodElapsedMs" : 324000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 57,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "shotResult" : null
+      },
+      "capturedAt" : "2026-12-11T15:18:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "5ae50615-8e24-4b23-8e2d-393934814a7b",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2160000,
+      "notes" : null,
+      "periodElapsedMs" : 360000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 58,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "10",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:19:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "7dc08cff-e961-42ff-9375-4bf484c740dd",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2196000,
+      "notes" : null,
+      "periodElapsedMs" : 396000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 59,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "11",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T15:19:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "4323c650-3e2d-4885-b5e5-7205a2a8e54a",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2232000,
+      "notes" : null,
+      "periodElapsedMs" : 432000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 60,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2026-12-11T15:20:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "da1162e2-637f-4a36-b5ba-dfa80b64b111",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2268000,
+      "notes" : null,
+      "periodElapsedMs" : 468000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 61,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:21:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "7393c2df-dafb-41d9-bf28-31943918f45f",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2304000,
+      "notes" : null,
+      "periodElapsedMs" : 504000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 62,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:21:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "47bcbc5c-2fbb-4c79-ae98-fbfff89442c4",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2340000,
+      "notes" : null,
+      "periodElapsedMs" : 540000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 63,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "3",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.125,
+        "y" : 0.83333333333333337
+      }
+    },
+    {
+      "attributes" : {
+        "foulKind" : null,
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T15:22:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "4a4164d6-2585-45d2-8c1e-72457a91b0ce",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2376000,
+      "notes" : null,
+      "periodElapsedMs" : 576000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 64,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "4",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:22:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "020ac6bc-a4d9-4030-aa4f-3420b6687576",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2412000,
+      "notes" : null,
+      "periodElapsedMs" : 612000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 65,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T15:23:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "46b3330e-a46b-4c60-966e-c411bcaf9ca7",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2448000,
+      "notes" : null,
+      "periodElapsedMs" : 648000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 66,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "shotResult" : null
+      },
+      "capturedAt" : "2026-12-11T15:24:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "8a5c46ab-e670-46c2-8843-8c027176d4c2",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2484000,
+      "notes" : null,
+      "periodElapsedMs" : 684000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 67,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "7",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.625,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:24:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "dff350bd-6a23-4ba2-8f74-31f11026d2ff",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2520000,
+      "notes" : null,
+      "periodElapsedMs" : 720000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 68,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "8",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.625,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T15:25:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "efde9568-2d19-4ffb-9eb1-def054fabdfe",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2556000,
+      "notes" : null,
+      "periodElapsedMs" : 756000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 69,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2026-12-11T15:25:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "3c04d960-7aae-4eef-a4d1-09ab97c0110a",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2592000,
+      "notes" : null,
+      "periodElapsedMs" : 792000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 70,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:26:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "519b83af-ce66-4c92-b57c-77dd2b945682",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2628000,
+      "notes" : null,
+      "periodElapsedMs" : 828000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 71,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:27:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "bf3303ad-d955-424b-8ea0-5a9f868199de",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2664000,
+      "notes" : null,
+      "periodElapsedMs" : 864000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 72,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "12",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.83333333333333337
+      }
+    },
+    {
+      "attributes" : {
+        "foulKind" : null,
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T15:27:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "1b7da053-d399-4455-9e3e-c7cefe265eb8",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2700000,
+      "notes" : null,
+      "periodElapsedMs" : 900000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 73,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "1",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.125,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:28:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "cefdd030-1841-4eba-af28-4f1430ddd662",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2736000,
+      "notes" : null,
+      "periodElapsedMs" : 936000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 74,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T15:28:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "e63e3c94-cbbe-4756-abb7-a40de3860e95",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2772000,
+      "notes" : null,
+      "periodElapsedMs" : 972000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 75,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "goalKind" : null,
+        "ownGoalAuthorPlayerId" : null
+      },
+      "capturedAt" : "2026-12-11T15:29:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "6fa5e19a-639a-4408-ae92-13ae0cae4928",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2808000,
+      "notes" : null,
+      "periodElapsedMs" : 1008000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 76,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "GOAL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "1",
+        "coordinateSource" : "touch",
+        "x" : 0.10000000000000001,
+        "y" : 0.31
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:30:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "4fe638f5-094c-484f-9051-4d155743bc3f",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2844000,
+      "notes" : null,
+      "periodElapsedMs" : 1044000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 77,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "5",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T15:30:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "033090a5-0bb5-4c4e-a0ab-b8a7bb27f2b5",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2880000,
+      "notes" : null,
+      "periodElapsedMs" : 1080000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 78,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2026-12-11T15:31:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "18e802a4-3572-45ed-948c-f09ec0a04318",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2916000,
+      "notes" : null,
+      "periodElapsedMs" : 1116000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 79,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:31:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "e91a7bf7-2e27-427c-8087-e9b03fa10393",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2952000,
+      "notes" : null,
+      "periodElapsedMs" : 1152000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 80,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:32:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "47445eb3-00e5-4ada-a0f5-e0e384ba0ebe",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 2988000,
+      "notes" : null,
+      "periodElapsedMs" : 1188000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 81,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "9",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.625,
+        "y" : 0.83333333333333337
+      }
+    },
+    {
+      "attributes" : {
+        "foulKind" : null,
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T15:33:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "555b5cb6-49a9-4148-bede-5e192e0e5afc",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3024000,
+      "notes" : null,
+      "periodElapsedMs" : 1224000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 82,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "10",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:33:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "5b002312-41a1-4e36-a452-f0873ed8cd4d",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3060000,
+      "notes" : null,
+      "periodElapsedMs" : 1260000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 83,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T15:34:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "c515d3ca-f125-4bcc-978c-36e21b9625e2",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3096000,
+      "notes" : null,
+      "periodElapsedMs" : 1296000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 84,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "shotResult" : null
+      },
+      "capturedAt" : "2026-12-11T15:34:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "338a54bc-94ef-4d20-a9da-07d75078daaa",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3132000,
+      "notes" : null,
+      "periodElapsedMs" : 1332000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 85,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "1",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.125,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:35:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "256c7f68-3d14-405c-b8ff-cd08dc9fda83",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3168000,
+      "notes" : null,
+      "periodElapsedMs" : 1368000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 86,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "2",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.125,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T15:36:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "8f12c710-ba71-4ca7-be26-a7d18c9dd798",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3204000,
+      "notes" : null,
+      "periodElapsedMs" : 1404000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 87,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2026-12-11T15:36:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "a1618dba-b939-4955-a4ab-8bfd1118e65b",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3240000,
+      "notes" : null,
+      "periodElapsedMs" : 1440000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 88,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:37:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "70239764-fe76-4145-90d6-1f8826d618a0",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3276000,
+      "notes" : null,
+      "periodElapsedMs" : 1476000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 89,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:37:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "ed67a28b-3fbb-4fde-89c8-77491d9728b7",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3312000,
+      "notes" : null,
+      "periodElapsedMs" : 1512000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 90,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "6",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.83333333333333337
+      }
+    },
+    {
+      "attributes" : {
+        "foulKind" : null,
+        "observedShirtNumber" : null
+      },
+      "capturedAt" : "2026-12-11T15:38:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "358b82d1-9115-4049-8d14-93a97ca326ba",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3348000,
+      "notes" : null,
+      "periodElapsedMs" : 1548000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 91,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "7",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.625,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:39:09.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "30e1f983-de1c-48d8-bd02-2306eea12641",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3384000,
+      "notes" : null,
+      "periodElapsedMs" : 1584000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 92,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida bajo lluvia"
+      },
+      "capturedAt" : "2026-12-11T15:39:45.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "27ee95bc-0363-4c7e-9a5f-fce1390884f0",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3420000,
+      "notes" : null,
+      "periodElapsedMs" : 1620000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 93,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "observedShirtNumber" : null,
+        "shotResult" : null
+      },
+      "capturedAt" : "2026-12-11T15:40:21.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "cc937df5-412a-4388-908e-1f0051eaa3af",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3456000,
+      "notes" : null,
+      "periodElapsedMs" : 1656000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 94,
+      "teamId" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "10",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.16666666666666666
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2026-12-11T15:40:57.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "d3d9180e-7d34-425c-8251-7466701d666e",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3492000,
+      "notes" : null,
+      "periodElapsedMs" : 1692000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 95,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "11",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.875,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2026-12-11T15:41:33.125Z",
+      "corrections" : [
+
+      ],
+      "id" : "36cc628e-bf5d-4336-bbfd-a889acb90055",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 3528000,
+      "notes" : null,
+      "periodElapsedMs" : 1728000,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 96,
+      "teamId" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    }
+  ],
+  "match" : {
+    "clock" : {
+      "activePeriodId" : null,
+      "elapsedMs" : 3600000,
+      "lastStartedAt" : null,
+      "running" : false
+    },
+    "closedAt" : "2026-12-11T15:42:45.125Z",
+    "createdAt" : "2026-12-11T14:40:00.125Z",
+    "id" : "6905e75b-420e-4927-bad4-1ed4c1767949",
+    "initialOwnAttackDirection" : "right",
+    "ownSide" : "away",
+    "score" : {
+      "away" : 2,
+      "home" : 1
+    },
+    "status" : "closed"
+  },
+  "metadata" : {
+    "catalogVersion" : 1,
+    "exportedAt" : "2026-12-11T15:42:45.125Z",
+    "isPartial" : false,
+    "remoteMatchId" : null,
+    "revision" : 110,
+    "source" : "iosLocal",
+    "zoneLayout" : "soccertag-12-v1"
+  },
+  "periods" : [
+    {
+      "endedAt" : "2026-12-11T15:07:45.125Z",
+      "endMatchElapsedMs" : 1800000,
+      "id" : "1T",
+      "index" : 1,
+      "ownAttackDirection" : "right",
+      "revision" : 1,
+      "startedAt" : "2026-12-11T14:40:00.125Z",
+      "startMatchElapsedMs" : 0,
+      "updatedAt" : null
+    },
+    {
+      "endedAt" : "2026-12-11T15:42:45.125Z",
+      "endMatchElapsedMs" : 3600000,
+      "id" : "2T",
+      "index" : 2,
+      "ownAttackDirection" : "left",
+      "revision" : 1,
+      "startedAt" : "2026-12-11T15:12:45.125Z",
+      "startMatchElapsedMs" : 1800000,
+      "updatedAt" : null
+    }
+  ],
+  "schemaVersion" : 1,
+  "teams" : {
+    "away" : {
+      "id" : "f72c1bb5-6876-4a45-a5de-3ddc7b4c4c5d",
+      "name" : "Club Norte de la Sierra",
+      "players" : [
+        {
+          "id" : "91ca02d3-7538-4880-9be1-45914e46593c",
+          "initialRole" : "starter",
+          "name" : "Álex",
+          "shirtNumber" : "09"
+        },
+        {
+          "id" : "6f4da3c4-1ead-4c95-b46d-06730a56a995",
+          "initialRole" : "starter",
+          "name" : "Mar",
+          "shirtNumber" : "06"
+        },
+        {
+          "id" : "349354d4-1eb0-401f-8f28-26c79fe5a52b",
+          "initialRole" : "bench",
+          "name" : "Inés",
+          "shirtNumber" : "14"
+        },
+        {
+          "id" : "dc23e9f8-5012-4b31-b4c5-2484e8a198a2",
+          "initialRole" : "bench",
+          "name" : "Luz",
+          "shirtNumber" : "21"
+        }
+      ],
+      "profileId" : "96c1780b-2779-49a4-9ce8-07cf84f1eba3"
+    },
+    "home" : {
+      "id" : "dc79db38-249d-4783-b7bc-385f253156ce",
+      "name" : "Atlético Este del Valle",
+      "players" : [
+
+      ],
+      "profileId" : null
+    }
+  }
+}

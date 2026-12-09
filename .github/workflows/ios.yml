@@ -3,6 +3,7 @@ name: SoccerTag iOS
 on:
   push:
     branches: [main, feature/mvp-local-first]
+    paths-ignore: ['**/*.md']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -40,6 +41,26 @@ jobs:
             -destination "$destination" -parallel-testing-enabled NO \
             -derivedDataPath "$RUNNER_TEMP/soccertag-simulator" \
             -resultBundlePath "$RUNNER_TEMP/soccertag.xcresult" CODE_SIGNING_ALLOWED=NO test
+      - name: Validate the canonical schema and generated exports
+        run: |
+          python3 -m venv "$RUNNER_TEMP/soccertag-schema"
+          python="$RUNNER_TEMP/soccertag-schema/bin/python"
+          "$python" -m pip install 'jsonschema==4.23.0'
+          "$python" scripts/validate-soccertag-export.py \
+            docs/mvp/execution/F4-fixtures/soccertag-v1-example.json \
+            --legacy docs/mvp/execution/F4-fixtures/soccertag-legacy-example.json
+          "$python" scripts/validate-soccertag-export.py \
+            docs/audit/local-data-contract.md \
+            docs/mvp/execution/F5-fixtures/representative.soccertag-v1.json
+          "$python" scripts/validate-soccertag-export.py \
+            docs/mvp/execution/F5-fixtures/representative.soccertag-v1.json \
+            --legacy docs/mvp/execution/F5-fixtures/representative.soccertag-legacy.json
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/soccertag.xcresult" \
+            --test-id 'MVPValidationTests/testRepresentativeMatchReopensAndExportsTwoThirtyMinutePeriods()' \
+            --output-path "$RUNNER_TEMP/soccertag-attachments"
+          "$python" scripts/collect-soccertag-xctest.py "$RUNNER_TEMP/soccertag-attachments" "$RUNNER_TEMP/soccertag-evidence"
+          "$python" scripts/validate-soccertag-export.py "$RUNNER_TEMP/soccertag-evidence/representative.soccertag-v1.json" \
+            --legacy "$RUNNER_TEMP/soccertag-evidence/representative.soccertag-legacy.json"
       - name: Upload XCTest results
         if: always()
         uses: actions/upload-artifact@v4

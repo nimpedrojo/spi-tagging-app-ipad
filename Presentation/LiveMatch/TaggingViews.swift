@@ -54,7 +54,9 @@ struct PitchZonePicker: View {
                         }
                     }
                     .clipped()
-                    .accessibilityHidden(true)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Terreno de juego")
+                    .accessibilityIdentifier("pitch-touch-surface")
             }
             if !voiceOver {
                 Button(numberedCells ? "Volver al campo" : "Elegir zona por número") { numberedCells.toggle() }
@@ -62,7 +64,6 @@ struct PitchZonePicker: View {
                     .frame(minHeight: 44)
             }
         }
-        .accessibilityIdentifier("pitch-zone-picker")
     }
 }
 
@@ -384,10 +385,12 @@ struct EventEditView: View {
                 Text("Fallado").tag(Optional(LocalEvent.Attributes.PenaltyOutcome.missed))
                 Text("Parado").tag(Optional(LocalEvent.Attributes.PenaltyOutcome.saved))
             }
+            .accessibilityIdentifier("penalty-outcome")
             Picker("Acción vinculada", selection: $companionID) {
                 Text("Acción independiente").tag(nil as UUID?)
                 ForEach(penaltyCompanions) { Text(eventLabel($0)).tag(Optional($0.id)) }
             }
+            .accessibilityIdentifier("penalty-companion")
         case "RECOVERY": TextField("Clase de recuperación", text: optionalText($details.attributes.recoveryKind))
         case "TURNOVER": TextField("Motivo de pérdida", text: optionalText($details.attributes.turnoverReason))
         case "FOUL":
@@ -457,6 +460,7 @@ struct EventEditView: View {
             Text("Sin identificar").tag(nil as UUID?)
             ForEach(players) { Text("\($0.shirtNumber) · \($0.name)").tag(Optional($0.id)) }
         }
+        .accessibilityIdentifier("player-picker-\(title)")
     }
 
     private func optionalText(_ binding: Binding<String?>) -> Binding<String> {

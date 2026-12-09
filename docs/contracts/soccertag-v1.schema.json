@@ -1,0 +1,1445 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SoccerTag canonical match export v1",
+  "description": "Validates the wire shape. Cross-record integrity is verified separately. Additional keys are allowed for v1 readers.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "match",
+    "teams",
+    "periods",
+    "events",
+    "metadata"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "match": {
+      "$ref": "#/$defs/match"
+    },
+    "teams": {
+      "type": "object",
+      "required": [
+        "home",
+        "away"
+      ],
+      "properties": {
+        "home": {
+          "$ref": "#/$defs/team"
+        },
+        "away": {
+          "$ref": "#/$defs/team"
+        }
+      }
+    },
+    "periods": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/period"
+      },
+      "maxItems": 2
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "match": {
+            "properties": {
+              "status": {
+                "const": "open"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "isPartial": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "match": {
+            "properties": {
+              "status": {
+                "const": "closed"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "metadata": {
+            "properties": {
+              "isPartial": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "clock": {
+      "type": "object",
+      "required": [
+        "elapsedMs",
+        "activePeriodId",
+        "running",
+        "lastStartedAt"
+      ],
+      "properties": {
+        "elapsedMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "activePeriodId": {
+          "anyOf": [
+            {
+              "enum": [
+                "1T",
+                "2T"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "running": {
+          "type": "boolean"
+        },
+        "lastStartedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utcTimestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "running": {
+                "const": true
+              }
+            },
+            "required": [
+              "running"
+            ]
+          },
+          "then": {
+            "properties": {
+              "activePeriodId": {
+                "enum": [
+                  "1T",
+                  "2T"
+                ]
+              },
+              "lastStartedAt": {
+                "$ref": "#/$defs/utcTimestamp"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "running": {
+                "const": false
+              }
+            },
+            "required": [
+              "running"
+            ]
+          },
+          "then": {
+            "properties": {
+              "lastStartedAt": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "match": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "createdAt",
+        "closedAt",
+        "ownSide",
+        "initialOwnAttackDirection",
+        "score",
+        "clock"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "createdAt": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "closedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utcTimestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ownSide": {
+          "enum": [
+            "home",
+            "away"
+          ]
+        },
+        "initialOwnAttackDirection": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "score": {
+          "type": "object",
+          "required": [
+            "home",
+            "away"
+          ],
+          "properties": {
+            "home": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "away": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "clock": {
+          "$ref": "#/$defs/clock"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "open"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "closedAt": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "closed"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "closedAt": {
+                "$ref": "#/$defs/utcTimestamp"
+              },
+              "clock": {
+                "properties": {
+                  "activePeriodId": {
+                    "type": "null"
+                  },
+                  "running": {
+                    "const": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "player": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "shirtNumber",
+        "initialRole"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "shirtNumber": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "initialRole": {
+          "enum": [
+            "starter",
+            "bench"
+          ]
+        }
+      }
+    },
+    "team": {
+      "type": "object",
+      "required": [
+        "id",
+        "profileId",
+        "name",
+        "players"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "profileId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "players": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/player"
+          }
+        }
+      }
+    },
+    "period": {
+      "type": "object",
+      "required": [
+        "id",
+        "index",
+        "startedAt",
+        "endedAt",
+        "startMatchElapsedMs",
+        "endMatchElapsedMs",
+        "ownAttackDirection",
+        "revision",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "1T",
+            "2T"
+          ]
+        },
+        "index": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "startedAt": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "endedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utcTimestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "startMatchElapsedMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endMatchElapsedMs": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ownAttackDirection": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "updatedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utcTimestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "1T"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "index": {
+                "const": 1
+              },
+              "startMatchElapsedMs": {
+                "const": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "2T"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "index": {
+                "const": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "endedAt": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "endMatchElapsedMs": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "endMatchElapsedMs": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "zone": {
+      "type": "object",
+      "required": [
+        "code",
+        "x",
+        "y",
+        "coordinateSource"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^(?:[1-9]|1[0-2])$"
+        },
+        "x": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "y": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coordinateSource": {
+          "anyOf": [
+            {
+              "enum": [
+                "touch",
+                "cellCenter"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "coordinateSource": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "x": {
+                "type": "null"
+              },
+              "y": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "x": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "y": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "attributes": {
+      "type": "object",
+      "properties": {
+        "observedShirtNumber": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "goalKind": {
+          "anyOf": [
+            {
+              "enum": [
+                "normal",
+                "penalty",
+                "ownGoal"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ownGoalAuthorPlayerId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shotResult": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "recoveryKind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "turnoverReason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "foulKind": {
+          "anyOf": [
+            {
+              "enum": [
+                "direct",
+                "indirect"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "penaltyOutcome": {
+          "anyOf": [
+            {
+              "enum": [
+                "scored",
+                "missed",
+                "saved"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "redCardKind": {
+          "anyOf": [
+            {
+              "enum": [
+                "direct",
+                "secondYellow"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outPlayerId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "inPlayerId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "correction": {
+      "type": "object",
+      "required": [
+        "replacedRevision",
+        "correctedAt",
+        "previous"
+      ],
+      "properties": {
+        "replacedRevision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "correctedAt": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "previous": {
+          "type": "object",
+          "required": [
+            "typeCode",
+            "teamId",
+            "zone",
+            "outPlayerId",
+            "inPlayerId"
+          ],
+          "properties": {
+            "typeCode": {
+              "enum": [
+                "GOAL",
+                "SHOT_ON",
+                "SHOT_OFF",
+                "RECOVERY",
+                "TURNOVER",
+                "SAVE",
+                "CORNER",
+                "FOUL",
+                "PENALTY",
+                "YELLOW_CARD",
+                "RED_CARD",
+                "SUBSTITUTION",
+                "OBSERVATION"
+              ]
+            },
+            "teamId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "zone": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/zone"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "outPlayerId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "inPlayerId": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "id",
+        "sequence",
+        "typeCode",
+        "teamId",
+        "periodId",
+        "matchElapsedMs",
+        "periodElapsedMs",
+        "capturedAt",
+        "zone",
+        "playerId",
+        "attributes",
+        "notes",
+        "revision",
+        "voidedAt",
+        "updatedAt",
+        "linkedPenaltyEventId",
+        "corrections"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/uuid"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "typeCode": {
+          "enum": [
+            "GOAL",
+            "SHOT_ON",
+            "SHOT_OFF",
+            "RECOVERY",
+            "TURNOVER",
+            "SAVE",
+            "CORNER",
+            "FOUL",
+            "PENALTY",
+            "YELLOW_CARD",
+            "RED_CARD",
+            "SUBSTITUTION",
+            "OBSERVATION"
+          ]
+        },
+        "teamId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "periodId": {
+          "enum": [
+            "1T",
+            "2T"
+          ]
+        },
+        "matchElapsedMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "periodElapsedMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "capturedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utcTimestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/zone"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "playerId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attributes": {
+          "$ref": "#/$defs/attributes"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "voidedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utcTimestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "updatedAt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/utcTimestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "linkedPenaltyEventId": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "corrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/correction"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "GOAL"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attributes": {
+                "required": [
+                  "goalKind",
+                  "ownGoalAuthorPlayerId"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "SHOT_ON"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attributes": {
+                "required": [
+                  "shotResult"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "RECOVERY"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attributes": {
+                "required": [
+                  "recoveryKind"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "TURNOVER"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attributes": {
+                "required": [
+                  "turnoverReason"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "FOUL"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attributes": {
+                "required": [
+                  "foulKind"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "PENALTY"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attributes": {
+                "required": [
+                  "penaltyOutcome"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "RED_CARD"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attributes": {
+                "required": [
+                  "redCardKind"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "SUBSTITUTION"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attributes": {
+                "required": [
+                  "outPlayerId",
+                  "inPlayerId"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "OBSERVATION"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attributes": {
+                "required": [
+                  "text"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "GOAL"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "zone": {
+                "$ref": "#/$defs/zone"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "SHOT_ON"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "zone": {
+                "$ref": "#/$defs/zone"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "SHOT_OFF"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "zone": {
+                "$ref": "#/$defs/zone"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "CORNER"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "zone": {
+                "$ref": "#/$defs/zone"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "FOUL"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "zone": {
+                "$ref": "#/$defs/zone"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "PENALTY"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "zone": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "YELLOW_CARD"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "zone": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "RED_CARD"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "zone": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "SUBSTITUTION"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "zone": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "teamId": {
+                "const": null
+              }
+            },
+            "required": [
+              "teamId"
+            ]
+          },
+          "then": {
+            "properties": {
+              "typeCode": {
+                "const": "OBSERVATION"
+              },
+              "playerId": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "typeCode": {
+                "const": "SUBSTITUTION"
+              }
+            },
+            "required": [
+              "typeCode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "playerId": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "linkedPenaltyEventId": {
+                "$ref": "#/$defs/uuid"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "typeCode": {
+                "enum": [
+                  "GOAL",
+                  "SHOT_ON",
+                  "SHOT_OFF"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "exportedAt",
+        "revision",
+        "isPartial",
+        "catalogVersion",
+        "zoneLayout",
+        "source",
+        "remoteMatchId"
+      ],
+      "properties": {
+        "exportedAt": {
+          "$ref": "#/$defs/utcTimestamp"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "isPartial": {
+          "type": "boolean"
+        },
+        "catalogVersion": {
+          "const": 1
+        },
+        "zoneLayout": {
+          "const": "soccertag-12-v1"
+        },
+        "source": {
+          "enum": [
+            "iosLocal",
+            "soccerTagLegacy"
+          ]
+        },
+        "remoteMatchId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

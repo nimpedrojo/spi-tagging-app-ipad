@@ -65,8 +65,10 @@
 		A10000000000000000000044 /* LocalCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000044 /* LocalCoreTests.swift */; };
 		A10000000000000000000052 /* LocalTaggingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000052 /* LocalTaggingTests.swift */; };
 		A10000000000000000000055 /* LocalInteroperabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000055 /* LocalInteroperabilityTests.swift */; };
+		A10000000000000000000057 /* MVPValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000057 /* MVPValidationTests.swift */; };
 		A10000000000000000000046 /* AutonomousMatchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000046 /* AutonomousMatchUITests.swift */; };
 		A10000000000000000000056 /* InteroperabilityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000056 /* InteroperabilityUITests.swift */; };
+		A10000000000000000000058 /* MVPMatchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000058 /* MVPMatchUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -147,8 +149,10 @@
 		A20000000000000000000044 /* LocalCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCoreTests.swift; sourceTree = "<group>"; };
 		A20000000000000000000052 /* LocalTaggingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalTaggingTests.swift; sourceTree = "<group>"; };
 		A20000000000000000000055 /* LocalInteroperabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInteroperabilityTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000057 /* MVPValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MVPValidationTests.swift; sourceTree = "<group>"; };
 		A20000000000000000000046 /* AutonomousMatchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/AutonomousMatchUITests.swift; sourceTree = "<group>"; };
 		A20000000000000000000056 /* InteroperabilityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/InteroperabilityUITests.swift; sourceTree = "<group>"; };
+		A20000000000000000000058 /* MVPMatchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/MVPMatchUITests.swift; sourceTree = "<group>"; };
 		A20000000000000000000047 /* SoccerTagiPadUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SoccerTagiPadUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -189,6 +193,7 @@
 				A70000000000000000000009 /* Products */,
 				A20000000000000000000046 /* AutonomousMatchUITests.swift */,
 				A20000000000000000000056 /* InteroperabilityUITests.swift */,
+				A20000000000000000000058 /* MVPMatchUITests.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -271,6 +276,7 @@
 				A20000000000000000000044 /* LocalCoreTests.swift */,
 				A20000000000000000000052 /* LocalTaggingTests.swift */,
 				A20000000000000000000055 /* LocalInteroperabilityTests.swift */,
+				A20000000000000000000057 /* MVPValidationTests.swift */,
 				A20000000000000000000021 /* MatchServiceTests.swift */,
 				A70000000000000000000018 /* Support */,
 			);
@@ -642,6 +648,7 @@
 				A10000000000000000000044 /* LocalCoreTests.swift in Sources */,
 				A10000000000000000000052 /* LocalTaggingTests.swift in Sources */,
 				A10000000000000000000055 /* LocalInteroperabilityTests.swift in Sources */,
+				A10000000000000000000057 /* MVPValidationTests.swift in Sources */,
 				A1000000000000000000001E /* MatchServiceTests.swift in Sources */,
 				A1000000000000000000001F /* MockHTTPClient.swift in Sources */,
 			);
@@ -650,7 +657,7 @@
 		A90000000000000000000003 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (A10000000000000000000046 /* AutonomousMatchUITests.swift in Sources */, A10000000000000000000056 /* InteroperabilityUITests.swift in Sources */);
+			files = (A10000000000000000000046 /* AutonomousMatchUITests.swift in Sources */, A10000000000000000000056 /* InteroperabilityUITests.swift in Sources */, A10000000000000000000058 /* MVPMatchUITests.swift in Sources */);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
@@ -681,8 +688,9 @@
 				DEVELOPMENT_TEAM = MTRHNM7EK6;
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = SoccerTagiPad;
+				INFOPLIST_KEY_CFBundleDisplayName = SoccerTag;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -714,8 +722,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = MTRHNM7EK6;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = SoccerTagiPad;
+				INFOPLIST_KEY_CFBundleDisplayName = SoccerTag;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
