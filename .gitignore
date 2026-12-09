@@ -42,3 +42,6 @@ fastlane/test_output/
 
 # Logs
 *.log
+
+# Local verification artifacts (Xcode results and device logs)
+.verification-local/

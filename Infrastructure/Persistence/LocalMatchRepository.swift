@@ -150,3 +150,149 @@ final class LocalMatchRepository {
         return state
     }
 }
+
+extension LocalMatchRepository {
+    struct EventCommit {
+        let match: LocalMatchState
+        let timeline: LocalTimeline
+        let didChange: Bool
+    }
+
+    func timeline(for match: LocalMatchState) throws -> LocalTimeline {
+        try LocalTimeline.project(match: match, events: events(matchID: match.id).map { try LocalEventValue($0, decoder: decoder) })
+    }
+
+    func capture(_ draft: LocalEventDraft, checkpoint: LocalMatchState) throws -> EventCommit {
+        guard let row = try record(draft.matchId) else { throw ValidationError.missingMatch }
+        let stored = try decode(row)
+        let rows = try events(matchID: draft.matchId)
+        var values = try rows.map { try LocalEventValue($0, decoder: decoder) }
+        let intentID = draft.id
+        let descriptor = FetchDescriptor<LocalEvent>(predicate: #Predicate { $0.id == intentID })
+        if let prior = try persistence.fetch(descriptor).first {
+            let existing = try LocalEventValue(prior, decoder: decoder)
+            guard existing.matchId == draft.matchId, existing.typeCode == draft.typeCode,
+                  existing.teamId == draft.teamId, existing.periodId == draft.periodId,
+                  existing.matchElapsedMs == draft.matchElapsedMs, existing.periodElapsedMs == draft.periodElapsedMs,
+                  existing.capturedAt == draft.capturedAt,
+                  existing.typeCode != "SUBSTITUTION" || (
+                    existing.details.attributes.outPlayerId == draft.details.attributes.outPlayerId &&
+                    existing.details.attributes.inPlayerId == draft.details.attributes.inPlayerId
+                  ),
+                  LocalCatalog.events.first(where: { $0.id == existing.typeCode })?.zone != .required ||
+                    existing.details.zone == draft.details.zone else { throw TaggingError.duplicateIntent }
+            return try EventCommit(match: stored, timeline: LocalTimeline.project(match: stored, events: values), didChange: false)
+        }
+        guard checkpoint.id == stored.id, checkpoint.revision == stored.revision,
+              let period = stored.activePeriod, period.id == draft.periodId else { throw TaggingError.unavailable }
+        guard checkpoint.elapsedMs >= stored.elapsedMs, draft.matchElapsedMs <= checkpoint.elapsedMs,
+              (values.last?.sequence ?? 0) < Int.max else { throw TaggingError.invalidTime }
+        let next = LocalEventValue(draft: draft, sequence: (values.last?.sequence ?? 0) + 1)
+        values.append(next)
+        var updated = stored
+        updated.elapsedMs = checkpoint.elapsedMs
+        updated.checkpointAt = checkpoint.checkpointAt
+        let newRow = try LocalEvent(id: next.id, matchId: next.matchId, sequence: next.sequence, typeCode: next.typeCode,
+                                    teamId: next.teamId, periodId: next.periodId, matchElapsedMs: next.matchElapsedMs,
+                                    periodElapsedMs: next.periodElapsedMs, capturedAt: next.capturedAt, zone: next.details.zone,
+                                    playerId: next.details.playerId, notes: next.details.notes, attributes: next.details.attributes)
+        newRow.linkedPenaltyEventId = next.details.linkedPenaltyEventId
+        return try commitEvents(match: updated, row: row, events: values) { $0.insert(newRow) }
+    }
+
+    func undoEvent(matchID: UUID, id: UUID, now: Date) throws -> EventCommit {
+        guard let row = try record(matchID) else { throw ValidationError.missingMatch }
+        let match = try decode(row)
+        let rows = try events(matchID: matchID)
+        var values = try rows.map { try LocalEventValue($0, decoder: decoder) }
+        guard let index = values.firstIndex(where: { $0.id == id }) else { throw TaggingError.unknownEvent }
+        if values[index].voidedAt != nil {
+            return try EventCommit(match: match, timeline: LocalTimeline.project(match: match, events: values), didChange: false)
+        }
+        guard match.phase != .closed, values.lastIndex(where: { $0.voidedAt == nil }) == index else {
+            throw TaggingError.staleUndo
+        }
+        values[index].voidedAt = now
+        values[index].revision += 1
+        let revision = values[index].revision
+        return try commitEvents(match: match, row: row, events: values) { _ in
+            rows[index].voidedAt = now
+            rows[index].revision = revision
+        }
+    }
+
+    func editEvent(matchID: UUID, id: UUID, expectedRevision: Int, details: LocalEventDetails,
+                   priorCompanionID: UUID?, companionID: UUID?, now: Date) throws -> EventCommit {
+        guard let row = try record(matchID) else { throw ValidationError.missingMatch }
+        let match = try decode(row)
+        let rows = try events(matchID: matchID)
+        var values = try rows.map { try LocalEventValue($0, decoder: decoder) }
+        guard let index = values.firstIndex(where: { $0.id == id }) else { throw TaggingError.unknownEvent }
+        let original = values[index]
+        guard original.voidedAt == nil, original.revision == expectedRevision else { throw TaggingError.staleEdit }
+        if LocalCatalog.events.first(where: { $0.id == original.typeCode })?.zone == .required,
+           original.details.zone != details.zone { throw TaggingError.invalidZone }
+        guard original.details.attributes.outPlayerId == details.attributes.outPlayerId,
+              original.details.attributes.inPlayerId == details.attributes.inPlayerId else { throw TaggingError.invalidSubstitution }
+        if let penaltyID = original.details.linkedPenaltyEventId,
+           values.contains(where: { $0.id == penaltyID && $0.voidedAt != nil }),
+           details.linkedPenaltyEventId != penaltyID { throw TaggingError.invalidPenaltyLink }
+        var changed: [Int] = []
+        if details != original.details {
+            values[index].details = details
+            changed.append(index)
+        }
+        if original.typeCode == "PENALTY" {
+            let existing = values.firstIndex { $0.voidedAt == nil && $0.details.linkedPenaltyEventId == id }
+            guard existing.map({ values[$0].id }) == priorCompanionID else { throw TaggingError.staleEdit }
+            if companionID != priorCompanionID {
+                if let existing {
+                    values[existing].details.linkedPenaltyEventId = nil
+                    changed.append(existing)
+                }
+                if let companionID {
+                    guard let companion = values.firstIndex(where: { $0.id == companionID && $0.voidedAt == nil }),
+                          values[companion].details.linkedPenaltyEventId == nil,
+                          LocalTimeline.canLink(values[companion], to: values[index]) else { throw TaggingError.invalidPenaltyLink }
+                    values[companion].details.linkedPenaltyEventId = id
+                    changed.append(companion)
+                }
+            }
+        } else if priorCompanionID != nil || companionID != nil { throw TaggingError.invalidPenaltyLink }
+        guard !changed.isEmpty else {
+            return try EventCommit(match: match, timeline: LocalTimeline.project(match: match, events: values), didChange: false)
+        }
+        for position in changed {
+            values[position].updatedAt = now
+            values[position].revision += 1
+        }
+        let updates = try changed.map { position in
+            let event = values[position]
+            return (rows[position], event, try event.details.zone.map { try encoder.encode($0) }, try encoder.encode(event.details.attributes))
+        }
+        return try commitEvents(match: match, row: row, events: values) { _ in
+            for (stored, event, zone, attributes) in updates {
+                stored.playerId = event.details.playerId
+                stored.notes = event.details.notes
+                stored.linkedPenaltyEventId = event.details.linkedPenaltyEventId
+                stored.zoneData = zone
+                stored.attributesData = attributes
+                stored.revision = event.revision
+                stored.updatedAt = event.updatedAt
+            }
+        }
+    }
+
+    private func commitEvents(match: LocalMatchState, row: LocalMatch, events: [LocalEventValue],
+                              changes: (ModelContext) -> Void) throws -> EventCommit {
+        var updated = match
+        updated.revision += 1
+        let timeline = try LocalTimeline.project(match: updated, events: events)
+        let data = try encoder.encode(updated)
+        try persistence.transaction { context in
+            changes(context)
+            row.snapshot = data
+        }
+        return EventCommit(match: updated, timeline: timeline, didChange: true)
+    }
+}

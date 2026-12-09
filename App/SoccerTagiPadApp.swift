@@ -51,8 +51,14 @@ struct SoccerTagiPadApp: App {
     }
 
     private func bootstrap() throws -> AppDependencies {
-        #if DEBUG && targetEnvironment(simulator)
-        if let value = ProcessInfo.processInfo.environment["SOCCERTAG_OFFLINE_UI_TEST"], let id = UUID(uuidString: value),
+        #if DEBUG
+        #if targetEnvironment(simulator)
+        let isValidationTarget = true
+        #else
+        let isValidationTarget = Bundle.main.bundleIdentifier == "com.nimpedrojo.SoccerTagiPad.F3Validation"
+        #endif
+        if isValidationTarget,
+           let value = ProcessInfo.processInfo.environment["SOCCERTAG_OFFLINE_UI_TEST"], let id = UUID(uuidString: value),
            let defaults = UserDefaults(suiteName: "SoccerTagUITests.\(id.uuidString)") {
             URLProtocol.registerClass(OfflineTestProtocol.self)
             let directory = FileManager.default.temporaryDirectory.appending(path: "SoccerTagUITests-\(id.uuidString)", directoryHint: .isDirectory)
@@ -63,7 +69,7 @@ struct SoccerTagiPadApp: App {
     }
 }
 
-#if DEBUG && targetEnvironment(simulator)
+#if DEBUG
 private final class OfflineTestProtocol: URLProtocol, @unchecked Sendable {
     override class func canInit(with request: URLRequest) -> Bool {
         request.url?.scheme == "http" || request.url?.scheme == "https"

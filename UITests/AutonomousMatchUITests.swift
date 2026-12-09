@@ -2,6 +2,49 @@ import XCTest
 
 @MainActor
 final class AutonomousMatchUITests: XCTestCase {
+    func testCaptureAndUndoReopenThenCorrectClosedMatch() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchEnvironment["SOCCERTAG_OFFLINE_UI_TEST"] = UUID().uuidString
+        app.launch()
+        tap("Nuevo partido", in: app)
+        let own = app.textFields["Equipo propio"]
+        XCTAssertTrue(own.waitForExistence(timeout: 5))
+        own.tap()
+        own.typeText("Norte\n")
+        let rival = app.textFields["Equipo rival"]
+        rival.tap()
+        rival.typeText("Este\n")
+        tap("Crear partido", in: app)
+        tap("Iniciar 1T", in: app)
+        tap("capture-GOAL", in: app)
+        tap("Cancelar", in: app)
+        XCTAssertFalse(app.buttons["undo-local-event"].exists)
+        tap("capture-GOAL", in: app)
+        tap("Elegir zona por número", in: app)
+        tap("Zona 5", in: app)
+        XCTAssertTrue(app.staticTexts["capture-status"].waitForExistence(timeout: 5))
+        tap("capture-RECOVERY", in: app)
+        tap("undo-local-event", in: app)
+        app.terminate()
+
+        app.launch()
+        tap("resume-local-match", in: app)
+        tap("Conservar tiempo confirmado", in: app)
+        tap("Terminar 1T", in: app)
+        tap("Iniciar 2T", in: app)
+        tap("Terminar 2T y cerrar", in: app)
+        XCTAssertTrue(app.staticTexts["Partido finalizado"].waitForExistence(timeout: 8))
+        tap("event-sequence-1", in: app)
+        let notes = app.textViews["Notas"].firstMatch.exists ? app.textViews["Notas"].firstMatch : app.textFields["Notas"].firstMatch
+        XCTAssertTrue(notes.waitForExistence(timeout: 5))
+        notes.tap()
+        notes.typeText("Nota de revisión")
+        tap("Guardar cambios", in: app)
+        XCTAssertTrue(app.staticTexts["Nota de revisión"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Anulado"].exists)
+    }
+
     func testFreshOfflineMatchRecoversAfterTerminationAndCloses() {
         continueAfterFailure = false
         let app = XCUIApplication()

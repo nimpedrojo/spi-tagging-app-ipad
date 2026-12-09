@@ -120,7 +120,7 @@ final class LocalMatch {
 
 @Model
 final class LocalEvent {
-    struct Zone: Codable {
+    struct Zone: Codable, Equatable {
         enum Source: String, Codable { case touch, cellCenter }
         let code: String
         let x: Double?
@@ -128,7 +128,7 @@ final class LocalEvent {
         let coordinateSource: Source?
     }
 
-    struct Attributes: Codable {
+    struct Attributes: Codable, Equatable {
         enum GoalKind: String, Codable { case normal, penalty, ownGoal }
         enum FoulKind: String, Codable { case direct, indirect }
         enum PenaltyOutcome: String, Codable { case scored, missed, saved }

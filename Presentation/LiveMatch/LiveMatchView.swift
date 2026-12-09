@@ -8,6 +8,13 @@ struct LiveMatchView: View {
     @State private var confirmClose = false
     @State private var confirmOrientation = false
     @State private var correctedSeconds = ""
+    @State private var rivalSelected = false
+    @State private var draft: LocalEventDraft?
+    @State private var nextIntent = UUID()
+    @State private var showCapture = false
+    @State private var captureError: String?
+    @State private var feedback = 0
+    @State private var status: String?
 
     var body: some View {
         Group {
@@ -23,6 +30,16 @@ struct LiveMatchView: View {
                             }
                         }
                         LabeledContent("Ataque propio", value: match.displayedDirection.label)
+                        if let timeline = dependencies.matches.currentTimeline {
+                            LabeledContent("Marcador", value: "\(timeline.home.goals) – \(timeline.away.goals)")
+                                .accessibilityIdentifier("local-score")
+                        }
+                    }
+                    if let timeline = dependencies.matches.currentTimeline {
+                        if dependencies.matches.canTag { tagging(match, timeline: timeline) }
+                        Section {
+                            NavigationLink("Cronología y correcciones") { MatchDetailView(match: match) }
+                        }
                     }
                     if dependencies.matches.needsClockRecovery {
                         Section("Recuperar reloj") {
@@ -49,9 +66,7 @@ struct LiveMatchView: View {
                         }
                     }
                     if let error { Text(error).foregroundStyle(.red) }
-                    DisclosureGroup("Catálogo local") {
-                        ForEach(LocalCatalog.events) { Text($0.name) }
-                    }
+
                 }
                 .confirmationDialog("Cerrar el partido y conservar sus datos", isPresented: $confirmClose, titleVisibility: .visible) {
                     Button("Cerrar partido", role: .destructive) { perform { closed = try dependencies.matches.close(id: matchID) } }
@@ -77,6 +92,104 @@ struct LiveMatchView: View {
             }
         }
         .navigationTitle("Partido")
+        .sensoryFeedback(.success, trigger: feedback)
+        .sheet(isPresented: $showCapture) {
+            if let original = draft, let match = dependencies.matches.current, let timeline = dependencies.matches.currentTimeline {
+                CaptureDraftView(draft: Binding(get: { draft ?? original }, set: { draft = $0 }),
+                                 match: match, timeline: timeline, error: captureError, save: saveDraft,
+                                 cancel: cancelDraft, needsRetry: captureError != nil)
+            }
+        }
+    }
+
+    @ViewBuilder private func tagging(_ match: LocalMatchState, timeline: LocalTimeline) -> some View {
+        let preferred = match.favoriteEventCodes.isEmpty ? ["GOAL", "SHOT_ON", "SHOT_OFF", "RECOVERY", "TURNOVER", "SUBSTITUTION"] : match.favoriteEventCodes
+        let intent = nextIntent
+        Section("Captura local") {
+            Picker("Equipo del evento", selection: $rivalSelected) {
+                Text("Propio").tag(false)
+                Text("Rival").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .disabled(draft != nil)
+            if let latest = timeline.latest {
+                let label = LocalCatalog.events.first { $0.id == latest.typeCode }?.name ?? latest.typeCode
+                LabeledContent("Último evento", value: "\(label) · \(Self.timeLabel(latest.periodElapsedMs))")
+                    .accessibilityIdentifier("latest-local-event")
+                Button("Deshacer \(label)") {
+                    perform {
+                        try dependencies.matches.undoEvent(matchID: match.id, id: latest.id)
+                        status = "Evento anulado"
+                        feedback += 1
+                    }
+                }
+                .accessibilityIdentifier("undo-local-event")
+                .disabled(draft != nil)
+                .frame(minHeight: 44)
+            }
+            if let status { Text(status).accessibilityIdentifier("capture-status") }
+            if let captureError, !showCapture {
+                Text(captureError).foregroundStyle(.red)
+                Button("Reintentar guardado", action: saveDraft)
+                Button("Cancelar captura", action: cancelDraft)
+            }
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 135))]) {
+                ForEach(LocalCatalog.events.filter { preferred.contains($0.id) }) {
+                    eventButton($0, intent: intent, match: match, timeline: timeline)
+                }
+            }
+            if preferred.count < LocalCatalog.events.count {
+                DisclosureGroup("Más eventos") {
+                    LazyVGrid(columns: [GridItem(.adaptive(minimum: 135))]) {
+                        ForEach(LocalCatalog.events.filter { !preferred.contains($0.id) }) {
+                            eventButton($0, intent: intent, match: match, timeline: timeline)
+                        }
+                    }
+                }
+            }
+            if timeline.onField.isEmpty || timeline.eligibleBench.isEmpty {
+                Text("La sustitución requiere un jugador en campo y un suplente elegible.")
+                    .font(.footnote)
+            }
+        }
+    }
+
+    private func eventButton(_ type: LocalCatalog.EventType, intent: UUID, match: LocalMatchState, timeline: LocalTimeline) -> some View {
+        Button {
+            guard nextIntent == intent, draft == nil else { return }
+            status = nil
+            error = nil
+            let rival = match.ownSide == .home ? match.away : match.home
+            do {
+                draft = try dependencies.matches.draft(typeCode: type.id, teamId: rivalSelected ? rival.id : match.ownTeam.id, id: intent)
+                if type.zone == .required || ["SUBSTITUTION", "OBSERVATION"].contains(type.id) {
+                    showCapture = true
+                } else { saveDraft() }
+            } catch { self.error = error.localizedDescription }
+        } label: {
+            Text(type.name).frame(maxWidth: .infinity, minHeight: 44)
+        }
+        .buttonStyle(.bordered)
+        .accessibilityIdentifier("capture-\(type.id)")
+        .disabled(draft != nil || (type.id == "SUBSTITUTION" && (timeline.onField.isEmpty || timeline.eligibleBench.isEmpty)))
+    }
+
+    private func saveDraft() {
+        guard let draft else { return }
+        do {
+            try dependencies.matches.capture(draft)
+            status = "Evento guardado"
+            rivalSelected = false
+            feedback += 1
+            cancelDraft()
+        } catch { captureError = error.localizedDescription }
+    }
+
+    private func cancelDraft() {
+        showCapture = false
+        draft = nil
+        captureError = nil
+        nextIntent = UUID()
     }
 
     @ViewBuilder

@@ -22,12 +22,15 @@ final class LocalMatchStore {
     private let time: TimeSource
     private var runningSince: Int?
     private(set) var current: LocalMatchState?
+    private(set) var currentTimeline: LocalTimeline?
     private(set) var settings: LocalTeamSettings
 
     init(repository: LocalMatchRepository, time: TimeSource) throws {
         self.repository = repository
         self.time = time
-        current = try repository.openMatch()
+        let match = try repository.openMatch()
+        current = match
+        currentTimeline = try match.map(repository.timeline(for:))
         settings = try repository.settings()
     }
 
@@ -41,12 +44,63 @@ final class LocalMatchStore {
         let match = try repository.createMatch(ownName: own, opponentName: rival, side: side,
                                                direction: direction, createdAt: time.wallNow())
         current = match
+        currentTimeline = try LocalTimeline.project(match: match, events: [])
         return match.id
     }
 
     func match(id: UUID) throws -> LocalMatchState? { try repository.match(id: id) }
     func history() throws -> [LocalMatchState] { try repository.history() }
     func recoveryItems() throws -> [LegacyRecoveryItem] { try repository.recoveryItems() }
+
+    var canTag: Bool { current?.activePeriod != nil && !needsClockRecovery }
+
+    func timeline(matchID: UUID) throws -> LocalTimeline {
+        if current?.id == matchID, let currentTimeline { return currentTimeline }
+        guard let match = try repository.match(id: matchID) else { throw LocalMatchRepository.ValidationError.missingMatch }
+        return try repository.timeline(for: match)
+    }
+
+    func draft(typeCode: String, teamId: UUID?, id: UUID = UUID()) throws -> LocalEventDraft {
+        guard canTag, let match = current, let period = match.activePeriod else { throw TaggingError.unavailable }
+        guard LocalCatalog.events.contains(where: { $0.id == typeCode }) else { throw TaggingError.unknownType }
+        let elapsed = elapsedMs()
+        return LocalEventDraft(id: id, matchId: match.id, typeCode: typeCode,
+                               teamId: typeCode == "SUBSTITUTION" ? match.ownTeam.id : teamId,
+                               periodId: period.id, matchElapsedMs: elapsed,
+                               periodElapsedMs: elapsed - period.startMatchElapsedMs, capturedAt: time.wallNow())
+    }
+
+    func capture(_ draft: LocalEventDraft) throws {
+        guard canTag, var match = current, match.id == draft.matchId else { throw TaggingError.unavailable }
+        let nextAnchor = runningSince.map { _ in time.monotonicMs() }
+        if let start = runningSince, let nextAnchor {
+            match.elapsedMs = Self.elapsed(base: match.elapsedMs, start: start, now: nextAnchor)
+        }
+        match.checkpointAt = time.wallNow()
+        let result = try repository.capture(draft, checkpoint: match)
+        publish(result)
+        if result.didChange { runningSince = nextAnchor }
+    }
+
+    func undoEvent(matchID: UUID, id: UUID) throws {
+        publish(try repository.undoEvent(matchID: matchID, id: id, now: time.wallNow()))
+    }
+
+    @discardableResult
+    func editEvent(matchID: UUID, event: LocalEventValue, details: LocalEventDetails,
+                   priorCompanionID: UUID? = nil, companionID: UUID? = nil) throws -> LocalTimeline {
+        let result = try repository.editEvent(matchID: matchID, id: event.id, expectedRevision: event.revision,
+                                              details: details, priorCompanionID: priorCompanionID, companionID: companionID,
+                                              now: time.wallNow())
+        publish(result)
+        return result.timeline
+    }
+
+    private func publish(_ result: LocalMatchRepository.EventCommit) {
+        guard current?.id == result.match.id else { return }
+        current = result.match
+        currentTimeline = result.timeline
+    }
 
     func elapsedMs() -> Int {
         guard let current else { return 0 }
@@ -176,6 +230,7 @@ final class LocalMatchStore {
         match.revision += 1
         try repository.save(match)
         current = match.phase == .closed ? nil : match
+        if match.phase == .closed { currentTimeline = nil }
         runningSince = anchor
         return match
     }
