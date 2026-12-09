@@ -1,30 +1,50 @@
-name: iOS starter workflow
+name: SoccerTag iOS
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [main, feature/mvp-local-first]
   pull_request:
-    branches: [ "main" ]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build:
-    name: Build and Test SoccerTagiPad
-    runs-on: macos-latest
-
+  test:
+    name: ${{ matrix.family }} build and tests
+    runs-on: xcode-27
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        family: [iPhone, iPad]
+    env:
+      SOCCERTAG_FAMILY: ${{ matrix.family }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Build
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify minimum deployment target
         run: |
-          xcodebuild build-for-testing \
-            -scheme "SoccerTagiPad" \
-            -project "SoccerTagiPad.xcodeproj" \
-            -destination 'platform=iOS Simulator,name=iPad Air 11-inch (M3),OS=18.6'
-
-      - name: Test
+          xcodebuild -version
+          xcodebuild -project SoccerTagiPad.xcodeproj -scheme SoccerTagiPad \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/soccertag-device" CODE_SIGNING_ALLOWED=NO build
+          plist="$RUNNER_TEMP/soccertag-device/Build/Products/Release-iphoneos/SoccerTagiPad.app/Info.plist"
+          test "$(plutil -extract MinimumOSVersion raw "$plist")" = 17.0
+      - name: Test on an installed simulator
         run: |
-          xcodebuild test-without-building \
-            -scheme "SoccerTagiPad" \
-            -project "SoccerTagiPad.xcodeproj" \
-            -destination 'platform=iOS Simulator,name=iPad Air 11-inch (M3),OS=18.6'
+          destination=$(python3 scripts/ios-simulator-destination.py "$SOCCERTAG_FAMILY")
+          xcodebuild -project SoccerTagiPad.xcodeproj -scheme SoccerTagiPad \
+            -destination "$destination" -parallel-testing-enabled NO \
+            -derivedDataPath "$RUNNER_TEMP/soccertag-simulator" \
+            -resultBundlePath "$RUNNER_TEMP/soccertag.xcresult" CODE_SIGNING_ALLOWED=NO test
+      - name: Upload XCTest results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soccertag-${{ matrix.family }}-xcresult
+          path: ${{ runner.temp }}/soccertag.xcresult
+          if-no-files-found: warn
+          retention-days: 7
