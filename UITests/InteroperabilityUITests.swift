@@ -52,11 +52,12 @@ final class InteroperabilityUITests: XCTestCase {
         XCTAssertTrue(control("event-sequence-1", app).exists)
         shot("07-cronologia", app, landscape: landscape)
         tap("event-sequence-1", app)
-        let rectify = app.switches["rectify-event"].firstMatch
-        XCTAssertTrue(rectify.waitForExistence(timeout: 5))
-        rectify.tap()
+        tap("rectify-event", app)
         shot("08-editor", app, landscape: landscape)
-        tap("correction-team", app)
+        let teamPicker = app.descendants(matching: .any).matching(identifier: "correction-team").firstMatch
+        if !teamPicker.isHittable { app.swipeUp() }
+        XCTAssertTrue(teamPicker.waitForExistence(timeout: 5))
+        teamPicker.tap()
         tap("Atletico Este", app)
         tap("Guardar cambios", app)
         tap("Confirmar rectificación", app)
@@ -107,10 +108,20 @@ final class InteroperabilityUITests: XCTestCase {
     }
 
     private func shot(_ title: String, _ app: XCUIApplication, landscape: Bool) {
+        XCTAssertEqual(app.state, .runningForeground)
         let frame = app.windows.firstMatch.frame
         XCTAssertEqual(frame.width > frame.height, landscape, "\(title) \(frame)")
-        let image = app.screenshot()
-        let attachment = XCTAttachment(screenshot: image)
+        // The app-level screenshot can crop in native screen axes on iPadOS.
+        // The simulator is full-screen here, before presenting any system sheet.
+        let screen = XCUIScreen.main.screenshot().image
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = screen.scale
+        let image = UIGraphicsImageRenderer(size: screen.size, format: format).image { _ in
+            screen.draw(at: .zero)
+        }
+        XCTAssertEqual(image.size.width > image.size.height, landscape, title)
+        guard let data = image.pngData() else { return XCTFail("No se pudo codificar \(title)") }
+        let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.png")
         attachment.name = "F4-\(landscape ? "ipad" : "iphone")-\(title)"
         attachment.lifetime = .keepAlways
         add(attachment)

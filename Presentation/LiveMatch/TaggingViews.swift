@@ -257,18 +257,16 @@ struct EventEditView: View {
                     }
                     .frame(minHeight: 44)
                 }
-                Toggle("Rectificar datos de captura", isOn: Binding(
-                    get: { editingStructure },
-                    set: { enabled in
-                        editingStructure = enabled
-                        if !enabled {
-                            attribution = .init(typeCode: event.typeCode, teamId: event.teamId)
-                            details = event.details
-                            companionID = initialCompanionID
-                        }
+                if !editingStructure {
+                    Button {
+                        editingStructure = true
+                    } label: {
+                        Label("Rectificar datos de captura", systemImage: "slider.horizontal.3")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(Rectangle())
                     }
-                ))
-                .accessibilityIdentifier("rectify-event")
+                    .accessibilityIdentifier("rectify-event")
+                }
             }
             if editingStructure { structureFields }
             Section("Atribución y notas") {
