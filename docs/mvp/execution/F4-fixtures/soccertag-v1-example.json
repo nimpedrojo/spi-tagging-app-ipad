@@ -1,0 +1,456 @@
+{
+  "events" : [
+    {
+      "attributes" : {
+        "goalKind" : null,
+        "ownGoalAuthorPlayerId" : null
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+        {
+          "correctedAt" : "2025-12-30T21:10:00.456Z",
+          "previous" : {
+            "inPlayerId" : null,
+            "outPlayerId" : null,
+            "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+            "typeCode" : "GOAL",
+            "zone" : {
+              "code" : "5",
+              "coordinateSource" : "cellCenter",
+              "x" : 0.375,
+              "y" : 0.5
+            }
+          },
+          "replacedRevision" : 1
+        }
+      ],
+      "id" : "bac7576d-33c0-4c28-8197-8e79c8698cbe",
+      "linkedPenaltyEventId" : "70e9d43c-c267-40d9-adaa-314caa641aa8",
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 3,
+      "sequence" : 1,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "GOAL",
+      "updatedAt" : "2025-12-30T21:10:00.456Z",
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "11",
+        "coordinateSource" : "touch",
+        "x" : 0.88,
+        "y" : 0.53000000000000003
+      }
+    },
+    {
+      "attributes" : {
+        "shotResult" : null
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "cb24ecd6-ae8a-4f38-b209-17388c806774",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 2,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "SHOT_ON",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "5",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "4171f853-95c7-45e1-8700-2e99c071671f",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 3,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "SHOT_OFF",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "5",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "recoveryKind" : null
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "6ff743b3-ffc2-4330-a863-31988eb51fdc",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 4,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "RECOVERY",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "turnoverReason" : null
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "7e7f1100-ce78-463f-88b2-0e2427a7264f",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 5,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "TURNOVER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "364ffb07-0715-4bca-a31b-bee68a3e7591",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 6,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "SAVE",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "40c777bb-447e-407c-9082-476dde0d6318",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 7,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "CORNER",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "5",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "foulKind" : null
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "da104ff9-bf3d-462e-b6fe-af053ae6120a",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 8,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "FOUL",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : {
+        "code" : "5",
+        "coordinateSource" : "cellCenter",
+        "x" : 0.375,
+        "y" : 0.5
+      }
+    },
+    {
+      "attributes" : {
+        "penaltyOutcome" : "scored"
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "70e9d43c-c267-40d9-adaa-314caa641aa8",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 2,
+      "sequence" : 9,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "PENALTY",
+      "updatedAt" : "2025-12-30T21:10:00.456Z",
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "text" : "Presión tras pérdida"
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "9f014853-f3b3-43fd-9b29-aca1a74a656f",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 10,
+      "teamId" : null,
+      "typeCode" : "OBSERVATION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "inPlayerId" : "26142179-36bc-43ce-b312-240322d959fb",
+        "outPlayerId" : "ac7800e2-9e1a-4006-ab44-961b9459b9b2"
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "97a0a948-7cf0-4855-b8f7-e0ab9db28e35",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "1T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 11,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "SUBSTITUTION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "inPlayerId" : "ac7800e2-9e1a-4006-ab44-961b9459b9b2",
+        "outPlayerId" : "26142179-36bc-43ce-b312-240322d959fb"
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "cb243ea6-3c13-47a0-a93b-49b866127560",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 12,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "SUBSTITUTION",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+        "redCardKind" : null
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "74955fd6-bbd8-412f-b382-f61aac1b613e",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 1,
+      "sequence" : 13,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "RED_CARD",
+      "updatedAt" : null,
+      "voidedAt" : null,
+      "zone" : null
+    },
+    {
+      "attributes" : {
+
+      },
+      "capturedAt" : "2025-12-30T21:10:00.456Z",
+      "corrections" : [
+
+      ],
+      "id" : "7cf82e86-daed-496b-9900-6aef8bae34a3",
+      "linkedPenaltyEventId" : null,
+      "matchElapsedMs" : 0,
+      "notes" : null,
+      "periodElapsedMs" : 0,
+      "periodId" : "2T",
+      "playerId" : null,
+      "revision" : 2,
+      "sequence" : 14,
+      "teamId" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "typeCode" : "YELLOW_CARD",
+      "updatedAt" : null,
+      "voidedAt" : "2025-12-30T21:10:00.456Z",
+      "zone" : null
+    }
+  ],
+  "match" : {
+    "clock" : {
+      "activePeriodId" : null,
+      "elapsedMs" : 0,
+      "lastStartedAt" : null,
+      "running" : false
+    },
+    "closedAt" : "2025-12-30T21:10:00.456Z",
+    "createdAt" : "2025-12-30T21:10:00.456Z",
+    "id" : "08da14ff-45fa-46c8-8b38-3de994f54fd0",
+    "initialOwnAttackDirection" : "right",
+    "ownSide" : "away",
+    "score" : {
+      "away" : 1,
+      "home" : 0
+    },
+    "status" : "closed"
+  },
+  "metadata" : {
+    "catalogVersion" : 1,
+    "exportedAt" : "2025-12-30T21:10:00.456Z",
+    "isPartial" : false,
+    "remoteMatchId" : null,
+    "revision" : 22,
+    "source" : "iosLocal",
+    "zoneLayout" : "soccertag-12-v1"
+  },
+  "periods" : [
+    {
+      "endedAt" : "2025-12-30T21:10:00.456Z",
+      "endMatchElapsedMs" : 0,
+      "id" : "1T",
+      "index" : 1,
+      "ownAttackDirection" : "right",
+      "revision" : 1,
+      "startedAt" : "2025-12-30T21:10:00.456Z",
+      "startMatchElapsedMs" : 0,
+      "updatedAt" : null
+    },
+    {
+      "endedAt" : "2025-12-30T21:10:00.456Z",
+      "endMatchElapsedMs" : 0,
+      "id" : "2T",
+      "index" : 2,
+      "ownAttackDirection" : "left",
+      "revision" : 1,
+      "startedAt" : "2025-12-30T21:10:00.456Z",
+      "startMatchElapsedMs" : 0,
+      "updatedAt" : null
+    }
+  ],
+  "schemaVersion" : 1,
+  "teams" : {
+    "away" : {
+      "id" : "b0a17723-0738-42df-a257-fa2423fa706d",
+      "name" : "Club Norte",
+      "players" : [
+        {
+          "id" : "ac7800e2-9e1a-4006-ab44-961b9459b9b2",
+          "initialRole" : "starter",
+          "name" : "Álex",
+          "shirtNumber" : "09"
+        },
+        {
+          "id" : "26142179-36bc-43ce-b312-240322d959fb",
+          "initialRole" : "bench",
+          "name" : "Inés",
+          "shirtNumber" : "14"
+        },
+        {
+          "id" : "c5268d83-ca77-4b0f-b5ff-032c8f6fa984",
+          "initialRole" : "bench",
+          "name" : "Luz",
+          "shirtNumber" : "21"
+        }
+      ],
+      "profileId" : "0e9fe658-ed09-4302-9a26-3ee31f3b665a"
+    },
+    "home" : {
+      "id" : "95a0a06d-3048-40d0-a91a-352051b81232",
+      "name" : "Atlético Este",
+      "players" : [
+
+      ],
+      "profileId" : null
+    }
+  }
+}

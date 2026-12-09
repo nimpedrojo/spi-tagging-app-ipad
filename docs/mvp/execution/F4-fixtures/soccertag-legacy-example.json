@@ -1,0 +1,151 @@
+{
+  "events" : [
+    {
+      "matchId" : "08da14ff-45fa-46c8-8b38-3de994f54fd0",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Gol"
+        ],
+        "zona" : [
+          "11"
+        ]
+      },
+      "tMatchMs" : 0,
+      "tWall" : "2025-12-30T21:10:00.456Z"
+    },
+    {
+      "matchId" : "08da14ff-45fa-46c8-8b38-3de994f54fd0",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro a puerta"
+        ],
+        "zona" : [
+          "5"
+        ]
+      },
+      "tMatchMs" : 0,
+      "tWall" : "2025-12-30T21:10:00.456Z"
+    },
+    {
+      "matchId" : "08da14ff-45fa-46c8-8b38-3de994f54fd0",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tiro fuera"
+        ],
+        "zona" : [
+          "5"
+        ]
+      },
+      "tMatchMs" : 0,
+      "tWall" : "2025-12-30T21:10:00.456Z"
+    },
+    {
+      "matchId" : "08da14ff-45fa-46c8-8b38-3de994f54fd0",
+      "period" : "1T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Falta"
+        ],
+        "zona" : [
+          "5"
+        ]
+      },
+      "tMatchMs" : 0,
+      "tWall" : "2025-12-30T21:10:00.456Z"
+    },
+    {
+      "matchId" : "08da14ff-45fa-46c8-8b38-3de994f54fd0",
+      "period" : "1T",
+      "selections" : {
+        "cambio_in" : [
+          "14"
+        ],
+        "cambio_out" : [
+          "09"
+        ],
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Cambio"
+        ]
+      },
+      "tMatchMs" : 0,
+      "tWall" : "2025-12-30T21:10:00.456Z"
+    },
+    {
+      "matchId" : "08da14ff-45fa-46c8-8b38-3de994f54fd0",
+      "period" : "2T",
+      "selections" : {
+        "cambio_in" : [
+          "09"
+        ],
+        "cambio_out" : [
+          "14"
+        ],
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Cambio"
+        ]
+      },
+      "tMatchMs" : 0,
+      "tWall" : "2025-12-30T21:10:00.456Z"
+    },
+    {
+      "matchId" : "08da14ff-45fa-46c8-8b38-3de994f54fd0",
+      "period" : "2T",
+      "selections" : {
+        "equipo" : [
+          "Equipo propio"
+        ],
+        "evento" : [
+          "Tarjeta roja"
+        ]
+      },
+      "tMatchMs" : 0,
+      "tWall" : "2025-12-30T21:10:00.456Z"
+    }
+  ],
+  "lineup" : {
+    "ownTeam" : {
+      "bench" : [
+        "14",
+        "21"
+      ],
+      "starting" : [
+        "09"
+      ]
+    }
+  },
+  "meta" : {
+    "configVersion" : 1,
+    "createdAt" : "2025-12-30T21:10:00.456Z",
+    "matchId" : "08da14ff-45fa-46c8-8b38-3de994f54fd0",
+    "playsAs" : "away",
+    "score" : {
+      "away" : 1,
+      "home" : 0
+    },
+    "teams" : {
+      "away" : "Club Norte",
+      "home" : "Atlético Este"
+    }
+  }
+}

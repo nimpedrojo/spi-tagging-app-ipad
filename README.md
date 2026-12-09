@@ -1,6 +1,6 @@
 # SoccerTag iOS
 
-SoccerTag, de ProcessIQ, es una aplicación SwiftUI para registrar partidos. El objetivo del MVP 1.0 es preparar, capturar, corregir, cerrar y exportar un partido en iPad o iPhone en modo avión. La app permite preparar, capturar, corregir, reanudar y cerrar partidos con SwiftData desde la primera apertura, sin login. La implementación de F3 tiene pendiente la validación física completa. La exportación pertenece a F4.
+SoccerTag, de ProcessIQ, es una aplicación SwiftUI para preparar, capturar, corregir, cerrar y exportar partidos en iPad o iPhone en modo avión. Los partidos se guardan en SwiftData y el flujo local está disponible desde la primera apertura. El fichero canónico JSON v1 conserva la cronología y sus rectificaciones. La proyección legada identifica las pérdidas antes de exportar.
 
 ## Documentación del MVP 1.0
 
@@ -9,6 +9,8 @@ SoccerTag, de ProcessIQ, es una aplicación SwiftUI para registrar partidos. El 
 - [Contrato JSON v1, ejemplo y compatibilidad legada](docs/audit/local-data-contract.md)
 - [Fases, fixtures y estado de resolución](docs/audit/implementation-backlog.md) y [resultado de F1](docs/mvp/execution/F1-report.md) y [resultado de F2](docs/mvp/execution/F2-report.md) y [validación de F3](docs/mvp/execution/F3-report.md)
 - [Diagnóstico histórico de la base auditada](docs/audit/current-state.md) y [hallazgos priorizados](docs/audit/findings.md)
+
+- [Validación de F4, ejemplos de exportación y evidencias visuales](docs/mvp/execution/F4-report.md)
 
 ## Proyecto actual
 

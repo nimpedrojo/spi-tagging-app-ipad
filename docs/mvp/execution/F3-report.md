@@ -2,6 +2,8 @@
 
 **Estado de la fase: pendiente de validación física completa.** El usuario autorizó únicamente el iPhone. No había un iPad físico disponible para el partido representativo obligatorio. Este informe no cierra F3.
 
+El núcleo se aprobó técnicamente para iniciar F4. Las pruebas físicas pendientes se trasladaron entre F4 y F5 según el [backlog](../../audit/implementation-backlog.md#estado-de-resolución). Los resultados de la ejecución de F3 se conservan a continuación.
+
 ## Base y alcance
 
 El árbol inicial estaba limpio en `feature/mvp-local-first`, en el cierre documental de F2 `499dac91ffdd2e6828f62c8e3456f30e0be87b94`. `main` partía de `b827c4a20348d6da61929d122c55b746e5644484`. Entorno local macOS 26.7.3, Xcode 27.2 (27B52), Swift 6.4.2, runtime de simulador iOS 27.2 (24B8117). El iPhone 17 Pro físico ejecutaba iOS 27.2.1, estaba emparejado por USB y tenía Developer Mode habilitado. Se hizo una variante separada `SoccerTag F3`, versión 1.0, build 103, para preservar la instalación habitual. Al principio faltaba un perfil para ese identificador. El aprovisionamiento automático obtuvo un perfil de desarrollo válido.

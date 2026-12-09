@@ -29,22 +29,28 @@ Los fixtures serán sintéticos y se incorporarán en la fase que ejercite el co
 
 ## Estado de resolución
 
-F0 y F1 incorporadas y P0 cerrados. F2 completada con B03, B04 y B05 verificados. El [informe de F2](../mvp/execution/F2-report.md) documenta los resultados de ambos simuladores. F3 se ejecutó tras aprobación de F2. La implementación de F3 y sus comprobaciones se registran en el [informe de F3](../mvp/execution/F3-report.md). Su cierre queda pendiente de la validación física completa, incluido el partido en iPad físico. F4 y F5 siguen pendientes. Las sondas de [F1](../mvp/execution/F1-report.md) siguen siendo evidencia de regresión e integridad.
+F0 y F1 incorporadas y P0 cerrados. F2 completada con B03, B04 y B05 verificados. El [informe de F2](../mvp/execution/F2-report.md) documenta los resultados de ambos simuladores. El núcleo de F3 se aprobó técnicamente y se autorizó iniciar F4. Los resultados del [informe de F3](../mvp/execution/F3-report.md) conservan su estado original. B08, B09 y las correcciones A01, A02 y A03 se verificaron en F4 con 52/52 pruebas en cada simulador. F5 queda pendiente de autorización. [Informe F4](../mvp/execution/F4-report.md).
+
+| Validación física pendiente de F3 | Fase receptora |
+| --- | --- |
+| P18 · Rotación, objetivos táctiles, texto ampliado y VoiceOver. Verificación física de los recorridos cortos de la interfaz adaptada en iPhone e iPad. | F4 verificó rotación, objetivos táctiles muestreados y texto ampliado en simulador. F5 recibe VoiceOver manual y verificación física por destino. |
+| P09, P10, P14–P17 y P19 · Reinicio, cambio real de hora, disco lleno, pérdida y recuperación de conectividad, sesión prolongada, batería y temperatura, partido representativo completo en iPad. | F5. Conservar los resultados parciales obtenidos en F3. |
 
 | Hallazgos | Fase y criterio de cierre |
 | --- | --- |
 | F01, F02, F03 · P0 | **Resueltos en F1.** Preservación de activos/cola, apertura sin reset y rollback con errores visibles. 25/25 por destino en iPhone e iPad simulados, incluidos stores inválidos y reapertura en disco. |
 | F04, F05, F16 | **Resueltos en F2.** El flujo de partido arranca sin login. El único partido local abierto se comprueba al guardar. La configuración conserva UUID, dorsales y plantilla congelada. |
 | F11, F12 | F2 verificó el reloj monotónico, las transiciones y la recuperación, además del alta como local o visitante. F3 cubre el instante de captura de eventos y su atribución deportiva. |
-| F06, F07, F08, F09, F10, F15, F18 | Implementados en F3 para captura local, confirmación sin HTTP, idempotencia, zonas, proyecciones y undo. El cierre de fase depende de la [validación física](../mvp/execution/F3-report.md). La entrega legada queda fuera del flujo autónomo. |
-| F13 | F2 conserva el legado y permite consultar partidos cerrados locales. F4 completa la cronología y el fichero canónico. |
-| F14, F17 | F4 verifica adaptación y pulsaciones. F5 conserva evidencia de dispositivo y accesibilidad según destino. |
+| F06, F07, F08, F09, F10, F15, F18 | Implementados en F3 para captura local, confirmación sin HTTP, idempotencia, zonas, proyecciones y undo. Los casos físicos pendientes se trasladan según la tabla anterior. La entrega legada queda fuera del flujo autónomo. |
+| F13 | Resuelto para el flujo local. F4 entrega detalle, historial y un fichero canónico atómico con formato legado explícito. La compatibilidad comprobada del legado abarca la forma del fichero. [Informe F4](../mvp/execution/F4-report.md). |
+| F14, F17 | F4 comprobó presentación ancha y estrecha, rotación con borrador, objetivos táctiles muestreados, jerarquía accesible y texto ampliado en simulador. F5 conserva la verificación física y VoiceOver pendientes. |
 | F19 | F1 eliminó el reenvío de la cola y el primer intento solo marca `synced` con `ok: true`. El riesgo de entrega remota ambigua permanece documentado. |
 | F20 | F5. XCTest con destino instalado, pruebas de disco reabierto, verificación de CI y cobertura física según autorización. |
 
-## Decisiones de F0 y puntos pendientes
+## Decisiones de implementación y puntos pendientes
 
-- Fijar `periodId` también para observaciones. Mantener participantes de sustitución y punto de zona obligatoria como datos originales de captura. Editar en detalle el resto de datos opcionales dentro de sus reglas. Aplicar las correcciones de orientación durante captura al periodo completo.
+- Fijar `periodId` también para observaciones. F4 permite rectificar zona obligatoria, tipo, equipo y participantes de sustitución con trazabilidad y validación de la secuencia completa. Aplicar las correcciones de orientación durante captura al periodo completo.
+- F5 medirá el coste de reconstruir proyecciones y la experiencia táctil durante un partido representativo, según A04.
 - Terminar 2T finaliza el partido en la misma transacción. El cierre anticipado conserva su confirmación propia.
 - Usar un vínculo explícito desde un acompañante `GOAL`/`SHOT_ON`/`SHOT_OFF` hacia su `PENALTY`, con máximo un acompañante vigente. Proyectar una sola contribución de la acción y mantener referencias históricas si se anula un miembro. El autor opcional de propia puerta usa solo una identidad contraria comprobable.
 - Conservar `capturedAt: null` para legado revisado si falta la hora real de captura. Las cadenas de resultado de tiro, tipo de recuperación y motivo de pérdida son opcionales hasta acordar valores cerrados. No inferir un resultado deportivo de esas cadenas.
