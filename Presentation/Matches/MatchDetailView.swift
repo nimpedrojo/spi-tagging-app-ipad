@@ -4,7 +4,6 @@ struct MatchDetailView: View {
     @Environment(AppDependencies.self) private var dependencies
     let match: LocalMatchState
     @State private var timeline: LocalTimeline?
-    @State private var editing: LocalEventValue?
     @State private var error: String?
 
     var body: some View {
@@ -27,11 +26,17 @@ struct MatchDetailView: View {
             Section("Cronología") {
                 if let error { Text(error).foregroundStyle(.red) }
                 if let timeline, timeline.events.isEmpty { Text("Sin eventos") }
-                ForEach(timeline?.events ?? []) { event in
-                    Button { editing = event } label: { eventRow(event) }
-                        .buttonStyle(.plain)
-                        .frame(minHeight: 44)
+                if let timeline {
+                    ForEach(timeline.events) { event in
+                        NavigationLink {
+                            eventDetail(event, timeline: timeline)
+                        } label: {
+                            eventRow(event)
+                                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                .contentShape(Rectangle())
+                        }
                         .accessibilityIdentifier("event-sequence-\(event.sequence)")
+                    }
                 }
             }
         }
@@ -40,24 +45,20 @@ struct MatchDetailView: View {
             do { timeline = try dependencies.matches.timeline(matchID: match.id); error = nil }
             catch { self.error = error.localizedDescription }
         }
-        .sheet(item: $editing) { event in
-            if let timeline {
-                if event.voidedAt == nil {
-                    EventEditView(event: event, match: match, timeline: timeline) { details, prior, companion in
-                        self.timeline = try dependencies.matches.editEvent(matchID: match.id, event: event, details: details,
-                                                                         priorCompanionID: prior, companionID: companion)
-                    }
-                } else {
-                    NavigationStack {
-                        List {
-                            eventRow(event)
-                            if let captured = event.capturedAt { LabeledContent("Capturado", value: captured.formatted()) }
-                            if let voided = event.voidedAt { LabeledContent("Anulado", value: voided.formatted()) }
-                        }
-                        .navigationTitle("Evento anulado")
-                        .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cerrar") { editing = nil } } }
-                    }
-                }
+    }
+
+    @ViewBuilder private func eventDetail(_ event: LocalEventValue, timeline: LocalTimeline) -> some View {
+        if let voided = event.voidedAt {
+            List {
+                eventRow(event)
+                if let captured = event.capturedAt { LabeledContent("Capturado", value: captured.formatted()) }
+                LabeledContent("Anulado", value: voided.formatted())
+            }
+            .navigationTitle("Evento anulado")
+        } else {
+            EventEditView(event: event, match: match, timeline: timeline) { details, prior, companion in
+                self.timeline = try dependencies.matches.editEvent(matchID: match.id, event: event, details: details,
+                                                                 priorCompanionID: prior, companionID: companion)
             }
         }
     }

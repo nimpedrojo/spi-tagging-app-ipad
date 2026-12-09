@@ -170,55 +170,53 @@ struct EventEditView: View {
     private var opponent: LocalMatchState.Team? { [match.home, match.away].first { $0.id != event.teamId } }
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section("Captura original") {
-                    LabeledContent("Equipo", value: team?.name ?? "General")
-                    LabeledContent(event.periodId, value: LiveMatchView.timeLabel(event.periodElapsedMs))
-                    if let captured = event.capturedAt { Text(captured.formatted(date: .abbreviated, time: .standard)) }
-                    if let zone = event.details.zone { LabeledContent("Zona", value: zone.code) }
-                    if event.typeCode == "SUBSTITUTION" {
-                        LabeledContent("Sale", value: playerLabel(event.details.attributes.outPlayerId))
-                        LabeledContent("Entra", value: playerLabel(event.details.attributes.inPlayerId))
-                    }
-                    if let updated = event.updatedAt { LabeledContent("Editado", value: updated.formatted()) }
+        Form {
+            Section("Captura original") {
+                LabeledContent("Equipo", value: team?.name ?? "General")
+                LabeledContent(event.periodId, value: LiveMatchView.timeLabel(event.periodElapsedMs))
+                if let captured = event.capturedAt { Text(captured.formatted(date: .abbreviated, time: .standard)) }
+                if let zone = event.details.zone { LabeledContent("Zona", value: zone.code) }
+                if event.typeCode == "SUBSTITUTION" {
+                    LabeledContent("Sale", value: playerLabel(event.details.attributes.outPlayerId))
+                    LabeledContent("Entra", value: playerLabel(event.details.attributes.inPlayerId))
                 }
-                Section("Atribución y notas") {
-                    if let team, event.typeCode != "SUBSTITUTION", details.attributes.goalKind != .ownGoal {
-                        if !team.players.isEmpty {
-                            playerPicker("Jugador", players: team.players, selected: $details.playerId)
-                        } else if team.id != match.ownTeam.id {
-                            TextField("Dorsal observado", text: optionalText($details.attributes.observedShirtNumber))
-                        }
-                    }
-                    if details.attributes.goalKind == .ownGoal, let opponent, !opponent.players.isEmpty {
-                        playerPicker("Autor de la propia puerta", players: opponent.players, selected: $details.attributes.ownGoalAuthorPlayerId)
-                    }
-                    TextField("Notas", text: optionalText($details.notes), axis: .vertical)
-                        .accessibilityIdentifier("event-notes")
-                }
-                specificAttributes
-                if LocalCatalog.events.first(where: { $0.id == event.typeCode })?.zone == .optional {
-                    Section("Zona opcional") {
-                        if let zone = details.zone {
-                            LabeledContent("Zona seleccionada", value: zone.code)
-                            Button("Quitar zona", role: .destructive) { details.zone = nil }
-                        }
-                        PitchZonePicker { details.zone = $0 }
-                    }
-                }
-                if let error { Text(error).foregroundStyle(.red) }
+                if let updated = event.updatedAt { LabeledContent("Editado", value: updated.formatted()) }
             }
-            .navigationTitle(LocalCatalog.events.first { $0.id == event.typeCode }?.name ?? event.typeCode)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("Guardar cambios", action: confirmSave) }
+            Section("Atribución y notas") {
+                if let team, event.typeCode != "SUBSTITUTION", details.attributes.goalKind != .ownGoal {
+                    if !team.players.isEmpty {
+                        playerPicker("Jugador", players: team.players, selected: $details.playerId)
+                    } else if team.id != match.ownTeam.id {
+                        TextField("Dorsal observado", text: optionalText($details.attributes.observedShirtNumber))
+                    }
+                }
+                if details.attributes.goalKind == .ownGoal, let opponent, !opponent.players.isEmpty {
+                    playerPicker("Autor de la propia puerta", players: opponent.players, selected: $details.attributes.ownGoalAuthorPlayerId)
+                }
+                TextField("Notas", text: optionalText($details.notes), axis: .vertical)
+                    .accessibilityIdentifier("event-notes")
             }
-            .confirmationDialog("Hay un gol separado del mismo equipo y periodo", isPresented: $confirmIndependentPenalty, titleVisibility: .visible) {
-                Button("Guardar como acción distinta", action: save)
-                Button("Volver a la edición", role: .cancel) {}
-            } message: { Text("Si pertenece a este penalti, selecciona el gol en Acción vinculada antes de guardar.") }
+            specificAttributes
+            if LocalCatalog.events.first(where: { $0.id == event.typeCode })?.zone == .optional {
+                Section("Zona opcional") {
+                    if let zone = details.zone {
+                        LabeledContent("Zona seleccionada", value: zone.code)
+                        Button("Quitar zona", role: .destructive) { details.zone = nil }
+                    }
+                    PitchZonePicker { details.zone = $0 }
+                }
+            }
+            if let error { Text(error).foregroundStyle(.red) }
         }
+        .navigationTitle(LocalCatalog.events.first { $0.id == event.typeCode }?.name ?? event.typeCode)
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
+            ToolbarItem(placement: .confirmationAction) { Button("Guardar cambios", action: confirmSave) }
+        }
+        .confirmationDialog("Hay un gol separado del mismo equipo y periodo", isPresented: $confirmIndependentPenalty, titleVisibility: .visible) {
+            Button("Guardar como acción distinta", action: save)
+            Button("Volver a la edición", role: .cancel) {}
+        } message: { Text("Si pertenece a este penalti, selecciona el gol en Acción vinculada antes de guardar.") }
     }
 
     @ViewBuilder private var specificAttributes: some View {
