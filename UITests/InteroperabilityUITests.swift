@@ -14,6 +14,7 @@ final class InteroperabilityUITests: XCTestCase {
         app.launchEnvironment["SOCCERTAG_OFFLINE_UI_TEST"] = UUID().uuidString
         app.launchEnvironment["SOCCERTAG_F4_EVIDENCE"] = "1"
         app.launch()
+        orient(orientation, app, landscape: landscape)
         shot("01-inicio", app, landscape: landscape)
         tap("Configuración", app)
         XCTAssertTrue(app.staticTexts["Plantilla opcional"].exists)
@@ -35,10 +36,10 @@ final class InteroperabilityUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["match-clock"].exists)
         shot("05-selector-campo", app, landscape: landscape)
         tap("Elegir zona por número", app)
-        device.orientation = landscape ? .portrait : .landscapeLeft
+        orient(landscape ? .portrait : .landscapeLeft, app, landscape: !landscape)
         XCTAssertTrue(control("Zona 5", app).exists)
         XCTAssertTrue(app.staticTexts["local-score"].exists)
-        device.orientation = orientation
+        orient(orientation, app, landscape: landscape)
         tap("Zona 5", app)
         XCTAssertTrue(app.staticTexts["capture-status"].waitForExistence(timeout: 5))
         tap("capture-RECOVERY", app)
@@ -106,12 +107,29 @@ final class InteroperabilityUITests: XCTestCase {
     }
 
     private func shot(_ title: String, _ app: XCUIApplication, landscape: Bool) {
+        let frame = app.windows.firstMatch.frame
+        XCTAssertEqual(frame.width > frame.height, landscape, "\(title) \(frame)")
         let image = app.screenshot()
-        XCTAssertEqual(image.image.size.width > image.image.size.height, landscape, title)
         let attachment = XCTAttachment(screenshot: image)
         attachment.name = "F4-\(landscape ? "ipad" : "iphone")-\(title)"
         attachment.lifetime = .keepAlways
         add(attachment)
+    }
+
+    private func orient(_ orientation: UIDeviceOrientation, _ app: XCUIApplication, landscape: Bool) {
+        XCUIDevice.shared.orientation = orientation
+        let expected = NSPredicate { _, _ in
+            let size = app.windows.firstMatch.frame.size
+            return size.width > 0 && size.height > 0 && (size.width > size.height) == landscape
+        }
+        let result = XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: expected, object: nil)], timeout: 10)
+        if result != .completed {
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = "Diagnóstico de orientación"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            XCTFail("Orientación \(orientation.rawValue), ventana \(app.windows.firstMatch.frame), app \(app.frame)")
+        }
     }
 
     private func control(_ id: String, _ app: XCUIApplication) -> XCUIElement {
