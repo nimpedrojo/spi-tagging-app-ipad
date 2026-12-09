@@ -40,12 +40,15 @@ final class AutonomousMatchUITests: XCTestCase {
         tap("Terminar 2T y cerrar", in: app)
         XCTAssertTrue(app.staticTexts["Partido finalizado"].waitForExistence(timeout: 8))
         tap("event-sequence-1", in: app)
-        let notes = app.textViews["event-notes"].firstMatch.exists ? app.textViews["event-notes"].firstMatch : app.textFields["event-notes"].firstMatch
+        let notes = app.descendants(matching: .any).matching(identifier: "event-notes").firstMatch
+        if !notes.waitForExistence(timeout: 3) { app.swipeUp() }
         XCTAssertTrue(notes.waitForExistence(timeout: 5))
         notes.tap()
-        notes.typeText("Nota de revisión")
+        notes.typeText("Nota de control")
         tap("Guardar cambios", in: app)
-        XCTAssertTrue(app.staticTexts["Nota de revisión"].waitForExistence(timeout: 5))
+        if !app.staticTexts["Nota de control"].waitForExistence(timeout: 3) { app.swipeUp() }
+        XCTAssertTrue(app.staticTexts["Nota de control"].waitForExistence(timeout: 5))
+        if !app.staticTexts["Anulado"].exists { app.swipeUp() }
         XCTAssertTrue(app.staticTexts["Anulado"].exists)
     }
 
