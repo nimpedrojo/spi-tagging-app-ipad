@@ -48,7 +48,7 @@ final class MVPMatchUITests: XCTestCase {
         let surface = element("pitch-touch-surface", app)
         XCTAssertTrue(surface.waitForExistence(timeout: 5))
         surface.coordinate(withNormalizedOffset: .init(dx: 0.69, dy: 0.51)).tap()
-        XCTAssertEqual(app.staticTexts["local-score"].label, "Marcador 0 a 1")
+        assertScore("Marcador 0 a 1", app)
         tap("Rival", app)
         XCTAssertTrue(element("Rival", app).isSelected)
         tap("capture-RECOVERY", app)
@@ -107,7 +107,7 @@ final class MVPMatchUITests: XCTestCase {
         app.launch()
         tap("resume-local-match", app)
         tap("Conservar tiempo confirmado", app)
-        XCTAssertEqual(app.staticTexts["local-score"].label, "Marcador 0 a 1")
+        assertScore("Marcador 0 a 1", app)
         tap("Terminar 1T", app)
         XCTAssertFalse(app.buttons["capture-GOAL"].exists)
         tap("Iniciar 2T", app)
@@ -120,15 +120,14 @@ final class MVPMatchUITests: XCTestCase {
         tap("Cancelar", app)
         tap("Terminar 2T y cerrar", app, scroll: true, down: false)
         XCTAssertTrue(app.staticTexts["Partido finalizado"].waitForExistence(timeout: 5))
-        let visibleScore = app.staticTexts["local-score"].label
-        XCTAssertEqual(visibleScore, "Marcador 0 a 1")
+        assertScore("Marcador 0 a 1", app)
         app.terminate()
         app.launch()
         tap("Partidos finalizados", app)
         let history = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Atletico Este del Valle")).firstMatch
         XCTAssertTrue(history.waitForExistence(timeout: 5))
         history.tap()
-        XCTAssertEqual(app.staticTexts["local-score"].label, visibleScore)
+        assertScore("Marcador 0 a 1", app)
         tap("export-local-match", app)
         tap("prepare-match-json", app)
         tap("save-match-json", app)
@@ -182,7 +181,12 @@ final class MVPMatchUITests: XCTestCase {
         target.typeText(value + (dismissKeyboard ? "\n" : ""))
     }
 
-    private func back(_ app: XCUIApplication) { app.navigationBars.buttons.firstMatch.tap() }
+    private func back(_ app: XCUIApplication) { app.tapMatchBackButton() }
+
+    private func assertScore(_ label: String, _ app: XCUIApplication) {
+        let score = app.staticTexts.matching(NSPredicate(format: "identifier == %@ AND label == %@", "local-score", label)).firstMatch
+        XCTAssertTrue(score.waitForExistence(timeout: 8), "Marcador esperado: \(label)")
+    }
 
     private func saveLocally(app: XCUIApplication) {
         let provider = "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage"

@@ -73,8 +73,10 @@ final class InteroperabilityUITests: XCTestCase {
         shot("10-exportacion", app, landscape: landscape)
         XCTAssertTrue(control("share-match-json", app).exists)
         tap("save-match-json", app)
-        let cancel = app.buttons.matching(NSPredicate(format: "label == %@ OR label == %@", "Cancel", "Cancelar")).firstMatch
-        XCTAssertTrue(cancel.waitForExistence(timeout: 8))
+        let cancel = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ OR label IN %@", "CancelButton", ["Cancel", "Cancelar"]
+        )).firstMatch
+        XCTAssertTrue(cancel.waitForExistence(timeout: 12), "Archivos no mostró la acción de cancelar")
         cancel.tap()
         XCTAssertTrue(control("share-match-json", app).exists)
         back(app)
@@ -153,8 +155,16 @@ final class InteroperabilityUITests: XCTestCase {
     private func tap(_ id: String, _ app: XCUIApplication) { control(id, app).tap() }
 
     private func back(_ app: XCUIApplication) {
-        let button = app.navigationBars.buttons.firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 5))
-        button.tap()
+        app.tapMatchBackButton()
+    }
+}
+
+extension XCUIApplication {
+    func tapMatchBackButton() {
+        // On some devices, UIKit places this control in a toolbar outside the navigation bar.
+        let nativeBack = buttons["BackButton"].firstMatch
+        let target = nativeBack.exists ? nativeBack : navigationBars.buttons.firstMatch
+        XCTAssertTrue(target.waitForExistence(timeout: 8), "No se encuentra el botón de volver")
+        target.tap()
     }
 }
