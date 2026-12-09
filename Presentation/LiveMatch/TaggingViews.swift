@@ -2,33 +2,14 @@ import SwiftUI
 
 struct PitchZonePicker: View {
     let select: (LocalEvent.Zone) -> Void
+    @State private var numberedCells = false
 
     var body: some View {
         VStack(alignment: .leading) {
-            GeometryReader { frame in
-                VStack(spacing: 0) {
-                    ForEach(LocalCatalog.zones, id: \.self) { row in
-                        HStack(spacing: 0) {
-                            ForEach(row, id: \.self) { number in
-                                Text("\(number)")
-                                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                                    .border(.white.opacity(0.65))
-                            }
-                        }
-                    }
-                }
-                .foregroundStyle(.white)
-                .background(Color(red: 0.13, green: 0.36, blue: 0.24))
-                .contentShape(Rectangle())
-                .gesture(SpatialTapGesture().onEnded { tap in
-                    guard frame.size.width > 0, frame.size.height > 0,
-                          let zone = PitchGeometry.touch(x: tap.location.x / frame.size.width, y: tap.location.y / frame.size.height) else { return }
-                    select(zone)
-                })
-                .accessibilityHidden(true)
-            }
-            .aspectRatio(4 / 3, contentMode: .fit)
-            DisclosureGroup("Elegir zona por número") {
+            Button(numberedCells ? "Volver al campo" : "Elegir zona por número") { numberedCells.toggle() }
+                .buttonStyle(.borderless)
+                .frame(minHeight: 44)
+            if numberedCells {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4)) {
                     ForEach(LocalCatalog.zones.flatMap { $0 }, id: \.self) { code in
                         Button {
@@ -40,6 +21,33 @@ struct PitchZonePicker: View {
                         .accessibilityLabel("Zona \(code)")
                     }
                 }
+            } else {
+                Rectangle().fill(Color(red: 0.13, green: 0.36, blue: 0.24))
+                    .aspectRatio(4.0 / 3.0, contentMode: .fit)
+                    .overlay {
+                        GeometryReader { frame in
+                            VStack(spacing: 0) {
+                                ForEach(LocalCatalog.zones, id: \.self) { row in
+                                    HStack(spacing: 0) {
+                                        ForEach(row, id: \.self) { number in
+                                            Text("\(number)")
+                                                .frame(width: frame.size.width / 4, height: frame.size.height / 3)
+                                                .border(.white.opacity(0.65))
+                                        }
+                                    }
+                                }
+                            }
+                            .foregroundStyle(.white)
+                            .contentShape(Rectangle())
+                            .gesture(SpatialTapGesture().onEnded { tap in
+                                guard frame.size.width > 0, frame.size.height > 0,
+                                      let zone = PitchGeometry.touch(x: tap.location.x / frame.size.width, y: tap.location.y / frame.size.height) else { return }
+                                select(zone)
+                            })
+                        }
+                    }
+                    .clipped()
+                    .accessibilityHidden(true)
             }
         }
     }
@@ -187,6 +195,7 @@ struct EventEditView: View {
                         playerPicker("Autor de la propia puerta", players: opponent.players, selected: $details.attributes.ownGoalAuthorPlayerId)
                     }
                     TextField("Notas", text: optionalText($details.notes), axis: .vertical)
+                        .accessibilityIdentifier("event-notes")
                 }
                 specificAttributes
                 if LocalCatalog.events.first(where: { $0.id == event.typeCode })?.zone == .optional {

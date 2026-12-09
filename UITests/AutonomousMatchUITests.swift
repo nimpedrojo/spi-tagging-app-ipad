@@ -36,7 +36,7 @@ final class AutonomousMatchUITests: XCTestCase {
         tap("Terminar 2T y cerrar", in: app)
         XCTAssertTrue(app.staticTexts["Partido finalizado"].waitForExistence(timeout: 8))
         tap("event-sequence-1", in: app)
-        let notes = app.textViews["Notas"].firstMatch.exists ? app.textViews["Notas"].firstMatch : app.textFields["Notas"].firstMatch
+        let notes = app.textViews["event-notes"].firstMatch.exists ? app.textViews["event-notes"].firstMatch : app.textFields["event-notes"].firstMatch
         XCTAssertTrue(notes.waitForExistence(timeout: 5))
         notes.tap()
         notes.typeText("Nota de revisión")
@@ -81,6 +81,7 @@ final class AutonomousMatchUITests: XCTestCase {
 
     private func tap(_ title: String, in app: XCUIApplication) {
         let button = app.buttons[title].firstMatch
+        if !button.waitForExistence(timeout: 3) { app.swipeUp() }
         guard button.waitForExistence(timeout: 8) else {
             let screenshot = XCTAttachment(screenshot: app.screenshot())
             screenshot.lifetime = .keepAlways

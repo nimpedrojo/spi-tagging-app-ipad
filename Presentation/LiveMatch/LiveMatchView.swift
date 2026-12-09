@@ -35,12 +35,6 @@ struct LiveMatchView: View {
                                 .accessibilityIdentifier("local-score")
                         }
                     }
-                    if let timeline = dependencies.matches.currentTimeline {
-                        if dependencies.matches.canTag { tagging(match, timeline: timeline) }
-                        Section {
-                            NavigationLink("Cronología y correcciones") { MatchDetailView(match: match) }
-                        }
-                    }
                     if dependencies.matches.needsClockRecovery {
                         Section("Recuperar reloj") {
                             Text("El tiempo confirmado está guardado. No hay evidencia suficiente para estimar el tramo desde el último checkpoint.")
@@ -63,6 +57,12 @@ struct LiveMatchView: View {
                                 Button("Corregir ataque propio") { confirmOrientation = true }
                             }
                             Button("Cerrar partido", role: .destructive) { confirmClose = true }
+                        }
+                    }
+                    if let timeline = dependencies.matches.currentTimeline {
+                        if dependencies.matches.canTag { tagging(match, timeline: timeline) }
+                        Section {
+                            NavigationLink("Cronología y correcciones") { MatchDetailView(match: match) }
                         }
                     }
                     if let error { Text(error).foregroundStyle(.red) }
