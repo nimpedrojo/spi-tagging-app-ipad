@@ -1,50 +1,21 @@
-# SoccerTag iPad
+# SoccerTag iOS
 
-Cliente iPadOS en SwiftUI para registrar partidos sobre el backend existente de SoccerTag, usando solo contratos backend verificados en la documentación del propio repositorio.
+SoccerTag, de ProcessIQ, es una aplicación SwiftUI para registrar partidos. El objetivo del MVP 1.0 es preparar, capturar, corregir, cerrar y exportar un partido en iPad o iPhone en modo avión. F0 documenta ese objetivo. La aplicación de la base auditada todavía usa el backend existente y su cola legada.
 
-## Compatibilidad
+## Documentación del MVP 1.0
 
-- deployment target actual: `iOS 17.0`
-- compatible con dispositivos que ejecuten `iOS/iPadOS 17.0` o superior
-- verificado en esta máquina que el proyecto compila con Xcode para simulador iPad y detecta un iPad físico con `iOS 18.3.1`
+- [Especificación funcional y catálogo de 13 eventos](docs/audit/mvp-functional-spec.md)
+- [UX de iPad, iPhone y accesibilidad](docs/audit/ux-proposal.md)
+- [Contrato JSON v1, ejemplo y compatibilidad legada](docs/audit/local-data-contract.md)
+- [Fases, fixtures y estado de resolución](docs/audit/implementation-backlog.md)
+- [Diagnóstico histórico de la base auditada](docs/audit/current-state.md) y [hallazgos priorizados](docs/audit/findings.md)
 
-## Estado actual
+## Proyecto actual
 
-La app implementa una primera versión usable para:
+El esquema compartido es `SoccerTagiPad`, con el target XCTest `SoccerTagiPadTests`. El mínimo configurado es iOS/iPadOS 17.0. Consulte el diagnóstico para resultados históricos por destino y el backlog para la evidencia de las fases posteriores.
 
-- iniciar sesión con `POST /api/login`
-- configurar datos mínimos locales del equipo
-- crear un partido
-- mantener un partido activo con cronómetro persistente
-- registrar eventos simples
-- deshacer el último evento
-- listar partidos
-- conservar eventos pendientes y reintentarlos si falla la red
-
-No implementa funcionalidades no verificadas en el backend actual. Los huecos quedan documentados en `docs/`.
-
-## Estructura
-
-- `App/`: entry point y composición de dependencias
-- `Application/`: stores de sesión, partido activo y cola offline
-- `Domain/`: contratos, DTOs, modelos y servicios
-- `Infrastructure/`: red, persistencia SwiftData y mapeos
-- `Presentation/`: vistas SwiftUI y view models
-- `Tests/`: pruebas unitarias y mocks
-- `docs/`: documentación técnica y gaps verificados
-
-## Documentación principal
-
-- [setup.md](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/docs/setup.md)
-- [architecture-overview.md](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/docs/architecture-overview.md)
-- [test-plan.md](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/docs/test-plan.md)
-- [known-limitations.md](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/docs/known-limitations.md)
-- [next-steps.md](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/docs/next-steps.md)
-
-## Verificación
-
-En esta máquina sí se ha podido ejecutar `xcodebuild` con Xcode completo. Se validó que:
-
-- [project.pbxproj](/Users/nimpedrojo/Documents/Desarrollo/soccertag_ipad/SoccerTagiPad.xcodeproj/project.pbxproj) tiene `IPHONEOS_DEPLOYMENT_TARGET = 17.0`
-- el scheme `SoccerTagiPad` compila correctamente para simulador iPad
-- Xcode detecta un iPad físico como destino de ejecución, por lo que `iOS 18.3.1` no queda bloqueado por la configuración del proyecto
+- `App/` y `Presentation/` albergan el arranque, las vistas SwiftUI y los view models.
+- `Application/` contiene los stores de sesión, configuración, activo y cola legada.
+- `Domain/` e `Infrastructure/` contienen los modelos, contratos, servicios HTTP y persistencia SwiftData.
+- `Tests/` contiene pruebas unitarias y dobles de red.
+- [Configuración del proyecto](docs/setup.md), [arquitectura de la base](docs/architecture-overview.md) y [plan de pruebas de la base](docs/test-plan.md).
