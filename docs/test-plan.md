@@ -10,6 +10,7 @@ Seguir la [guía del entorno](development/environment.md) para compilar sin firm
 | Rutas, métodos y DTO de servicios legados con dobles HTTP | [MatchServiceTests](../Tests/MatchServiceTests.swift), [AuthDTOTests](../Tests/AuthDTOTests.swift), [ConfigurationTests](../Tests/ConfigurationTests.swift) |
 | Alta autónoma y concurrente, identidad de jugadores, reloj por periodo, recuperación y cierre atómico en disco | [LocalCoreTests](../Tests/LocalCoreTests.swift) |
 | Migración repetida e interrumpida, huérfanos, datos inválidos y preservación de archivos originales | [LegacyMigrationTests](../Tests/LegacyMigrationTests.swift) |
-| Inicio limpio sin login, ciclo de dos periodos, terminación de proceso, recuperación y cierre con HTTP interceptado | [AutonomousMatchUITests](../UITests/AutonomousMatchUITests.swift) |
+| Matriz de captura de 13 eventos, intención, rollback, reloj, proyección, vínculos de penalti, corrección y carga de 240 eventos | [LocalTaggingTests](../Tests/LocalTaggingTests.swift) |
+| Inicio limpio sin login, captura, anulación, segundo plano, terminación de proceso, recuperación y corrección tras el cierre con HTTP interceptado | [AutonomousMatchUITests](../UITests/AutonomousMatchUITests.swift) |
 
-Registrar resultados por destino con `xcresulttool`. La suite integra SwiftData sobre disco, coordinadores, transporte de prueba y un recorrido SwiftUI de F2. La verificación de layout y accesibilidad y la prueba en dispositivos físicos se planifican en F4/F5. [Resultados F1](mvp/execution/F1-report.md) · [Resultados F2](mvp/execution/F2-report.md).
+Registrar resultados por destino con `xcresulttool`. La suite integra SwiftData sobre disco, coordinadores, transporte de prueba y dos recorridos SwiftUI de F2/F3. La [matriz física de F3](mvp/execution/F3-physical-matrix.md) define los casos obligatorios y cómo reproducirlos. [Resultados F1](mvp/execution/F1-report.md) · [Resultados F2](mvp/execution/F2-report.md).

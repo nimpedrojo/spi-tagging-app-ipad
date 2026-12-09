@@ -1,13 +1,13 @@
 # SoccerTag iOS
 
-SoccerTag, de ProcessIQ, es una aplicación SwiftUI para registrar partidos. El objetivo del MVP 1.0 es preparar, capturar, corregir, cerrar y exportar un partido en iPad o iPhone en modo avión. F2 permite preparar, reanudar y cerrar partidos con SwiftData desde la primera apertura, sin login. El flujo conserva la plantilla, el reloj y los partidos finalizados. El tablero de captura y la exportación pertenecen a F3 y F4.
+SoccerTag, de ProcessIQ, es una aplicación SwiftUI para registrar partidos. El objetivo del MVP 1.0 es preparar, capturar, corregir, cerrar y exportar un partido en iPad o iPhone en modo avión. La app permite preparar, capturar, corregir, reanudar y cerrar partidos con SwiftData desde la primera apertura, sin login. La implementación de F3 tiene pendiente la validación física completa. La exportación pertenece a F4.
 
 ## Documentación del MVP 1.0
 
 - [Especificación funcional y catálogo de 13 eventos](docs/audit/mvp-functional-spec.md)
 - [UX de iPad, iPhone y accesibilidad](docs/audit/ux-proposal.md)
 - [Contrato JSON v1, ejemplo y compatibilidad legada](docs/audit/local-data-contract.md)
-- [Fases, fixtures y estado de resolución](docs/audit/implementation-backlog.md) y [resultado de F1](docs/mvp/execution/F1-report.md) y [resultado de F2](docs/mvp/execution/F2-report.md)
+- [Fases, fixtures y estado de resolución](docs/audit/implementation-backlog.md) y [resultado de F1](docs/mvp/execution/F1-report.md) y [resultado de F2](docs/mvp/execution/F2-report.md) y [validación de F3](docs/mvp/execution/F3-report.md)
 - [Diagnóstico histórico de la base auditada](docs/audit/current-state.md) y [hallazgos priorizados](docs/audit/findings.md)
 
 ## Proyecto actual
