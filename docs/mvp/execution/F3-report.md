@@ -45,7 +45,7 @@ Resultados del iPhone 17 Pro, iOS 27.2.1, SoccerTag F3 1.0 (103), Debug por USB.
 | P03 | `cdfaab1` cerró ambos periodos y recuperó el partido cerrado del historial en UI. `LocalCoreTests` comprobó el alta visitante, la pausa y la inversión de orientación en el iPhone. | Superada |
 | P04 | El fixture de catálogo guardó los 13 tipos. El fixture de carga guardó 240 eventos en disco y comprobó los UUID y secuencias tras reabrir. | Superada |
 | P05 | Atribución, reentrada, roja, edición posterior y anulación por UUID comprobadas por XCTest. El reintento XCUITest de `2aa8850` capturó un gol con zona, anuló otro evento y editó una nota desde la cronología tras cerrar y recuperar el partido. | Superada |
-| P06 | Falta una transición controlada con bloqueo y desbloqueo físicos durante un partido. | No ejecutada |
+| P06 | El operador inició 1T en la variante aislada, bloqueó y desbloqueó el iPhone y confirmó que el partido seguía visible y el reloj avanzaba. | Superada |
 | P07 | Paso a Inicio y vuelta con `press(.home)` y `activate()`. La UI siguió mostrando la anulación anterior en `cdfaab1`. | Superada |
 | P08 | El recorrido `cdfaab1` terminó el proceso tras capturar y anular, solicitó recuperación al relanzar y conservó ambos registros. | Superada |
 | P09 | Se comprobó relanzamiento, pero no reinicio completo del teléfono. | No ejecutada |
