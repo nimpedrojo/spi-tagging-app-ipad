@@ -21,6 +21,7 @@ struct NewMatchView: View {
                         Text("Local").tag(LocalMatchState.Side.home)
                         Text("Visitante").tag(LocalMatchState.Side.away)
                     }
+                    .accessibilityIdentifier("own-side-picker")
                     .frame(minHeight: 44)
                     Picker("Ataque inicial", selection: $direction) {
                         ForEach(LocalMatchState.Direction.allCases, id: \.self) {

@@ -9,6 +9,14 @@ final class MVPMatchUITests: XCTestCase {
         let session = UUID().uuidString
         app.launchEnvironment["SOCCERTAG_OFFLINE_UI_TEST"] = session
         let landscape = UIDevice.current.userInterfaceIdiom == .pad
+        #if !targetEnvironment(simulator)
+        UIDevice.current.isBatteryMonitoringEnabled = true
+        recordDeviceConditions("initial")
+        defer {
+            recordDeviceConditions("final")
+            UIDevice.current.isBatteryMonitoringEnabled = false
+        }
+        #endif
         XCUIDevice.shared.orientation = landscape ? .landscapeLeft : .portrait
         defer { XCUIDevice.shared.orientation = .portrait }
         app.launch()
@@ -27,7 +35,9 @@ final class MVPMatchUITests: XCTestCase {
         back(app)
         tap("Nuevo partido", app)
         enter("Atletico Este del Valle y de la Costa", into: app.textFields["Equipo rival"], app)
-        tap("Lado propio", app)
+        let side = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label BEGINSWITH %@", "own-side-picker", "Lado propio")).firstMatch
+        XCTAssertTrue(side.waitForExistence(timeout: 5))
+        side.tap()
         tap("Visitante", app)
         tap("Crear partido", app)
         tap("Iniciar 1T", app)
@@ -88,6 +98,9 @@ final class MVPMatchUITests: XCTestCase {
         back(app)
 
         tap("Reanudar reloj", app, scroll: true, down: false)
+        let pause = app.buttons["Pausar reloj"]
+        if !pause.waitForExistence(timeout: 3) { tap("Reanudar reloj", app, scroll: true, down: false) }
+        XCTAssertTrue(pause.waitForExistence(timeout: 5), "El reloj debe quedar en marcha antes de terminar el proceso")
         XCUIDevice.shared.press(.home)
         app.activate()
         app.terminate()
@@ -144,7 +157,9 @@ final class MVPMatchUITests: XCTestCase {
 
     private func element(_ id: String, _ app: XCUIApplication) -> XCUIElement {
         let button = app.buttons[id].firstMatch
-        return button.exists ? button : app.descendants(matching: .any).matching(identifier: id).firstMatch
+        if button.exists { return button }
+        let picker = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", id + ", ")).firstMatch
+        return picker.exists ? picker : app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
 
     private func reveal(_ target: XCUIElement, _ app: XCUIApplication, down: Bool = true) {
@@ -185,4 +200,16 @@ final class MVPMatchUITests: XCTestCase {
         XCTAssertTrue(save.waitForExistence(timeout: 8), "Guardar en Archivos no está disponible")
         save.tap()
     }
+
+    #if !targetEnvironment(simulator)
+    private func recordDeviceConditions(_ phase: String) {
+        let device = UIDevice.current
+        let reading = "batteryLevel=\(device.batteryLevel) batteryState=\(device.batteryState.rawValue) thermalState=\(ProcessInfo.processInfo.thermalState.rawValue)"
+        print("F5_IPAD_CONDITIONS \(phase) \(reading)")
+        let attachment = XCTAttachment(string: reading)
+        attachment.name = "F5-device-conditions-\(phase)"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+    #endif
 }
