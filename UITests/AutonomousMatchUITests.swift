@@ -26,6 +26,10 @@ final class AutonomousMatchUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["capture-status"].waitForExistence(timeout: 5))
         tap("capture-RECOVERY", in: app)
         tap("undo-local-event", in: app)
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        XCTAssertTrue(app.staticTexts["capture-status"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["capture-status"].label, "Evento anulado")
         app.terminate()
 
         app.launch()

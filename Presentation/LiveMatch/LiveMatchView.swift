@@ -20,21 +20,6 @@ struct LiveMatchView: View {
         Group {
             if let match = dependencies.matches.current, match.id == matchID {
                 Form {
-                    Section {
-                        Text("\(match.home.name) · \(match.away.name)")
-                        TimelineView(.periodic(from: .now, by: 1)) { _ in
-                            let elapsed = dependencies.matches.elapsedMs()
-                            LabeledContent("Tiempo total", value: Self.timeLabel(elapsed))
-                            if let period = match.activePeriod {
-                                LabeledContent(period.id, value: Self.timeLabel(elapsed - period.startMatchElapsedMs))
-                            }
-                        }
-                        LabeledContent("Ataque propio", value: match.displayedDirection.label)
-                        if let timeline = dependencies.matches.currentTimeline {
-                            LabeledContent("Marcador", value: "\(timeline.home.goals) – \(timeline.away.goals)")
-                                .accessibilityIdentifier("local-score")
-                        }
-                    }
                     if dependencies.matches.needsClockRecovery {
                         Section("Recuperar reloj") {
                             Text("El tiempo confirmado está guardado. No hay evidencia suficiente para estimar el tramo desde el último checkpoint.")
@@ -68,6 +53,12 @@ struct LiveMatchView: View {
                     if let error { Text(error).foregroundStyle(.red) }
 
                 }
+                .safeAreaInset(edge: .top, spacing: 0) { matchHeader(match) }
+                .safeAreaInset(edge: .bottom, spacing: 0) {
+                    if dependencies.matches.canTag, let timeline = dependencies.matches.currentTimeline {
+                        captureFooter(match, timeline: timeline)
+                    }
+                }
                 .confirmationDialog("Cerrar el partido y conservar sus datos", isPresented: $confirmClose, titleVisibility: .visible) {
                     Button("Cerrar partido", role: .destructive) { perform { closed = try dependencies.matches.close(id: matchID) } }
                 }
@@ -92,6 +83,7 @@ struct LiveMatchView: View {
             }
         }
         .navigationTitle("Partido")
+        .navigationBarTitleDisplayMode(.inline)
         .sensoryFeedback(.success, trigger: feedback)
         .sheet(isPresented: $showCapture) {
             if let original = draft, let match = dependencies.matches.current, let timeline = dependencies.matches.currentTimeline {
@@ -99,6 +91,53 @@ struct LiveMatchView: View {
                                  match: match, timeline: timeline, error: captureError, save: saveDraft,
                                  cancel: cancelDraft, needsRetry: captureError != nil)
             }
+        }
+    }
+
+    private func matchHeader(_ match: LocalMatchState) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("\(match.home.name) · \(match.away.name)")
+                .font(.headline)
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                let elapsed = dependencies.matches.elapsedMs()
+                let period = match.activePeriod
+                Text("Tiempo total \(Self.timeLabel(elapsed))" + (period.map { " · \($0.id) \(Self.timeLabel(elapsed - $0.startMatchElapsedMs))" } ?? ""))
+                    .monospacedDigit()
+            }
+            if let timeline = dependencies.matches.currentTimeline {
+                Text("Marcador \(timeline.home.goals) – \(timeline.away.goals) · Ataque \(match.displayedDirection.label.lowercased())")
+                    .accessibilityIdentifier("local-score")
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(.bar)
+    }
+
+    @ViewBuilder private func captureFooter(_ match: LocalMatchState, timeline: LocalTimeline) -> some View {
+        if timeline.latest != nil || status != nil {
+            VStack(alignment: .leading, spacing: 0) {
+                if let latest = timeline.latest {
+                    let label = LocalCatalog.events.first { $0.id == latest.typeCode }?.name ?? latest.typeCode
+                    LabeledContent("Último evento", value: "\(label) · \(Self.timeLabel(latest.periodElapsedMs))")
+                        .accessibilityIdentifier("latest-local-event")
+                    Button("Deshacer \(label)") {
+                        perform {
+                            try dependencies.matches.undoEvent(matchID: match.id, id: latest.id)
+                            status = "Evento anulado"
+                            feedback += 1
+                        }
+                    }
+                    .accessibilityIdentifier("undo-local-event")
+                    .disabled(draft != nil)
+                    .frame(minHeight: 44)
+                }
+                if let status { Text(status).accessibilityIdentifier("capture-status") }
+            }
+            .padding(.horizontal)
+            .padding(.vertical, 8)
+            .background(.bar)
         }
     }
 
@@ -112,22 +151,6 @@ struct LiveMatchView: View {
             }
             .pickerStyle(.segmented)
             .disabled(draft != nil)
-            if let latest = timeline.latest {
-                let label = LocalCatalog.events.first { $0.id == latest.typeCode }?.name ?? latest.typeCode
-                LabeledContent("Último evento", value: "\(label) · \(Self.timeLabel(latest.periodElapsedMs))")
-                    .accessibilityIdentifier("latest-local-event")
-                Button("Deshacer \(label)") {
-                    perform {
-                        try dependencies.matches.undoEvent(matchID: match.id, id: latest.id)
-                        status = "Evento anulado"
-                        feedback += 1
-                    }
-                }
-                .accessibilityIdentifier("undo-local-event")
-                .disabled(draft != nil)
-                .frame(minHeight: 44)
-            }
-            if let status { Text(status).accessibilityIdentifier("capture-status") }
             if let captureError, !showCapture {
                 Text(captureError).foregroundStyle(.red)
                 Button("Reintentar guardado", action: saveDraft)
