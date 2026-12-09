@@ -48,9 +48,9 @@ Resultados del iPhone 17 Pro, iOS 27.2.1, SoccerTag F3 1.0 (103), Debug por USB.
 | P06 | El operador inició 1T en la variante aislada, bloqueó y desbloqueó el iPhone y confirmó que el partido seguía visible y el reloj avanzaba. | Superada |
 | P07 | Paso a Inicio y vuelta con `press(.home)` y `activate()`. La UI siguió mostrando la anulación anterior en `cdfaab1`. | Superada |
 | P08 | El recorrido `cdfaab1` terminó el proceso tras capturar y anular, solicitó recuperación al relanzar y conservó ambos registros. | Superada |
-| P09 | Se comprobó relanzamiento, pero no reinicio completo del teléfono. | No ejecutada |
+| P09 | El relanzamiento está cubierto por P08. El operador indicó que el iPhone no estaba disponible para reiniciarlo en esta sesión. | No ejecutada |
 | P10 | El fixture físico de reloj pasó con salto UTC inyectado. No se modificó Ajustes del teléfono. | No ejecutada con cambio real |
-| P11 | La transición a Inicio está cubierta por P07. Falta una prueba con Centro de control o alerta mientras existe un borrador. | No ejecutada |
+| P11 | El operador abrió y cerró el Centro de control con el selector de zona de un gol abierto. Confirmó que el selector se conservó y pudo guardar un solo gol. | Superada |
 | P12 | Comparación de las 240 capturas, proyecciones y registros por secuencia desde un nuevo contexto en disco. | Superada |
 | P13 | Migración interrumpida y repetida mediante fixture legada en disco, comparación del original e incidencias tras reabrir. | Superada |
 | P14 | `fileWriteOutOfSpace` inyectado en el iPhone comprobó error, atomicidad y reintento sin duplicado. La prueba con disco realmente lleno requiere un dispositivo de laboratorio. | Bloqueada para disco realmente lleno |
