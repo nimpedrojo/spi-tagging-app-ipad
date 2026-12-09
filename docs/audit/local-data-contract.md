@@ -91,6 +91,8 @@ Datos sintéticos. Deportivo juega fuera. El gol de 1T se enriquece después del
 }
 ```
 
+La forma se valida con el [JSON Schema Draft 2020-12](../contracts/soccertag-v1.schema.json). El [validador](../../scripts/validate-soccertag-export.py) comprueba además referencias, secuencia, tiempos, geometría, alineación y marcador. El [partido de 96 eventos](../mvp/execution/F5-fixtures/representative.soccertag-v1.json) lo genera el motor real de captura en XCTest.
+
 ## Tipos e invariantes
 
 | Campo | Regla v1 |

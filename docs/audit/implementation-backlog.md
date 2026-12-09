@@ -29,7 +29,9 @@ Los fixtures serán sintéticos y se incorporarán en la fase que ejercite el co
 
 ## Estado de resolución
 
-F0 y F1 incorporadas y P0 cerrados. F2 completada con B03, B04 y B05 verificados. El [informe de F2](../mvp/execution/F2-report.md) documenta los resultados de ambos simuladores. El núcleo de F3 se aprobó técnicamente y se autorizó iniciar F4. Los resultados del [informe de F3](../mvp/execution/F3-report.md) conservan su estado original. B08, B09 y las correcciones A01, A02 y A03 se verificaron en F4 con 52/52 pruebas en cada simulador. F5 queda pendiente de autorización. [Informe F4](../mvp/execution/F4-report.md).
+F0 y F1 incorporadas y P0 cerrados. F2 completada con B03, B04 y B05 verificados. El [informe de F2](../mvp/execution/F2-report.md) documenta los resultados de ambos simuladores. El núcleo de F3 se aprobó técnicamente y se autorizó iniciar F4. Los resultados del [informe de F3](../mvp/execution/F3-report.md) conservan su estado original. B08, B09 y las correcciones A01, A02 y A03 se verificaron en F4 con 52/52 pruebas en cada simulador. [Informe F4](../mvp/execution/F4-report.md).
+
+B10 ejecutó compilación Release, validación del esquema, regresión en simuladores, comparación del JSON con el store reabierto, pruebas de fallo y cargas hasta 1.000 eventos. La validación incluye un recorrido de captura automatizado en iPad en modo avión real. La salida a release queda pendiente del partido prolongado, de la evaluación física de accesibilidad y de los demás casos que identifica la [matriz F5](../mvp/validation-matrix.md). [Informe F5](../mvp/execution/F5-report.md).
 
 | Validación física pendiente de F3 | Fase receptora |
 | --- | --- |
@@ -45,16 +47,16 @@ F0 y F1 incorporadas y P0 cerrados. F2 completada con B03, B04 y B05 verificados
 | F13 | Resuelto para el flujo local. F4 entrega detalle, historial y un fichero canónico atómico con formato legado explícito. La compatibilidad comprobada del legado abarca la forma del fichero. [Informe F4](../mvp/execution/F4-report.md). |
 | F14, F17 | F4 comprobó presentación ancha y estrecha, rotación con borrador, objetivos táctiles muestreados, jerarquía accesible y texto ampliado en simulador. F5 conserva la verificación física y VoiceOver pendientes. |
 | F19 | F1 eliminó el reenvío de la cola y el primer intento solo marca `synced` con `ok: true`. El riesgo de entrega remota ambigua permanece documentado. |
-| F20 | F5. XCTest con destino instalado, pruebas de disco reabierto, verificación de CI y cobertura física según autorización. |
+| F20 | F5 verificó reapertura del disco en XCTest y sustituyó los nombres de dispositivos fijados en CI por selección de destinos instalados. Consultar el estado de Actions y las pruebas físicas pendientes en el [informe F5](../mvp/execution/F5-report.md). El warning histórico del mock se mantiene fuera de esta fase. |
 
 ## Decisiones de implementación y puntos pendientes
 
 - Fijar `periodId` también para observaciones. F4 permite rectificar zona obligatoria, tipo, equipo y participantes de sustitución con trazabilidad y validación de la secuencia completa. Aplicar las correcciones de orientación durante captura al periodo completo.
-- F5 medirá el coste de reconstruir proyecciones y la experiencia táctil durante un partido representativo, según A04.
+- A04. F5 midió el coste de captura y reconstrucción hasta 1.000 eventos con el motor existente. Queda medir la latencia táctil durante un partido representativo real.
 - Terminar 2T finaliza el partido en la misma transacción. El cierre anticipado conserva su confirmación propia.
 - Usar un vínculo explícito desde un acompañante `GOAL`/`SHOT_ON`/`SHOT_OFF` hacia su `PENALTY`, con máximo un acompañante vigente. Proyectar una sola contribución de la acción y mantener referencias históricas si se anula un miembro. El autor opcional de propia puerta usa solo una identidad contraria comprobable.
 - Conservar `capturedAt: null` para legado revisado si falta la hora real de captura. Las cadenas de resultado de tiro, tipo de recuperación y motivo de pérdida son opcionales hasta acordar valores cerrados. No inferir un resultado deportivo de esas cadenas.
-- Quedan por demostrar la migración de datos legados sobre disco en F2, la disponibilidad de señales fiables para estimar tras reinicio, la validación del adaptador con una muestra real autorizada y la usabilidad física. La forma legada no acredita importación web. Sin evidencia de continuidad, la UI de recuperación deja la estimación indisponible.
+- F2 verificó la migración legada sobre disco con fixtures sintéticas. Quedan la validación del adaptador con una muestra real autorizada y las comprobaciones físicas de la matriz F5. Sin evidencia de continuidad tras reinicio, la UI de recuperación deja la estimación indisponible.
 
 ## Verificación de F0
 

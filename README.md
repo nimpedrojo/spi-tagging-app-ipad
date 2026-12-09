@@ -9,8 +9,9 @@ SoccerTag, de ProcessIQ, es una aplicación SwiftUI para preparar, capturar, cor
 - [Contrato JSON v1, ejemplo y compatibilidad legada](docs/audit/local-data-contract.md)
 - [Fases, fixtures y estado de resolución](docs/audit/implementation-backlog.md) y [resultado de F1](docs/mvp/execution/F1-report.md) y [resultado de F2](docs/mvp/execution/F2-report.md) y [validación de F3](docs/mvp/execution/F3-report.md)
 - [Diagnóstico histórico de la base auditada](docs/audit/current-state.md) y [hallazgos priorizados](docs/audit/findings.md)
-
 - [Validación de F4, ejemplos de exportación y evidencias visuales](docs/mvp/execution/F4-report.md)
+- [Validación F5](docs/mvp/execution/F5-report.md), [matriz](docs/mvp/validation-matrix.md), [guía de instalación](docs/mvp/installation-guide.md) y [protocolo de piloto](docs/mvp/pilot-checklist.md)
+- [JSON Schema canónico v1](docs/contracts/soccertag-v1.schema.json) y [registro de cambios](CHANGELOG.md)
 
 ## Proyecto actual
 
