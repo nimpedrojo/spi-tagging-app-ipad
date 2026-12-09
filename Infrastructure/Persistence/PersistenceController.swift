@@ -11,7 +11,7 @@ final class PersistenceController {
         case cannotRestoreStore(backupDirectory: URL)
     }
 
-    private static let companionSuffixes = ["-wal", "-shm", ".sqlite", ".sqlite-wal", ".sqlite-shm"]
+    static let companionSuffixes = ["-wal", "-shm", ".sqlite", ".sqlite-wal", ".sqlite-shm"]
     private let container: ModelContainer
     private var context: ModelContext
     private let beforeFetch: () throws -> Void
@@ -20,20 +20,21 @@ final class PersistenceController {
     init(
         inMemory: Bool = false,
         storeURL: URL? = nil,
+        schema: Schema = Schema([StoredSession.self, StoredActiveMatch.self, StoredPendingEvent.self]),
+        protectsOriginalOnOpen: Bool = true,
         beforeFetch: @escaping () throws -> Void = {},
         saveChanges: @escaping (ModelContext) throws -> Void = { try $0.save() }
     ) throws {
-        let schema = Schema([StoredSession.self, StoredActiveMatch.self, StoredPendingEvent.self])
         let container: ModelContainer
         if inMemory {
-            let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
+            let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
             container = try ModelContainer(for: schema, configurations: [configuration])
         } else {
             let url = storeURL ?? URL.applicationSupportDirectory
                 .appending(path: "SoccerTagiPad", directoryHint: .isDirectory)
                 .appending(path: "SoccerTag.store")
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-            container = try Self.openPersistentStore(at: url, schema: schema)
+            container = try Self.openPersistentStore(at: url, schema: schema, protectsOriginal: protectsOriginalOnOpen)
         }
         self.container = container
         context = Self.makeContext(container)
@@ -47,15 +48,16 @@ final class PersistenceController {
         return context
     }
 
-    private static func openPersistentStore(at url: URL, schema: Schema) throws -> ModelContainer {
+    private static func openPersistentStore(at url: URL, schema: Schema, protectsOriginal: Bool) throws -> ModelContainer {
         let companions = companionSuffixes.map { URL(fileURLWithPath: url.path + $0) }
         let existingCompanions = companions.filter { FileManager.default.fileExists(atPath: $0.path) }
         let exists = try hasSQLiteHeader(at: url)
-        let configuration = ModelConfiguration(schema: schema, url: url)
+        let configuration = ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none)
         guard exists else {
             guard existingCompanions.isEmpty else { throw StoreError.orphanedStoreAuxiliaries }
             return try ModelContainer(for: schema, configurations: [configuration])
         }
+        guard protectsOriginal else { return try ModelContainer(for: schema, configurations: [configuration]) }
 
         // SwiftData can change an existing SHM during a failed open. There are no app writers yet.
         let backup = try OpeningBackup(store: url, companions: existingCompanions)
@@ -216,14 +218,18 @@ final class PersistenceController {
         try write { event.syncStatus = syncStatus }
     }
 
-    private func fetch<T: PersistentModel>(_ descriptor: FetchDescriptor<T>) throws -> [T] {
+    func fetch<T: PersistentModel>(_ descriptor: FetchDescriptor<T>) throws -> [T] {
         try beforeFetch()
         return try context.fetch(descriptor)
     }
 
     private func write<T>(_ changes: () -> T) throws -> T {
-        let result = changes()
+        try transaction { _ in changes() }
+    }
+
+    func transaction<T>(_ changes: (ModelContext) throws -> T) throws -> T {
         do {
+            let result = try changes(context)
             try saveChanges(context)
             return result
         } catch {

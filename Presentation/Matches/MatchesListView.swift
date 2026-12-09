@@ -2,61 +2,61 @@ import SwiftUI
 
 struct MatchesListView: View {
     @Environment(AppDependencies.self) private var dependencies
-    @State private var matches: [MatchSummary] = []
-    @State private var isLoading = false
-    @State private var errorMessage: String?
+    @State private var matches: [LocalMatchState] = []
+    @State private var error: String?
 
     var body: some View {
-        Group {
-            if isLoading {
-                ProgressView("Cargando partidos...")
-            } else if let errorMessage {
-                ContentUnavailableView(
-                    "No se pudieron cargar partidos",
-                    systemImage: "exclamationmark.triangle",
-                    description: Text(errorMessage)
-                )
+        List {
+            if let error {
+                Text(error).foregroundStyle(.red)
             } else if matches.isEmpty {
-                ContentUnavailableView(
-                    "Sin partidos",
-                    systemImage: "list.bullet.rectangle",
-                    description: Text("El backend soporta listado real, pero no hay partidos visibles ahora.")
-                )
-            } else {
-                List(matches, id: \.matchId) { match in
-                    NavigationLink {
-                        MatchDetailView(matchID: match.matchId)
-                    } label: {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("\(match.homeTeam) vs \(match.awayTeam)")
-                            Text(match.matchId)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                            Text(match.createdAt)
-                                .font(.caption2)
-                                .foregroundStyle(.secondary)
-                        }
+                ContentUnavailableView("Sin partidos finalizados", systemImage: "sportscourt")
+            }
+            ForEach(matches) { match in
+                NavigationLink { MatchDetailView(match: match) } label: {
+                    VStack(alignment: .leading) {
+                        Text("\(match.home.name) · \(match.away.name)")
+                        Text(match.createdAt.formatted(date: .abbreviated, time: .shortened))
+                            .foregroundStyle(.secondary)
                     }
                 }
             }
         }
-        .navigationTitle("Partidos")
-        .task { await loadMatches() }
-        .refreshable { await loadMatches() }
+        .navigationTitle("Partidos finalizados")
+        .onAppear {
+            do { matches = try dependencies.matches.history(); error = nil }
+            catch { self.error = "No se pudieron leer los partidos finalizados." }
+        }
     }
+}
 
-    @MainActor
-    private func loadMatches() async {
-        isLoading = true
-        errorMessage = nil
-        defer { isLoading = false }
+struct LegacyRecoveryView: View {
+    @Environment(AppDependencies.self) private var dependencies
+    @State private var items: [LegacyRecoveryItem] = []
+    @State private var error = false
 
-        do {
-            matches = try await dependencies.matchService.listMatches()
-        } catch let error as APIError {
-            errorMessage = error.displayMessage
-        } catch {
-            errorMessage = "Error no controlado"
+    var body: some View {
+        List {
+            if error {
+                Text("No se pudieron leer los datos legados.").foregroundStyle(.red)
+            } else if items.isEmpty {
+                ContentUnavailableView("Sin datos legados", systemImage: "archivebox")
+            }
+            ForEach(items) { item in
+                NavigationLink(item.title) {
+                    List {
+                        Text(item.reason)
+                        LabeledContent("Procedencia", value: item.id)
+                        if let matchID = item.matchID { LabeledContent("ID de partido", value: matchID) }
+                        if let text = String(data: item.payload, encoding: .utf8) { Text(text).textSelection(.enabled) }
+                    }
+                    .navigationTitle(item.title)
+                }
+            }
+        }
+        .navigationTitle("Recuperación legada")
+        .onAppear {
+            do { items = try dependencies.matches.recoveryItems(); error = false } catch { self.error = true }
         }
     }
 }

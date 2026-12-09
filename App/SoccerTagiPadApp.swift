@@ -2,7 +2,9 @@ import SwiftUI
 
 @main
 struct SoccerTagiPadApp: App {
+    @Environment(\.scenePhase) private var scenePhase
     @State private var dependencies: AppDependencies?
+    @State private var checkpointError = false
     @State private var storeError: String?
 
     var body: some Scene {
@@ -10,6 +12,15 @@ struct SoccerTagiPadApp: App {
             if let dependencies {
                 RootView()
                     .environment(dependencies)
+                    .onChange(of: scenePhase) { _, phase in
+                        guard phase == .background else { return }
+                        do { try dependencies.matches.checkpoint() } catch { checkpointError = true }
+                    }
+                    .alert("No se pudo guardar el reloj", isPresented: $checkpointError) {
+                        Button("Aceptar", role: .cancel) {}
+                    } message: {
+                        Text("El último checkpoint confirmado sigue guardado.")
+                    }
             } else if let storeError {
                 ContentUnavailableView {
                     Label("Almacenamiento no disponible", systemImage: "externaldrive.badge.exclamationmark")
@@ -27,9 +38,9 @@ struct SoccerTagiPadApp: App {
 
     private func openStore() {
         guard dependencies == nil else { return }
-        let opened: AppDependencies
         do {
-            opened = try AppDependencies.bootstrap()
+            dependencies = try bootstrap()
+            storeError = nil
         } catch PersistenceController.StoreError.cannotRestoreStore(let backup) {
             storeError = "No se pudo restaurar el almacén. Pide soporte para recuperar la copia conservada en \(backup.lastPathComponent)."
             return
@@ -37,14 +48,29 @@ struct SoccerTagiPadApp: App {
             storeError = "No se pudo abrir el almacén. La app conserva los archivos existentes. Vuelve a intentarlo o pide soporte para recuperarlos."
             return
         }
-        do {
-            try opened.sessionStore.loadSession()
-            try opened.activeMatchStore.load()
-            opened.teamConfigurationStore.load()
-            dependencies = opened
-            storeError = nil
-        } catch {
-            storeError = "No se pudieron leer la sesión y el partido guardados. Vuelve a intentarlo o pide soporte."
+    }
+
+    private func bootstrap() throws -> AppDependencies {
+        #if DEBUG && targetEnvironment(simulator)
+        if let value = ProcessInfo.processInfo.environment["SOCCERTAG_OFFLINE_UI_TEST"], let id = UUID(uuidString: value),
+           let defaults = UserDefaults(suiteName: "SoccerTagUITests.\(id.uuidString)") {
+            URLProtocol.registerClass(OfflineTestProtocol.self)
+            let directory = FileManager.default.temporaryDirectory.appending(path: "SoccerTagUITests-\(id.uuidString)", directoryHint: .isDirectory)
+            return try AppDependencies.bootstrap(directory: directory, defaults: defaults)
         }
+        #endif
+        return try AppDependencies.bootstrap()
     }
 }
+
+#if DEBUG && targetEnvironment(simulator)
+private final class OfflineTestProtocol: URLProtocol, @unchecked Sendable {
+    override class func canInit(with request: URLRequest) -> Bool {
+        request.url?.scheme == "http" || request.url?.scheme == "https"
+    }
+
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() { fatalError("An autonomous UI test attempted HTTP") }
+    override func stopLoading() {}
+}
+#endif

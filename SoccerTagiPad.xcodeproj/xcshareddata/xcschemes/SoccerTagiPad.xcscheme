@@ -34,6 +34,20 @@
                ReferencedContainer = "container:SoccerTagiPad.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A50000000000000000000003"
+               BuildableName = "SoccerTagiPadUITests.xctest"
+               BlueprintName = "SoccerTagiPadUITests"
+               ReferencedContainer = "container:SoccerTagiPad.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -49,6 +63,16 @@
                BlueprintIdentifier = "A50000000000000000000002"
                BuildableName = "SoccerTagiPadTests.xctest"
                BlueprintName = "SoccerTagiPadTests"
+               ReferencedContainer = "container:SoccerTagiPad.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A50000000000000000000003"
+               BuildableName = "SoccerTagiPadUITests.xctest"
+               BlueprintName = "SoccerTagiPadUITests"
                ReferencedContainer = "container:SoccerTagiPad.xcodeproj">
             </BuildableReference>
          </TestableReference>
