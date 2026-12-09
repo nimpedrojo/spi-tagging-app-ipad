@@ -40,7 +40,8 @@ final class LocalMatchRepository {
     }
 
     func saveSettings(_ settings: LocalTeamSettings) throws -> LocalTeamSettings {
-        let validated = try Self.validatedSettings(settings)
+        var validated = try Self.validatedSettings(settings)
+        validated.ownTeamProfileId = try self.settings().ownTeamProfileId ?? UUID()
         let data = try encoder.encode(validated)
         let profile = try profile()
         try persistence.transaction { context in
@@ -71,8 +72,12 @@ final class LocalMatchRepository {
         let opponentName = opponentName.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !ownName.isEmpty, !opponentName.isEmpty else { throw ValidationError.requiredNames }
         guard try openMatch() == nil else { throw ValidationError.openMatchExists }
-        let settings = try settings()
-        let own = LocalMatchState.Team(id: UUID(), name: ownName, players: settings.team.players.map(LocalMatchState.FrozenPlayer.init))
+        var settings = try settings()
+        let profile = try profile()
+        let needsProfileId = settings.ownTeamProfileId == nil
+        if needsProfileId { settings.ownTeamProfileId = UUID() }
+        let own = LocalMatchState.Team(id: UUID(), name: ownName, players: settings.team.players.map(LocalMatchState.FrozenPlayer.init),
+                                       profileId: settings.ownTeamProfileId)
         let rival = LocalMatchState.Team(id: UUID(), name: opponentName, players: [])
         let state = LocalMatchState(
             id: UUID(), createdAt: createdAt, ownSide: side, home: side == .home ? own : rival,
@@ -81,7 +86,13 @@ final class LocalMatchRepository {
             favoriteEventCodes: settings.favoriteEventCodes
         )
         let data = try encoder.encode(state)
-        try persistence.transaction { $0.insert(LocalMatch(id: state.id, snapshot: data)) }
+        let profileData = try needsProfileId ? encoder.encode(settings) : nil
+        try persistence.transaction { context in
+            if let profileData {
+                if let profile { profile.settings = profileData } else { context.insert(LocalProfile(settings: profileData)) }
+            }
+            context.insert(LocalMatch(id: state.id, snapshot: data))
+        }
         return state
     }
 
@@ -171,16 +182,17 @@ extension LocalMatchRepository {
         let descriptor = FetchDescriptor<LocalEvent>(predicate: #Predicate { $0.id == intentID })
         if let prior = try persistence.fetch(descriptor).first {
             let existing = try LocalEventValue(prior, decoder: decoder)
-            guard existing.matchId == draft.matchId, existing.typeCode == draft.typeCode,
-                  existing.teamId == draft.teamId, existing.periodId == draft.periodId,
+            let original = existing.corrections.first ?? LocalEventCorrection(previous: existing, at: draft.capturedAt)
+            guard existing.matchId == draft.matchId, original.typeCode == draft.typeCode,
+                  original.teamId == draft.teamId, existing.periodId == draft.periodId,
                   existing.matchElapsedMs == draft.matchElapsedMs, existing.periodElapsedMs == draft.periodElapsedMs,
                   existing.capturedAt == draft.capturedAt,
-                  existing.typeCode != "SUBSTITUTION" || (
-                    existing.details.attributes.outPlayerId == draft.details.attributes.outPlayerId &&
-                    existing.details.attributes.inPlayerId == draft.details.attributes.inPlayerId
+                  original.typeCode != "SUBSTITUTION" || (
+                    original.outPlayerId == draft.details.attributes.outPlayerId &&
+                    original.inPlayerId == draft.details.attributes.inPlayerId
                   ),
-                  LocalCatalog.events.first(where: { $0.id == existing.typeCode })?.zone != .required ||
-                    existing.details.zone == draft.details.zone else { throw TaggingError.duplicateIntent }
+                  LocalCatalog.events.first(where: { $0.id == original.typeCode })?.zone != .required ||
+                    original.zone == draft.details.zone else { throw TaggingError.duplicateIntent }
             return try EventCommit(match: stored, timeline: LocalTimeline.project(match: stored, events: values), didChange: false)
         }
         guard checkpoint.id == stored.id, checkpoint.revision == stored.revision,
@@ -221,7 +233,7 @@ extension LocalMatchRepository {
         }
     }
 
-    func editEvent(matchID: UUID, id: UUID, expectedRevision: Int, details: LocalEventDetails,
+    func editEvent(matchID: UUID, id: UUID, expectedRevision: Int, details: LocalEventDetails, correction: LocalEventAttribution?,
                    priorCompanionID: UUID?, companionID: UUID?, now: Date) throws -> EventCommit {
         guard let row = try record(matchID) else { throw ValidationError.missingMatch }
         let match = try decode(row)
@@ -230,19 +242,36 @@ extension LocalMatchRepository {
         guard let index = values.firstIndex(where: { $0.id == id }) else { throw TaggingError.unknownEvent }
         let original = values[index]
         guard original.voidedAt == nil, original.revision == expectedRevision else { throw TaggingError.staleEdit }
-        if LocalCatalog.events.first(where: { $0.id == original.typeCode })?.zone == .required,
-           original.details.zone != details.zone { throw TaggingError.invalidZone }
-        guard original.details.attributes.outPlayerId == details.attributes.outPlayerId,
-              original.details.attributes.inPlayerId == details.attributes.inPlayerId else { throw TaggingError.invalidSubstitution }
+        let changesRequiredZone = LocalCatalog.events.first { $0.id == original.typeCode }?.zone == .required &&
+            original.details.zone != details.zone
+        let changesParticipants = original.details.attributes.outPlayerId != details.attributes.outPlayerId ||
+            original.details.attributes.inPlayerId != details.attributes.inPlayerId
+        if correction == nil {
+            if changesRequiredZone { throw TaggingError.invalidZone }
+            if changesParticipants { throw TaggingError.invalidSubstitution }
+        }
         if let penaltyID = original.details.linkedPenaltyEventId,
            values.contains(where: { $0.id == penaltyID && $0.voidedAt != nil }),
            details.linkedPenaltyEventId != penaltyID { throw TaggingError.invalidPenaltyLink }
+        var candidate = original
+        candidate.details = details
+        if let correction {
+            candidate.typeCode = correction.typeCode
+            candidate.teamId = correction.teamId
+        }
+        let changesAttribution = candidate.typeCode != original.typeCode || candidate.teamId != original.teamId
+        if changesAttribution, values.contains(where: { $0.voidedAt != nil && $0.details.linkedPenaltyEventId == id }) {
+            throw TaggingError.invalidPenaltyLink
+        }
+        if changesAttribution || changesRequiredZone || changesParticipants {
+            candidate.corrections.append(.init(previous: original, at: now))
+        }
         var changed: [Int] = []
-        if details != original.details {
-            values[index].details = details
+        if candidate != original {
+            values[index] = candidate
             changed.append(index)
         }
-        if original.typeCode == "PENALTY" {
+        if original.typeCode == "PENALTY" || candidate.typeCode == "PENALTY" {
             let existing = values.firstIndex { $0.voidedAt == nil && $0.details.linkedPenaltyEventId == id }
             guard existing.map({ values[$0].id }) == priorCompanionID else { throw TaggingError.staleEdit }
             if companionID != priorCompanionID {
@@ -268,10 +297,14 @@ extension LocalMatchRepository {
         }
         let updates = try changed.map { position in
             let event = values[position]
-            return (rows[position], event, try event.details.zone.map { try encoder.encode($0) }, try encoder.encode(event.details.attributes))
+            let attributes = try event.corrections.isEmpty ? encoder.encode(event.details.attributes) :
+                encoder.encode(LocalEventPayload(attributes: event.details.attributes, corrections: event.corrections))
+            return (rows[position], event, try event.details.zone.map { try encoder.encode($0) }, attributes)
         }
         return try commitEvents(match: match, row: row, events: values) { _ in
             for (stored, event, zone, attributes) in updates {
+                stored.typeCode = event.typeCode
+                stored.teamId = event.teamId
                 stored.playerId = event.details.playerId
                 stored.notes = event.details.notes
                 stored.linkedPenaltyEventId = event.details.linkedPenaltyEventId

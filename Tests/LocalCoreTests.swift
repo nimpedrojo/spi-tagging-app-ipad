@@ -92,10 +92,12 @@ final class LocalCoreTests: XCTestCase {
         XCTAssertNil(store.current)
         let valid = LocalTeamSettings(team: .init(teamName: "Club", players: [alice]))
         try store.saveSettings(valid)
+        let persisted = store.settings
+        XCTAssertNotNil(persisted.ownTeamProfileId)
         fail = true
         XCTAssertThrowsError(try store.saveSettings(.init(team: .empty)))
-        XCTAssertEqual(store.settings, valid)
-        XCTAssertEqual(try repository.settings(), valid)
+        XCTAssertEqual(store.settings, persisted)
+        XCTAssertEqual(try repository.settings(), persisted)
     }
 
     func testMonotonicClockPauseIntervalSecondHalfAndOrientation() async throws {

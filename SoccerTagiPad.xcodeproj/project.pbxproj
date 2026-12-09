@@ -46,11 +46,13 @@
 		A10000000000000000000024 /* ActiveMatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000027 /* ActiveMatchStore.swift */; };
 		A10000000000000000000043 /* LocalMatchStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000043 /* LocalMatchStore.swift */; };
 		A10000000000000000000050 /* LocalTagging.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000050 /* LocalTagging.swift */; };
+		A10000000000000000000053 /* LocalMatchExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000053 /* LocalMatchExport.swift */; };
 		A10000000000000000000025 /* LiveCatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000028 /* LiveCatalogService.swift */; };
 		A10000000000000000000027 /* MainMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002A /* MainMenuView.swift */; };
 		A10000000000000000000028 /* ConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002B /* ConfigurationView.swift */; };
 		A10000000000000000000029 /* MatchesListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002C /* MatchesListView.swift */; };
 		A1000000000000000000002A /* MatchDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002D /* MatchDetailView.swift */; };
+		A10000000000000000000054 /* MatchExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000054 /* MatchExportView.swift */; };
 		A1000000000000000000002B /* NewMatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002E /* NewMatchView.swift */; };
 		A1000000000000000000002C /* LiveMatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002F /* LiveMatchView.swift */; };
 		A10000000000000000000051 /* TaggingViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000051 /* TaggingViews.swift */; };
@@ -62,7 +64,9 @@
 		A10000000000000000000045 /* LegacyMigrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000045 /* LegacyMigrationTests.swift */; };
 		A10000000000000000000044 /* LocalCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000044 /* LocalCoreTests.swift */; };
 		A10000000000000000000052 /* LocalTaggingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000052 /* LocalTaggingTests.swift */; };
+		A10000000000000000000055 /* LocalInteroperabilityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000055 /* LocalInteroperabilityTests.swift */; };
 		A10000000000000000000046 /* AutonomousMatchUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000046 /* AutonomousMatchUITests.swift */; };
+		A10000000000000000000056 /* InteroperabilityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000056 /* InteroperabilityUITests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -124,11 +128,13 @@
 		A20000000000000000000027 /* ActiveMatchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveMatchStore.swift; sourceTree = "<group>"; };
 		A20000000000000000000043 /* LocalMatchStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMatchStore.swift; sourceTree = "<group>"; };
 		A20000000000000000000050 /* LocalTagging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalTagging.swift; sourceTree = "<group>"; };
+		A20000000000000000000053 /* LocalMatchExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalMatchExport.swift; sourceTree = "<group>"; };
 		A20000000000000000000028 /* LiveCatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveCatalogService.swift; sourceTree = "<group>"; };
 		A2000000000000000000002A /* MainMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenuView.swift; sourceTree = "<group>"; };
 		A2000000000000000000002B /* ConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigurationView.swift; sourceTree = "<group>"; };
 		A2000000000000000000002C /* MatchesListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchesListView.swift; sourceTree = "<group>"; };
 		A2000000000000000000002D /* MatchDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchDetailView.swift; sourceTree = "<group>"; };
+		A20000000000000000000054 /* MatchExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchExportView.swift; sourceTree = "<group>"; };
 		A2000000000000000000002E /* NewMatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewMatchView.swift; sourceTree = "<group>"; };
 		A2000000000000000000002F /* LiveMatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMatchView.swift; sourceTree = "<group>"; };
 		A20000000000000000000051 /* TaggingViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaggingViews.swift; sourceTree = "<group>"; };
@@ -140,7 +146,9 @@
 		A20000000000000000000045 /* LegacyMigrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyMigrationTests.swift; sourceTree = "<group>"; };
 		A20000000000000000000044 /* LocalCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCoreTests.swift; sourceTree = "<group>"; };
 		A20000000000000000000052 /* LocalTaggingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalTaggingTests.swift; sourceTree = "<group>"; };
+		A20000000000000000000055 /* LocalInteroperabilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalInteroperabilityTests.swift; sourceTree = "<group>"; };
 		A20000000000000000000046 /* AutonomousMatchUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/AutonomousMatchUITests.swift; sourceTree = "<group>"; };
+		A20000000000000000000056 /* InteroperabilityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITests/InteroperabilityUITests.swift; sourceTree = "<group>"; };
 		A20000000000000000000047 /* SoccerTagiPadUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SoccerTagiPadUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -180,6 +188,7 @@
 				A70000000000000000000008 /* Tests */,
 				A70000000000000000000009 /* Products */,
 				A20000000000000000000046 /* AutonomousMatchUITests.swift */,
+				A20000000000000000000056 /* InteroperabilityUITests.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -261,6 +270,7 @@
 				A20000000000000000000045 /* LegacyMigrationTests.swift */,
 				A20000000000000000000044 /* LocalCoreTests.swift */,
 				A20000000000000000000052 /* LocalTaggingTests.swift */,
+				A20000000000000000000055 /* LocalInteroperabilityTests.swift */,
 				A20000000000000000000021 /* MatchServiceTests.swift */,
 				A70000000000000000000018 /* Support */,
 			);
@@ -424,6 +434,7 @@
 			children = (
 				A2000000000000000000002C /* MatchesListView.swift */,
 				A2000000000000000000002D /* MatchDetailView.swift */,
+				A20000000000000000000054 /* MatchExportView.swift */,
 			);
 			path = Matches;
 			sourceTree = "<group>";
@@ -460,6 +471,7 @@
 				A20000000000000000000027 /* ActiveMatchStore.swift */,
 				A20000000000000000000043 /* LocalMatchStore.swift */,
 				A20000000000000000000050 /* LocalTagging.swift */,
+				A20000000000000000000053 /* LocalMatchExport.swift */,
 				A20000000000000000000032 /* PendingEventStore.swift */,
 			);
 			path = Match;
@@ -601,12 +613,14 @@
 				A10000000000000000000024 /* ActiveMatchStore.swift in Sources */,
 				A10000000000000000000043 /* LocalMatchStore.swift in Sources */,
 				A10000000000000000000050 /* LocalTagging.swift in Sources */,
+				A10000000000000000000053 /* LocalMatchExport.swift in Sources */,
 				A1000000000000000000002F /* PendingEventStore.swift in Sources */,
 				A10000000000000000000025 /* LiveCatalogService.swift in Sources */,
 				A10000000000000000000027 /* MainMenuView.swift in Sources */,
 				A10000000000000000000028 /* ConfigurationView.swift in Sources */,
 				A10000000000000000000029 /* MatchesListView.swift in Sources */,
 				A1000000000000000000002A /* MatchDetailView.swift in Sources */,
+				A10000000000000000000054 /* MatchExportView.swift in Sources */,
 				A1000000000000000000002B /* NewMatchView.swift in Sources */,
 				A1000000000000000000002C /* LiveMatchView.swift in Sources */,
 				A10000000000000000000051 /* TaggingViews.swift in Sources */,
@@ -627,6 +641,7 @@
 				A10000000000000000000045 /* LegacyMigrationTests.swift in Sources */,
 				A10000000000000000000044 /* LocalCoreTests.swift in Sources */,
 				A10000000000000000000052 /* LocalTaggingTests.swift in Sources */,
+				A10000000000000000000055 /* LocalInteroperabilityTests.swift in Sources */,
 				A1000000000000000000001E /* MatchServiceTests.swift in Sources */,
 				A1000000000000000000001F /* MockHTTPClient.swift in Sources */,
 			);
@@ -635,7 +650,7 @@
 		A90000000000000000000003 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (A10000000000000000000046 /* AutonomousMatchUITests.swift in Sources */);
+			files = (A10000000000000000000046 /* AutonomousMatchUITests.swift in Sources */, A10000000000000000000056 /* InteroperabilityUITests.swift in Sources */);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
@@ -668,7 +683,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = SoccerTagiPad;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -700,7 +716,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = SoccerTagiPad;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

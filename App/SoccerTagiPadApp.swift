@@ -62,7 +62,17 @@ struct SoccerTagiPadApp: App {
            let defaults = UserDefaults(suiteName: "SoccerTagUITests.\(id.uuidString)") {
             URLProtocol.registerClass(OfflineTestProtocol.self)
             let directory = FileManager.default.temporaryDirectory.appending(path: "SoccerTagUITests-\(id.uuidString)", directoryHint: .isDirectory)
-            return try AppDependencies.bootstrap(directory: directory, defaults: defaults)
+            let dependencies = try AppDependencies.bootstrap(directory: directory, defaults: defaults)
+            #if targetEnvironment(simulator)
+            if ProcessInfo.processInfo.environment["SOCCERTAG_F4_EVIDENCE"] == "1",
+               dependencies.matches.settings.ownTeamProfileId == nil {
+                try dependencies.matches.saveSettings(.init(team: .init(teamName: "Club Norte", players: [
+                    .init(name: "Álex", number: "09", isStarter: true), .init(name: "Mar", number: "06", isStarter: true),
+                    .init(name: "Inés", number: "14", isStarter: false), .init(name: "Luz", number: "21", isStarter: false)
+                ])))
+            }
+            #endif
+            return dependencies
         }
         #endif
         return try AppDependencies.bootstrap()

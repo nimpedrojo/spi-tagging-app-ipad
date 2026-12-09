@@ -45,12 +45,18 @@ final class LocalMatchStore {
                                                direction: direction, createdAt: time.wallNow())
         current = match
         currentTimeline = try LocalTimeline.project(match: match, events: [])
+        settings.ownTeamProfileId = match.ownTeam.profileId
         return match.id
     }
 
     func match(id: UUID) throws -> LocalMatchState? { try repository.match(id: id) }
     func history() throws -> [LocalMatchState] { try repository.history() }
     func recoveryItems() throws -> [LegacyRecoveryItem] { try repository.recoveryItems() }
+
+    func exportSnapshot(matchID: UUID) throws -> LocalMatchExport {
+        guard let match = try repository.match(id: matchID) else { throw LocalMatchRepository.ValidationError.missingMatch }
+        return try LocalMatchExport(match: match, timeline: repository.timeline(for: match), exportedAt: time.wallNow())
+    }
 
     var canTag: Bool { current?.activePeriod != nil && !needsClockRecovery }
 
@@ -88,9 +94,10 @@ final class LocalMatchStore {
 
     @discardableResult
     func editEvent(matchID: UUID, event: LocalEventValue, details: LocalEventDetails,
+                   correction: LocalEventAttribution? = nil,
                    priorCompanionID: UUID? = nil, companionID: UUID? = nil) throws -> LocalTimeline {
         let result = try repository.editEvent(matchID: matchID, id: event.id, expectedRevision: event.revision,
-                                              details: details, priorCompanionID: priorCompanionID, companionID: companionID,
+                                              details: details, correction: correction, priorCompanionID: priorCompanionID, companionID: companionID,
                                               now: time.wallNow())
         publish(result)
         return result.timeline

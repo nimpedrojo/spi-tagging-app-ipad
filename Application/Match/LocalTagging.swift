@@ -20,12 +20,44 @@ struct LocalEventDraft: Identifiable {
     var details = LocalEventDetails()
 }
 
+struct LocalEventAttribution: Equatable {
+    var typeCode: String
+    var teamId: UUID?
+}
+
+struct LocalEventCorrection: Codable, Equatable {
+    let replacedRevision: Int
+    let correctedAt: Date
+    let typeCode: String
+    let teamId: UUID?
+    let zone: LocalEvent.Zone?
+    let outPlayerId: UUID?
+    let inPlayerId: UUID?
+
+    init(previous: LocalEventValue, at: Date) {
+        replacedRevision = previous.revision
+        correctedAt = at
+        typeCode = previous.typeCode
+        teamId = previous.teamId
+        zone = previous.details.zone
+        outPlayerId = previous.details.attributes.outPlayerId
+        inPlayerId = previous.details.attributes.inPlayerId
+    }
+}
+
+/// Existing rows contain the attributes directly. When a correction is recorded,
+/// the same column stores this envelope to keep the SwiftData schema stable.
+struct LocalEventPayload: Codable {
+    let attributes: LocalEvent.Attributes
+    let corrections: [LocalEventCorrection]
+}
+
 struct LocalEventValue: Identifiable, Equatable {
     let id: UUID
     let matchId: UUID
     let sequence: Int
-    let typeCode: String
-    let teamId: UUID?
+    var typeCode: String
+    var teamId: UUID?
     let periodId: String
     let matchElapsedMs: Int
     let periodElapsedMs: Int
@@ -33,6 +65,7 @@ struct LocalEventValue: Identifiable, Equatable {
     var revision = 1
     var updatedAt: Date?
     var voidedAt: Date?
+    var corrections: [LocalEventCorrection] = []
     var details: LocalEventDetails
 
     init(draft: LocalEventDraft, sequence: Int) {
@@ -61,11 +94,30 @@ struct LocalEventValue: Identifiable, Equatable {
         revision = row.revision
         updatedAt = row.updatedAt
         voidedAt = row.voidedAt
+        let payload = try decoder.decode(EventPayloadReader.self, from: row.attributesData)
+        corrections = payload.corrections
         details = try LocalEventDetails(
             zone: row.zoneData.map { try decoder.decode(LocalEvent.Zone.self, from: $0) },
-            playerId: row.playerId, notes: row.notes, attributes: decoder.decode(LocalEvent.Attributes.self, from: row.attributesData),
+            playerId: row.playerId, notes: row.notes, attributes: payload.attributes,
             linkedPenaltyEventId: row.linkedPenaltyEventId
         )
+    }
+
+    private struct EventPayloadReader: Decodable {
+        private enum CodingKeys: String, CodingKey { case attributes, corrections }
+        let attributes: LocalEvent.Attributes
+        let corrections: [LocalEventCorrection]
+
+        init(from decoder: Decoder) throws {
+            let object = try decoder.container(keyedBy: CodingKeys.self)
+            if object.contains(.attributes) || object.contains(.corrections) {
+                attributes = try object.decode(LocalEvent.Attributes.self, forKey: .attributes)
+                corrections = try object.decode([LocalEventCorrection].self, forKey: .corrections)
+            } else {
+                attributes = try LocalEvent.Attributes(from: decoder)
+                corrections = []
+            }
+        }
     }
 }
 
@@ -201,6 +253,28 @@ struct LocalTimeline: Equatable {
         case .scored: return ["GOAL", "SHOT_ON"].contains(event.typeCode)
         case .saved: return event.typeCode == "SHOT_ON"
         case .missed: return ["SHOT_ON", "SHOT_OFF"].contains(event.typeCode)
+        }
+    }
+
+    func penaltySuggestions(for event: LocalEventValue, excludingCompanion companionID: UUID? = nil) -> [LocalEventValue] {
+        guard event.voidedAt == nil, event.details.linkedPenaltyEventId == nil else { return [] }
+        let active = events.filter { $0.voidedAt == nil && $0.id != event.id }
+        if event.typeCode == "PENALTY" {
+            guard !active.contains(where: { $0.details.linkedPenaltyEventId == event.id && $0.id != companionID }) else { return [] }
+            return active.filter { candidate in
+                (candidate.details.linkedPenaltyEventId == nil || candidate.id == companionID) &&
+                    Self.overlaps(candidate, with: event)
+            }
+        }
+        let occupied = Set(active.compactMap(\.details.linkedPenaltyEventId))
+        return active.filter { !occupied.contains($0.id) && Self.overlaps(event, with: $0) }
+    }
+
+    private static func overlaps(_ event: LocalEventValue, with penalty: LocalEventValue) -> Bool {
+        guard canLink(event, to: penalty) else { return false }
+        switch penalty.details.attributes.penaltyOutcome {
+        case .scored, .saved: return event.typeCode == "GOAL" || event.typeCode == "SHOT_ON"
+        case .none, .missed: return false
         }
     }
 

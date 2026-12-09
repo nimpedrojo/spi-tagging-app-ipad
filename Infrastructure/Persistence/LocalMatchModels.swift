@@ -8,6 +8,23 @@ struct LocalCatalog {
         let id: String
         let name: String
         let zone: ZoneUse
+
+        var icon: String {
+            switch id {
+            case "GOAL": "soccerball"
+            case "SHOT_ON": "scope"
+            case "SHOT_OFF": "arrow.up.right"
+            case "RECOVERY": "arrow.down.to.line"
+            case "TURNOVER": "arrow.up.to.line"
+            case "SAVE": "hand.raised"
+            case "CORNER": "flag"
+            case "FOUL": "exclamationmark.circle"
+            case "PENALTY": "circle.inset.filled"
+            case "YELLOW_CARD", "RED_CARD": "rectangle.portrait"
+            case "SUBSTITUTION": "arrow.left.arrow.right"
+            default: "text.bubble"
+            }
+        }
     }
 
     static let version = 1
@@ -43,6 +60,7 @@ struct LocalMatchState: Codable, Equatable, Identifiable {
         let id: UUID
         let name: String
         let players: [FrozenPlayer]
+        var profileId: UUID?
     }
 
     struct FrozenPlayer: Codable, Equatable, Identifiable {
@@ -104,6 +122,7 @@ struct LocalMatchState: Codable, Equatable, Identifiable {
 struct LocalTeamSettings: Codable, Equatable {
     var team = TeamConfiguration.empty
     var favoriteEventCodes: [String] = []
+    var ownTeamProfileId: UUID?
 }
 
 @Model

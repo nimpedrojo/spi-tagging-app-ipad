@@ -15,16 +15,21 @@ struct NewMatchView: View {
                 NavigationLink("Reanudar partido", value: open.id)
             } else {
                 Section("Equipos") {
-                    TextField("Equipo propio", text: $own)
-                    TextField("Equipo rival", text: $rival)
+                    TextField("Equipo propio", text: $own).frame(minHeight: 44)
+                    TextField("Equipo rival", text: $rival).frame(minHeight: 44)
                     Picker("Lado propio", selection: $side) {
                         Text("Local").tag(LocalMatchState.Side.home)
                         Text("Visitante").tag(LocalMatchState.Side.away)
                     }
+                    .frame(minHeight: 44)
                     Picker("Ataque inicial", selection: $direction) {
-                        ForEach(LocalMatchState.Direction.allCases, id: \.self) { Text($0.label).tag($0) }
+                        ForEach(LocalMatchState.Direction.allCases, id: \.self) {
+                            Label($0.label, systemImage: $0 == .left ? "arrow.left" : "arrow.right").tag($0)
+                        }
                     }
+                    .frame(minHeight: 44)
                 }
+                .frame(minHeight: 44)
                 Button("Crear partido") {
                     do {
                         created = try dependencies.matches.create(own: own, rival: rival, side: side, direction: direction)
