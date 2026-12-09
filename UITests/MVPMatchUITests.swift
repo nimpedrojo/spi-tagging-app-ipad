@@ -188,12 +188,18 @@ final class MVPMatchUITests: XCTestCase {
         let provider = "DOC.browsingRoot Source: com.apple.FileProvider.LocalStorage"
         let local = app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH %@", provider)).firstMatch
         if !local.waitForExistence(timeout: 4) {
-            let browse = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "BackButton", ["Browse", "Explorar"])).firstMatch
-            if browse.exists { browse.tap() }
             let locations = ["On My iPad", "On My iPhone", "En mi iPad", "En mi iPhone"]
-            let place = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", locations)).firstMatch
-            XCTAssertTrue(place.waitForExistence(timeout: 8), "No se encontró el proveedor local")
-            place.tap()
+            let sidebarIDs = locations.map { "DOC.sidebar.item.\($0)" }
+            let sidebarPlace = app.cells.matching(NSPredicate(format: "identifier IN %@", sidebarIDs)).firstMatch
+            if sidebarPlace.exists {
+                sidebarPlace.tap()
+            } else {
+                let browse = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "BackButton", ["Browse", "Explorar"])).firstMatch
+                if browse.exists { browse.tap() }
+                let place = app.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", locations)).firstMatch
+                XCTAssertTrue(place.waitForExistence(timeout: 8), "No se encontró el proveedor local")
+                place.tap()
+            }
         }
         XCTAssertTrue(local.waitForExistence(timeout: 8), "Archivos no está en un proveedor local")
         let save = app.buttons.matching(NSPredicate(format: "identifier == %@ OR label IN %@", "DOCPicker.actionButton", ["Save", "Guardar"])).firstMatch
