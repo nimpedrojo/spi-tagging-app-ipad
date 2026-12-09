@@ -106,8 +106,6 @@ struct CaptureDraftView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Text("\(draft.periodId) · \(LiveMatchView.timeLabel(draft.periodElapsedMs))")
-                    .accessibilityLabel("Instante de captura, \(draft.periodId), \(LiveMatchView.timeLabel(draft.periodElapsedMs))")
                 switch draft.typeCode {
                 case "SUBSTITUTION": substitution
                 case "OBSERVATION": observation
@@ -120,6 +118,8 @@ struct CaptureDraftView: View {
                                 draft.details.zone = $0
                                 save()
                             }
+                            .frame(maxWidth: 440)
+                            .frame(maxWidth: .infinity)
                         }
                     }
                 }
